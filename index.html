@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#13213a">
+<meta name="description" content="شفرة الناس: افهم الناس اللي حولك (DISC والميتا-برامج).">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="شفرة الناس">
+<title>شفرة الناس</title>
+<link rel="stylesheet" href="poppins.css">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* Charte from "دليل الشريك الجديد": navy + gold, KacstOne (Arabic) + Poppins (Latin), ruled cards with a gold edge.
+   The four DISC colours are reserved for the profiles; every button is neutral navy. */
+:root{
+  --ink:#13213a; --ink-soft:#4a5570; --paper:#ffffff; --page:#eef1f6; --line:#cfd5e1; --line-deep:#b9c1d2;
+  --gold:#c9972f; --gold-soft:#fbf4e3; --head:#13213a; --head-text:#ffffff; --head-sub:#c3cad9; --chip:#e2e7f0;
+  --btn:#13213a; --btn-hi:#24365a; --btn-deep:#050b17; --btn-on:#ffffff;
+  --ok:#2f7d5b;
+  --d:#D7262E; --d-hi:#F04148; --d-deep:#97141A; --d-on:#FFFFFF; --d-soft:#FCE4E5;
+  --i:#F2B300; --i-hi:#FFCB2E; --i-deep:#B07E00; --i-on:#2A1E00; --i-soft:#FFF3CF;
+  --s:#1C9A57; --s-hi:#2FBF73; --s-deep:#106637; --s-on:#FFFFFF; --s-soft:#DAF3E5;
+  --c:#1D6AD6; --c-hi:#3D86F0; --c-deep:#11478F; --c-on:#FFFFFF; --c-soft:#DEEAFB;
+  --shadow:0 1px 0 rgba(19,33,58,.04),0 8px 22px rgba(19,33,58,.08);
+  --font:"KacstOne","Poppins","Segoe UI",Tahoma,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ink:#e8ecf4; --ink-soft:#a7b0c4; --paper:#18233a; --page:#0d1526; --line:#33415e; --line-deep:#060b16;
+  --gold:#e2b453; --gold-soft:#2a2717; --head:#1f2d4a; --head-text:#ffffff; --head-sub:#b6bfd2; --chip:#24324f;
+  --btn:#e8ecf4; --btn-hi:#ffffff; --btn-deep:#8d97ad; --btn-on:#13213a; --ok:#5cc195;
+  --d-soft:#3B1719; --i-soft:#3A2E0B; --s-soft:#0F3322; --c-soft:#102A4D;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 10px 26px rgba(0,0,0,.35); color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --ink:#e8ecf4; --ink-soft:#a7b0c4; --paper:#18233a; --page:#0d1526; --line:#33415e; --line-deep:#060b16;
+  --gold:#e2b453; --gold-soft:#2a2717; --head:#1f2d4a; --head-text:#ffffff; --head-sub:#b6bfd2; --chip:#24324f;
+  --btn:#e8ecf4; --btn-hi:#ffffff; --btn-deep:#8d97ad; --btn-on:#13213a; --ok:#5cc195;
+  --d-soft:#3B1719; --i-soft:#3A2E0B; --s-soft:#0F3322; --c-soft:#102A4D;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 10px 26px rgba(0,0,0,.35); color-scheme:dark;}
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.7;min-height:100vh}
+:lang(fr) body{--font:"Poppins","KacstOne","Segoe UI",sans-serif;font-size:15.5px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+h1,h2,h3{font-weight:700;line-height:1.35;margin:0;text-wrap:balance}
+h1{font-size:25px} h2{font-size:19px} h3{font-size:16.5px}
+h2.edge{padding-inline-start:10px;border-inline-start:4px solid var(--gold)}
+p{margin:0}
+.muted{color:var(--ink-soft)} .small{font-size:14px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--gold)}
+.tech{font-size:12.5px;color:var(--ink-soft);font-weight:400}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* header: one row */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.top-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:8px;padding-block:8px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1;border:0;background:none;padding:0;text-align:start}
+.logo{width:26px;height:26px;display:grid;grid-template-columns:1fr 1fr;gap:2px;flex:none}
+.logo i{display:block;border-radius:4px}
+.brand b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctxsel{appearance:none;-webkit-appearance:none;border:1.5px solid var(--gold);background:var(--gold-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23c9972f' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat;background-position:left 10px center;color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;border-radius:999px;padding:3px 12px 3px 26px;max-width:120px;flex:none}
+:lang(fr) .ctxsel{background-position:right 10px center;padding:3px 26px 3px 12px}
+:lang(fr) .tabs button{font-size:11px;line-height:1.35}
+.lang{display:flex;background:var(--chip);border-radius:999px;padding:2px;flex:none}
+.lang button{border:0;background:none;padding:2px 9px;border-radius:999px;font-size:13px;font-weight:700;color:var(--ink-soft)}
+.lang button.on{background:var(--head);color:var(--head-text)}
+.gear{border:0;background:var(--chip);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--ink-soft)}
+.gear svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9}
+
+main{max-width:560px;margin:0 auto;padding-block:16px 116px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+main.anim > *{animation:rise .32s cubic-bezier(.2,.8,.2,1) both}
+main.anim > *:nth-child(2){animation-delay:.03s} main.anim > *:nth-child(3){animation-delay:.06s} main.anim > *:nth-child(n+4){animation-delay:.09s}
+@keyframes rise{from{opacity:.3;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.card{background:var(--paper);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0;border:1px solid var(--line);box-shadow:var(--shadow)}
+.card.gold{background:var(--gold-soft);border:2px dashed var(--gold);box-shadow:none}
+.card.edge{border-inline-start:4px solid var(--t,var(--gold))}
+.stack{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+
+/* navy hero, like the guide's cover */
+.cover{background:var(--head);color:var(--head-text);border-radius:18px;padding:20px 18px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.cover::after{content:"";position:absolute;inset-inline-start:-50px;top:-50px;width:170px;height:170px;border:2px solid var(--gold);border-radius:50%;opacity:.3}
+.cover > *{position:relative;z-index:1}
+.cover h1{font-size:30px}
+.cover p{color:var(--head-sub)}
+.cover .eyebrow{color:var(--gold)}
+.cover .pill{align-self:flex-start;border:1.5px solid var(--gold);color:var(--gold);border-radius:30px;padding:1px 12px;font-size:13.5px}
+
+/* buttons: neutral navy, raised */
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:700;color:var(--btn-on);text-align:center;background:linear-gradient(180deg,var(--btn-hi),var(--btn));box-shadow:0 4px 0 var(--btn-deep),0 8px 18px rgba(19,33,58,.18);transition:transform .1s,box-shadow .1s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--btn-deep)}
+.btn.ghost{background:var(--paper);color:var(--ink);box-shadow:0 4px 0 var(--line-deep);border:1px solid var(--line)}
+.btn.ghost:active{box-shadow:0 1px 0 var(--line-deep)}
+.btn.goldb{background:linear-gradient(180deg,#d9ab48,var(--gold));color:#1a1a1a;box-shadow:0 4px 0 #8f6a1d}
+.btn.wa{background:linear-gradient(180deg,#25b363,#1f9d55);color:#fff;box-shadow:0 4px 0 #136b39}
+.btn.danger{background:var(--d);color:#fff;box-shadow:0 4px 0 var(--d-deep)}
+.btn.block{width:100%}
+.btn.sm{padding:8px 12px;font-size:14px;border-radius:10px}
+.cover .btn{background:#fff;color:var(--head);box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.cover .btn.line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);box-shadow:none}
+.link{border:0;background:none;color:var(--ink);font-weight:700;padding:2px 0;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.back{border:0;background:var(--paper);color:var(--ink-soft);padding:5px 14px;border-radius:999px;font-size:14px;font-weight:700;align-self:flex-start;box-shadow:0 2px 0 var(--line-deep);border:1px solid var(--line)}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:700;color:var(--ink-soft)}
+.chip.on{background:var(--head);color:var(--head-text);border-color:var(--head)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--chip);border-radius:12px;padding:3px;gap:3px}
+.seg button{border:0;background:none;border-radius:9px;padding:7px 4px;font-size:14.5px;font-weight:700;color:var(--ink-soft)}
+.seg button.on{background:var(--paper);color:var(--ink);box-shadow:0 2px 0 var(--line-deep)}
+ul.dots{margin:0;padding:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:4px}
+ul.dots li::marker{color:var(--t,var(--gold))}
+
+/* profile colour scopes + shape icons (colour is never the only cue) */
+.t-D{--t:var(--d);--th:var(--d-hi);--td:var(--d-deep);--to:var(--d-on);--ts:var(--d-soft)}
+.t-I{--t:var(--i);--th:var(--i-hi);--td:var(--i-deep);--to:var(--i-on);--ts:var(--i-soft)}
+.t-S{--t:var(--s);--th:var(--s-hi);--td:var(--s-deep);--to:var(--s-on);--ts:var(--s-soft)}
+.t-C{--t:var(--c);--th:var(--c-hi);--td:var(--c-deep);--to:var(--c-on);--ts:var(--c-soft)}
+.ico{width:1em;height:1em;display:inline-block;vertical-align:-.12em;fill:currentColor;flex:none}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:700;border-radius:999px;padding:1px 11px;background:linear-gradient(180deg,var(--th),var(--t));color:var(--to);box-shadow:0 2px 0 var(--td)}
+
+/* compass: the signature, raised glossy tiles */
+.compass{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:6px}
+.q{position:relative;overflow:hidden;border:0;border-radius:16px;padding:14px;min-height:100px;display:flex;flex-direction:column;gap:2px;text-align:start;color:var(--to);
+  background:linear-gradient(155deg,var(--th),var(--t) 60%,var(--td));box-shadow:0 5px 0 var(--td),0 12px 24px color-mix(in srgb,var(--t) 35%,transparent);transition:transform .12s,box-shadow .12s}
+.q::before{content:"";position:absolute;inset:0 0 55% 0;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0));pointer-events:none}
+.q:active{transform:translateY(4px);box-shadow:0 1px 0 var(--td)}
+.q b{font-size:19px;position:relative;display:flex;align-items:center;gap:6px}
+.q span{font-size:13.5px;opacity:.93;position:relative}
+.q.sel{outline:3px solid var(--ink);outline-offset:3px}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft);font-weight:700;padding:0 6px}
+.axis.center{justify-content:center}
+.mini4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mini4 button{border:0;border-radius:12px;padding:10px 4px;font-size:14px;font-weight:700;color:var(--to);background:linear-gradient(160deg,var(--th),var(--t));box-shadow:0 4px 0 var(--td);display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.55}
+.mini4 button.on{opacity:1;outline:3px solid var(--ink);outline-offset:2px}
+.mini4 .ico{font-size:20px}
+
+/* profile hero */
+.hero{position:relative;overflow:hidden;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;color:var(--to);
+  background:linear-gradient(150deg,var(--th),var(--t) 55%,var(--td));box-shadow:0 6px 0 var(--td),0 14px 30px color-mix(in srgb,var(--t) 35%,transparent)}
+.hero::before{content:"";position:absolute;width:200px;height:200px;border-radius:50%;inset-inline-end:-70px;top:-90px;background:rgba(255,255,255,.14)}
+.hero > *{position:relative;z-index:1}
+.hero h1{font-size:30px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hero .sub{font-size:17px;opacity:.88}
+.hero .eyebrow{color:inherit;opacity:.85}
+.hero .btn{background:#fff;color:#13213a;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.hero .btn.line{background:rgba(255,255,255,.16);color:inherit;box-shadow:none;border:1.5px solid rgba(255,255,255,.55)}
+.clarity{align-self:flex-start;font-size:13.5px;font-weight:700;border-radius:999px;padding:1px 11px;background:rgba(255,255,255,.88);color:#13213a}
+
+/* bars and scales */
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(92px,auto) 1fr 42px;gap:10px;align-items:center;font-size:14.5px;font-weight:700}
+.bar .lb{display:flex;align-items:center;gap:5px}
+.bar .lb .ico{color:var(--t)}
+.bar .tr{height:12px;background:var(--chip);border-radius:99px;overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:99px;background:linear-gradient(180deg,var(--th),var(--t));transform-origin:var(--origin,right);animation:grow .7s cubic-bezier(.2,.8,.2,1) both .1s}
+:lang(fr) .bar .tr i{--origin:left}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.bar .n{font-variant-numeric:tabular-nums;text-align:end;color:var(--ink-soft);font-family:Poppins,sans-serif;font-size:13.5px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp > div{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+
+.mp{display:flex;flex-direction:column;gap:6px;padding-block:12px;border-top:1px solid var(--line)}
+.mp:first-of-type{border-top:0;padding-top:0}
+.line{position:relative;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--chip),var(--line),var(--chip));margin:6px 6px 0}
+.line i{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--gold);border:3px solid var(--paper);box-shadow:0 2px 6px rgba(0,0,0,.25);transform:translate(50%,-50%)}
+:lang(fr) .line i{transform:translate(-50%,-50%)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft);font-weight:700}
+.pole{align-self:flex-start;font-weight:700;font-size:14px;padding:1px 12px;border-radius:999px;background:var(--gold-soft);border:1px solid var(--gold)}
+
+/* test */
+.prog{height:8px;background:var(--chip);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;border-radius:99px;background:var(--gold);transition:width .3s}
+.qtitle{display:flex;gap:10px;align-items:flex-start}
+.qtitle .emo{font-size:34px;line-height:1}
+.opt{border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:13px 15px;text-align:start;width:100%;line-height:1.55;font-weight:400;box-shadow:0 3px 0 var(--line-deep);transition:transform .1s,box-shadow .1s,border-color .15s}
+.opt:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line-deep)}
+.opt.picked{border-color:var(--ink);background:var(--chip);opacity:.7}
+.opt.x{border-style:dashed;color:var(--ink-soft)}
+.opt.ok{border-color:var(--s);background:var(--s-soft);box-shadow:0 3px 0 var(--s-deep)}
+.opt.bad{border-color:var(--d);background:var(--d-soft);box-shadow:0 3px 0 var(--d-deep)}
+.opt:disabled{cursor:default}
+.step{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;padding:3px 12px;border-radius:999px;background:var(--gold-soft);border:1px solid var(--gold);align-self:flex-start}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale button{border:2px solid var(--line);background:var(--paper);border-radius:12px;height:54px;box-shadow:0 3px 0 var(--line-deep);display:grid;place-items:center}
+.scale button i{display:block;border-radius:50%;background:var(--ink)}
+.scale button:nth-child(1) i,.scale button:nth-child(5) i{width:22px;height:22px}
+.scale button:nth-child(2) i,.scale button:nth-child(4) i{width:15px;height:15px;opacity:.75}
+.scale button:nth-child(3) i{width:10px;height:10px;opacity:.5}
+.scale.k3{grid-template-columns:repeat(3,1fr)}
+.scale.k3 button{height:auto;padding:10px 6px;font-size:14px;font-weight:700}
+.poles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.poles div{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:15px;background:var(--paper)}
+.poles div:last-child{text-align:end}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick.three{grid-template-columns:repeat(3,1fr)}
+.pick button{border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:12px 8px;font-weight:700;box-shadow:0 3px 0 var(--line-deep);display:flex;flex-direction:column;align-items:center;gap:2px}
+.pick button small{font-weight:400;color:var(--ink-soft);font-size:13px}
+.pick button.on{border-color:var(--ink);background:var(--chip);box-shadow:0 3px 0 var(--ink)}
+.speak{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;align-self:flex-start}
+
+/* situations and phrases: colour on the label only, sentences on neutral */
+.sc-item{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:start;width:100%;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:13px 15px;box-shadow:0 3px 0 var(--line-deep)}
+.sc-item small{color:var(--ink-soft);display:block;font-size:14px;line-height:1.5;margin-top:2px}
+.sc-item .go{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--chip);font-weight:700}
+.tip{border-radius:14px;padding:14px;background:var(--paper);display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-inline-start:5px solid var(--t)}
+.say{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;background:var(--page);border-inline-start:3px solid var(--gold);border-radius:10px;padding:9px 12px;line-height:1.7}
+.copy{border:1px solid var(--line);background:var(--paper);border-radius:999px;font-size:13px;font-weight:700;padding:2px 11px;flex:none}
+.warn{border-radius:10px;padding:10px 12px;background:var(--d-soft);font-size:15px}
+.phr{display:flex;flex-direction:column;gap:7px}
+details.more{border-top:1px dashed var(--line);padding-top:8px}
+details.more summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--ink-soft);list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"+ ";color:var(--gold);font-weight:700}
+details.more[open] summary::before{content:"− "}
+details.more > div{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.ethic{border-radius:12px;padding:10px 12px;background:var(--gold-soft);border:1px solid var(--gold);font-size:14.5px}
+
+/* team */
+.q .members{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;position:relative}
+.member{display:inline-flex;align-items:center;border:0;background:rgba(255,255,255,.92);color:#13213a;border-radius:999px;padding:1px 10px;font-size:13.5px;font-weight:700;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.q .count{position:absolute;inset-inline-end:12px;top:8px;font-family:Poppins,sans-serif;font-size:24px;font-weight:700;opacity:.9}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.field label{font-size:14px;color:var(--ink-soft);font-weight:700}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--page);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.note{border-radius:12px;padding:10px 14px;background:var(--gold-soft);font-size:14.5px}
+.mprow{display:grid;grid-template-columns:1fr;gap:6px;padding-block:8px;border-top:1px solid var(--line)}
+.mprow .seg button{font-size:13px;padding:6px 2px}
+details.lib{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;border-inline-start:5px solid var(--t)}
+details.lib summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details.lib summary::-webkit-details-marker{display:none}
+details.lib summary small{color:var(--ink-soft);display:block;font-size:14px;line-height:1.5;font-weight:400}
+details.lib summary::after{content:"+";flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--chip);font-weight:700;color:var(--gold)}
+details.lib[open] summary::after{content:"−"}
+details.lib>div{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.seg.rel{margin-bottom:4px}
+.mpnote{font-size:13px;color:var(--ink-soft)}
+.code{font-family:Poppins,sans-serif;font-weight:700;font-size:26px;letter-spacing:3px;direction:ltr;text-align:center;background:var(--page);border:2px dashed var(--gold);border-radius:12px;padding:8px}
+
+/* overlay for the image card */
+.ov{position:fixed;inset:0;z-index:30;background:rgba(5,10,20,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px}
+.ov img{max-width:100%;max-height:68vh;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.ov .row{justify-content:center}
+.ov p{color:#fff;font-size:14px;text-align:center}
+
+/* gate */
+.gate{min-height:70vh;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.gate input{text-align:center;font-family:Poppins,sans-serif;font-size:20px;letter-spacing:2px}
+.err{color:var(--d);font-size:14.5px;min-height:22px;text-align:center}
+
+/* bottom tabs */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.tabs-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:5px 6px}
+.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:0;padding:5px 2px;border-radius:12px;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+.tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on{color:var(--ink);background:var(--gold-soft)}
+.tabs button.on svg{stroke:var(--gold)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px));background:var(--head);color:var(--head-text);padding:8px 18px;border-radius:10px;font-size:14.5px;z-index:40;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.foot{font-size:13.5px;color:var(--ink-soft);text-align:center;padding-top:4px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<header class="top"><div class="top-in">
+  <button class="brand" data-act="home"><span class="logo" aria-hidden="true"><i style="background:var(--d)"></i><i style="background:var(--i)"></i><i style="background:var(--c)"></i><i style="background:var(--s)"></i></span><b id="brand">شفرة الناس</b></button>
+  <select class="ctxsel" id="ctxsel" aria-label="context"></select>
+  <div class="lang" role="group" aria-label="Langue / اللغة">
+    <button id="l-ar" data-act="lang" data-v="ar">ع</button>
+    <button id="l-fr" data-act="lang" data-v="fr">FR</button>
+  </div>
+  <button class="gear" data-act="settings" id="gear" aria-label="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></button>
+</div></header>
+
+<main id="main"></main>
+<nav class="tabs" id="nav"><div class="tabs-in" id="tabs"></div></nav>
+<div id="ovl"></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="bank.js"></script>
+<script src="content.js"></script>
+<script src="content2.js"></script>
+<script src="content3.js"></script>
+<script>
+/* ================= CONFIG ================= */
+/* Access codes: FNV-1a hash of the code in capitals, without spaces or dashes. Current code: CHIFRA-26 */
+var ACCESS = ['32621250'];
+
+/* ================= UI STRINGS ================= */
+var U = {
+  rel_q:L('شكون هو بالنسبة ليك؟','Qui est-ce pour vous ?'), rel_child:L('مع صغيري','Avec mon enfant'), rel_spouse:L('مع شريكي','Avec mon conjoint'),
+  theme_t:L('شكل الشاشة','Affichage'), theme_light:L('☀️ فاتح','☀️ Clair'), theme_dark:L('🌙 داكن','🌙 Sombre'),
+  mp_him_t:L('شنوة يحرّكو؟ (الميتا-برامج)','Qu’est-ce qui le fait avancer ? (méta-programmes)'),
+  mp_him_d:L('اختار اللي تعرفو عليه، وخلّي «؟» كان ما تعرفش. يتعبّى وحدو من «إقرا» ولا من البطاقة متاعو.','Choisissez ce que vous savez de lui, laissez « ? » sinon. Rempli tout seul depuis « Lire » ou depuis sa fiche.'),
+  mp_his_t:L('كلّمو بالطريقة اللي تحرّكو','Parlez-lui de la façon qui le fait avancer'),
+  lib_t:L('كيفاش تتعامل معاه في مواقف الحياة','Comment faire avec lui au quotidien'),
+  lib_d:L('%n مواقف، محسوبين على نوعو%m. اضغط على موقف.','%n situations, calculées selon son type%m. Touchez une situation.'),
+  lib_m:L(' وعلى شنوة يحرّكو',' et ce qui le fait avancer'),
+  lib_none:L('ما فماش مواقف لهذا المجال.','Pas de situations pour ce contexte.'),
+  lib_mp_hint:L('زيد الميتا-برامج الفوق باش تولّي الجمل على قياسو.','Réglez les méta-programmes ci-dessus pour des phrases sur mesure.'),
+  mp_home_t:L('شنوة يحرّك الناس؟','Qu’est-ce qui fait avancer les gens ?'),
+  mp_home_d:L('DISC يقلك كيفاش الشخص يتصرّف. الميتا-برامج يقولولك شنوة يحرّكو: يجري لهدف ولا يتفادى مشكل، يحب الصورة الكبيرة ولا التفاصيل، يقرّر وحدو ولا يحتاج رأي الناس. حطّهم على الشخص في «أنا وهو» وتاخذ شنوة تقول في كل موقف.','DISC dit comment la personne agit. Les méta-programmes disent ce qui la fait avancer : viser un but ou éviter un problème, vue d’ensemble ou détails, décider seul ou avoir besoin d’avis. Réglez-les dans « Moi et lui » et obtenez quoi dire dans chaque situation.'),
+  mp_home_btn:L('حطّ الفلاتر على شخص','Régler les filtres d’une personne'),
+  your_mp_t:L('شنوة يحرّكك إنت','Ce qui vous fait avancer'),
+  read_flex:L('كيفاش نتعامل معاه','Comment faire avec lui'),
+  brand:L('شفرة الناس','Code Humain'),
+  back:L('→ رجوع','← Retour'), prevQ:L('→ اللي فات','← Précédent'), stop:L('→ وقّف','← Arrêter'),
+  ctx_family:L('العايلة','Famille'), ctx_personal:L('الأصحاب','Amis'), ctx_pro:L('الخدمة','Travail'),
+  ctxl_family:L('العايلة والكوبل','Famille et couple'), ctxl_personal:L('الأصحاب والناس اللي حولك','Amis et entourage'), ctxl_pro:L('الخدمة والبيع والفريق','Travail, vente, équipe'),
+  team_family:L('عايلتي','Ma famille'), team_personal:L('ناسي','Mes proches'), team_pro:L('فريقي','Mon équipe'),
+  map_family:L('خريطة العايلة','Carte de la famille'), map_personal:L('خريطة الناس القريبين','Carte de mes proches'), map_pro:L('خريطة الفريق','Carte de l’équipe'),
+  tab_home:L('شفرتي','Mon code'), tab_read:L('إقرا','Lire'), tab_flex:L('أنا وهو','Moi et lui'), tab_scen:L('مواقف','Situations'),
+  gate_t:L('مرحبا بيك','Bienvenue'), gate_d:L('الأبليكاسيون هذي للمشاركين في الورشة. اكتب الكود اللي عطاهولك المكوّن.','Cette application est réservée aux participants de l’atelier. Saisissez le code donné par le formateur.'),
+  gate_ph:L('الكود','Code'), gate_btn:L('ادخل','Entrer'), gate_err:L('الكود موش صحيح. عاود ولا اسأل المكوّن.','Code incorrect. Réessayez ou demandez au formateur.'),
+  start_eyebrow:L('ابدا من هنا','Commencez ici'), start_title:L('اكتشف شفرتك','Découvrez votre code'),
+  start_desc:L('تست في جزئين: كيفاش تتصرف، وشنوة يحرّكك ويخليك تقرر. الأسئلة تتبدّل حسب العمر والمجال.','Un test en deux parties : votre façon d’agir, et ce qui vous motive et vous fait décider. Les questions s’adaptent à l’âge et au domaine.'),
+  start_btn:L('ابدا التست','Commencer le test'), your_code:L('شفرتك','Votre code'), see_card:L('شوف البطاقة','Voir la carte'), retake:L('عاود التست','Refaire le test'),
+  no_ctx_result:L('ما عندكش نتيجة في المجال هذا. هاي نتيجتك في «%s».','Pas encore de résultat dans ce domaine. Voici celui de « %s ».'),
+  four:L('الأنماط الأربعة','Les quatre profils'), four_desc:L('كل واحد فينا فيه من الأربعة، أما واحد ولا زوز يغلبو. انقر على نمط باش تعرفو أكثر.','Chacun a un peu des quatre, mais un ou deux dominent. Touchez un profil pour en savoir plus.'),
+  fast:L('↑ سريع','↑ Rapide'), slow:L('↓ هادي','↓ Posé'), task:L('المهمة','Tâche'), people:L('الناس','Personnes'),
+  quiz_title:L('تمرّن: شكون هذا؟','Entraînement : qui est-ce ?'), quiz_desc:L('جمل وتصرفات من الحياة، وإنت تخمّن النمط. 10 أسئلة تتبدّل كل مرة.','Des phrases du quotidien : devinez le profil. 10 questions différentes à chaque fois.'), quiz_btn:L('ابدا التمرين','Commencer'),
+  flex_promo_t:L('أنا وهو: كيفاش نتأقلم؟','Moi et lui : comment m’adapter ?'), flex_promo_d:L('اختار نمطك ونمط اللي قدامك، تخرجلك شنوة تبدّل في روحك ووين الصدام وجملة تبدا بيها.','Choisissez votre profil et le sien : ce que vous changez, où ça frotte, une phrase pour commencer.'),
+  disclaimer:L('أداة تواصل وتعلّم، مبنية على نموذج DISC العام والميتا-برامج في الـ PNL. موش تشخيص نفسي، والنمط موش حكم على حد.','Outil de communication et d’apprentissage, basé sur le modèle DISC général et les méta-programmes de la PNL. Ce n’est pas un diagnostic psychologique ; un profil n’est pas un jugement.'),
+  ethic:L('الهدف نفهمو الناس ونحترموهم، موش نتحكمو فيهم. وكان ما تعرفش، اسألو هو: «شنوة يناسبك؟»','Le but est de comprendre et respecter les gens, pas de les manipuler. En cas de doute, demandez-lui : « qu’est-ce qui te convient ? »'),
+  ethic_team:L('النمط يعاون باش تحكيو مع بعضكم خير. ما تستعملوش باش تحكم على حد، ولا تختار شكون يترقّى ولا شكون يخرج.','Le profil sert à mieux communiquer. Ne l’utilisez pas pour juger quelqu’un, ni pour décider d’une promotion ou d’un départ.'),
+  setup_title:L('قبل ما نبداو','Avant de commencer'), who_q:L('شكون باش يعدّي التست؟','Qui passe le test ?'),
+  who_adult:L('كبير','Adulte'), who_adult_s:L('16 سنة وفوق','16 ans et plus'), who_teen:L('مراهق','Ado'), who_teen_s:L('من 13 لـ 15','13 à 15 ans'), who_kid:L('صغير','Enfant'), who_kid_s:L('من 7 لـ 12','7 à 12 ans'),
+  ctx_q:L('في أنهو مجال تحب تعرف روحك؟','Dans quel domaine voulez-vous vous découvrir ?'),
+  ctx_hint:L('نفس الشخص ينجم يتصرف بطريقة في الدار وبطريقة أخرى في الخدمة. اعمل التست في كل مجال وقارن.','Une même personne peut agir différemment à la maison et au travail. Faites le test dans chaque domaine et comparez.'),
+  kid_hint:L('بابا ولا ماما يقرالو الأسئلة (ولا ينقر على 🔊)، والصغير يختار. كان ما يعرفش، يختار «ما نعرفش».','Un parent lit les questions (ou touche 🔊) et l’enfant choisit. S’il ne sait pas, il choisit « Je ne sais pas ».'),
+  teen_hint:L('جاوب وحدك، بالصراحة. ما فماش جواب غالط.','Réponds seul, honnêtement. Il n’y a pas de mauvaise réponse.'),
+  keep_note:L('نتيجتك القديمة تتحفظ في الأرشيف، ما تتمسحش.','Votre ancien résultat est gardé dans l’historique.'),
+  go:L('يلا نبداو','C’est parti'), dur:L('قريب %n دقايق','Environ %n minutes'),
+  part:L('الجزء','Partie'),
+  part1_t:L('كيفاش تتصرف','Votre façon d’agir'), part1_d:L('في كل سؤال تختار زوز: اللي يشبهلك أكثر، واللي ما يشبهلكش أكثر.','À chaque question, deux choix : ce qui vous ressemble le plus, puis ce qui vous ressemble le moins.'), part1_tech:L('نموذج DISC','Modèle DISC'),
+  part1_dk:L('اختار اللي تعملو في العادة.','Choisis ce que tu fais d’habitude.'),
+  part2_t:L('شنوة يحرّكك ويخليك تقرر','Ce qui vous motive et vous fait décider'), part2_d:L('جملتين متقابلين: قول وين إنت بيناتهم، من «هذي» لـ «هاذيكا».','Deux phrases opposées : indiquez où vous vous situez entre les deux.'), part2_tech:L('الميتا-برامج في الـ PNL','Méta-programmes (PNL)'),
+  part3_t:L('كيفاش تقتنع','Comment vous êtes convaincu'), part3_d:L('سؤالين: بأنهي طريقة تقتنع، وقداش من مرة يلزمك.','Deux questions : par quel canal, et combien de fois.'),
+  qcount:L('سؤال','questions'), continue:L('كمّل','Continuer'),
+  most:L('الأقرب ليا','Le plus moi'), least:L('الأبعد عليا','Le moins moi'),
+  most_q:L('1 · أنهو الأقرب ليك؟','1 · Lequel vous ressemble le plus ?'), least_q:L('2 · وأنهو الأبعد عليك؟','2 · Et lequel le moins ?'),
+  scale_hint:L('نقرة وحدة: الدايرة الكبيرة = برشا، الصغيرة في الوسط = الزوز كيف كيف.','Un toucher : grand rond = tout à fait, petit rond au centre = les deux autant.'),
+  both:L('الزوز','Les deux'), dk:L('🤷 ما نعرفش','🤷 Je ne sais pas'), listen:L('🔊 اسمع','🔊 Écouter'),
+  honest:L('اختار اللي يشبهلك في الحقيقة، موش اللي تحب تكونو.','Choisissez ce qui vous ressemble vraiment, pas ce que vous aimeriez être.'),
+  card:L('بطاقة شفرتي','Ma carte'), p1:L('كيفاش تتصرف','Votre façon d’agir'), p2:L('شنوة يحرّكك','Ce qui vous motive'),
+  clear:L('نمط واضح','Profil net'), mid:L('واضح نوعا ما','Profil assez net'), close:L('متقارب بين زوز','Proche entre deux'),
+  clear_d:L('النمط الأول باين بالوضوح.','Le premier profil ressort nettement.'), mid_d:L('النمط الأول يغلب، والثاني قريب منو.','Le premier domine, le second est proche.'), close_d:L('النمطين متقاربين برشا: إقرا الزوز وشوف أنهو يشبهلك أكثر.','Les deux profils sont très proches : lisez les deux et voyez lequel vous ressemble le plus.'),
+  now_note:L('هذا نمطك توا، في مجال «%s». موش حكم نهائي: ينجم يتبدّل حسب الموقف والوقت.','Voici votre profil aujourd’hui, en « %s ». Ce n’est pas définitif : il peut varier selon la situation et le moment.'),
+  kid_frame:L('هذي موش «عنوان» للصغير. هي مدخل باش تحكيو مع بعضكم: إقرالو النتيجة واسألو «تحس روحك هكا؟»','Ce n’est pas une étiquette pour l’enfant. C’est un point de départ pour en parler : lisez-lui le résultat et demandez « tu te reconnais ? »'),
+  strengths:L('نقاط القوة','Points forts'), blind:L('ردّ بالك من','Points de vigilance'), stress:L('تحت الضغط:','Sous stress :'),
+  motiv:L('شنوة يحرّكو','Ce qui le motive'), decide:L('كيفاش يقرر','Comment il décide'),
+  how_win:L('كيفاش الناس يحكيو معاك خير','Comment les autres peuvent mieux vous parler'), how_win_d:L('ورّي هالجمل لعايلتك ولا لفريقك:','Montrez ces phrases à vos proches ou à votre équipe :'),
+  mp_title:L('شنوة يحرّكك ويخليك تقرر','Ce qui vous motive et vous fait décider'), balanced:L('الزوز','Les deux'),
+  balanced_d:L('عندك من الزوز، حسب الموقف.','Vous avez des deux, selon la situation.'),
+  conv_t:L('كيفاش تقتنع','Comment vous êtes convaincu'), conv_d:L('ردّ بالك: الناس يقنعو غيرهم بالطريقة اللي يقتنعو بيها هوما. قناتك موش ضرورة قناة اللي قدامك.','Attention : on convainc souvent les autres comme on aime être convaincu. Votre canal n’est pas forcément le leur.'),
+  for_parents:L('للوالدين: كيفاش تتعامل معاه','Pour les parents : comment l’accompagner'),
+  cmp_t:L('في الدار مقابل في الخدمة','À la maison vs au travail'), cmp_d:L('نفس الشخص، زوز مجالات. الفرق عادي: يورّي كيفاش تتأقلم.','Même personne, deux domaines. L’écart est normal : il montre comment vous vous adaptez.'),
+  img_btn:L('صورة للواتساب','Image pour WhatsApp'), copy_result:L('انسخ النص','Copier le texte'), copied:L('تنسخت','Copié'), copy_fail:L('ما نجمتش ننسخ، اختار النص بيدك','Copie impossible, sélectionnez le texte'), copy:L('انسخ','Copier'),
+  img_share:L('ابعث','Partager'), img_save:L('سجّل','Enregistrer'), img_close:L('سكّر','Fermer'), img_hint:L('كان البوتونات ما خدموش: اضغط مطوّل على الصورة وسجّلها.','Si les boutons ne marchent pas : appui long sur l’image pour l’enregistrer.'),
+  saved:L('تسجّلت','Enregistré'), declined:L('ما تسجّلتش','Non enregistré'),
+  likes:L('يحب','Il aime'), fears:L('يقلقو','Ce qui l’inquiète'), talk:L('كيفاش تحكي معاه','Comment lui parler'), avoid:L('ما تعملش:','À éviter :'),
+  in_family:L('في العايلة والكوبل','En famille et en couple'), at_work:L('في الخدمة','Au travail'), as_kid:L('كي يكون صغير','Quand c’est un enfant'), with_friends:L('مع الأصحاب','Entre amis'),
+  phrases_for:L('جمل تخدم معاه','Phrases qui marchent avec lui'),
+  history:L('الأرشيف','Historique'), history_d:L('نتائجك اللي فاتت، الأحدث الفوق.','Vos résultats précédents, du plus récent au plus ancien.'), open:L('حل','Ouvrir'),
+  read_eyebrow:L('إقرا اللي قدامك','Lire l’autre'), read_title:L('اعرف نمط حد آخر في دقيقتين','Repérez le profil de quelqu’un en deux minutes'),
+  read_desc:L('11 سؤال على اللي لاحظتو عليه. تخرجلك كيفاش تحكي معاه وكيفاش يقتنع.','11 questions sur ce que vous observez. Vous saurez comment lui parler et comment il est convaincu.'),
+  read_name:L('اسمو ولا حرفو الأول (اختياري)','Son prénom ou son initiale (facultatif)'), read_ph:L('مثلا: سامي','ex. : Sami'),
+  read_kid_q:L('الشخص هذا:','Cette personne est :'), read_start:L('ابدا','Commencer'),
+  read_tip_t:L('نصيحة قبل ما تبدا','Conseil avant de commencer'), read_tip:L('لاحظ كيفاش يتصرف في العادة، موش في نهار واحد كان زعفان فيه. وكان ما تعرفش، اختار «ما نعرفش».','Observez son comportement habituel, pas un jour où il était contrarié. Si vous ne savez pas, choisissez « Je ne sais pas ».'),
+  person:L('الشخص','La personne'), approx:L('النمط التقريبي','Profil probable'), to_convince:L('كيفاش يقتنع','Comment il est convaincu'),
+  conf_hi:L('ثقة عالية','Confiance élevée'), conf_mid:L('ثقة متوسطة','Confiance moyenne'), conf_lo:L('ثقة ضعيفة: لاحظ أكثر','Confiance faible : observez encore'),
+  read_unknown:L('ما نجمتش نحدد من ملاحظاتك. اختار النمط اللي تحسو الأقرب:','Vos observations ne suffisent pas. Choisissez le profil qui vous semble le plus proche :'),
+  more_phr:L('جمل أخرى','Autres phrases'), channel_t:L('ورّيلو بالطريقة هذي','Montrez-lui de cette façon'),
+  add_to:L('زيدو لـ ','Ajouter à '), another:L('شخص آخر','Une autre personne'), approx_note:L('نتيجة تقريبية من ملاحظاتك. كل ما تعرفو أكثر، كل ما تولّي أدق.','Résultat approximatif tiré de vos observations. Plus vous le connaissez, plus il sera précis.'),
+  added:L('تزاد','Ajouté'),
+  flex_title:L('أنا وهو','Moi et lui'), flex_desc:L('التأقلم هو قلب التكوين: موش تبدّل شخصيتك، تبدّل طريقتك في الحديث.','S’adapter est le cœur de la méthode : on ne change pas de personnalité, on change sa façon de communiquer.'),
+  me:L('أنا','Moi'), him:L('هو / هي','L’autre'), from_test:L('من التست متاعك','D’après votre test'), pick_me:L('ما عملتش التست بعد. اختار نمطك بيدك ولا','Pas encore de test. Choisissez votre profil ou'), do_test:L('اعمل التست','faites le test'),
+  from_team:L('ولا اختار شخص من','ou choisissez quelqu’un de'),
+  you_with:L('إنت %a مع %b','Vous (%a) avec %b'), adapt:L('شنوة تبدّل في روحك','Ce que vous ajustez'), clash:L('وين ينجم يصير الصدام','Où ça peut frotter'), opener:L('جملة تبدا بيها','Une phrase pour commencer'),
+  his_mp:L('اللي تعرفو على %s','Ce que vous savez de %s'),
+  your_adapt:L('إنت %s: كيفاش تتأقلم','Vous êtes %s : comment vous adapter'),
+  scen_title:L('المواقف','Situations'), scen_desc:L('موقف من الحياة، وكيفاش تتصرف حسب نمط الشخص اللي قدامك، بجمل جاهزة.','Une situation réelle et comment agir selon le profil de la personne, avec des phrases prêtes à l’emploi.'),
+  sub_scen:L('مواقف','Situations'), sub_phr:L('جمل','Phrases'), sub_msg:L('ميساجات','Messages'),
+  all:L('الكل','Tout'), if_he:L('كان هو','S’il est'), avoid_all:L('مع الكل، تجنّب:','Avec tous, évitez :'), with_mp:L('حسب شنوة يحرّكو:','Selon ce qui le motive :'),
+  dont_know:L('ما تعرفش نمطو؟','Vous ne connaissez pas son profil ?'), read_it:L('إقراه في دقيقتين','Lisez-le en deux minutes'),
+  phr_title:L('بنك الجمل','Banque de phrases'), phr_desc:L('جمل جاهزة حسب الشخص اللي قدامك. انقر «انسخ» واستعملها.','Des phrases prêtes selon votre interlocuteur. Touchez « Copier ».'),
+  by_type:L('حسب النمط','Selon le profil'), by_mp:L('حسب شنوة يحرّكو','Selon ce qui le motive'),
+  msg_title:L('ميساجات جاهزة','Messages prêts'), msg_desc:L('اختار نمط الحريف، اكتب اسمو والربح اللي يجيبهولو، وابعث.','Choisissez le profil du client, son prénom et le bénéfice, puis envoyez.'),
+  msg_name:L('اسم الحريف','Prénom du client'), msg_x:L('الربح ولا النتيجة','Le bénéfice ou le résultat'), msg_x_ph:L('مثلا: وقت أكثر مع العايلة','ex. : plus de temps en famille'),
+  send_wa:L('ابعث في واتساب','Envoyer sur WhatsApp'),
+  team_desc:L('حط الناس اللي معاك على المربع. انقر على اسم باش تحل البطاقة متاعو.','Placez vos proches sur la carte. Touchez un prénom pour ouvrir sa fiche.'),
+  example_note:L('هذا مثال. كي تزيد أول شخص، المثال يتنحّى.','Ceci est un exemple. Il disparaît dès que vous ajoutez une personne.'),
+  notice:L('أسئلة للنقاش','Questions à se poser'), add_person:L('زيد شخص','Ajouter une personne'), name:L('الاسم','Prénom'), name_ph:L('الاسم ولا الحرف الأول','Prénom ou initiale'),
+  type:L('النمط','Profil'), add:L('زيد','Ajouter'), name_first:L('اكتب الاسم قبل','Saisissez d’abord un prénom'),
+  privacy:L('الأسماء تبقى في تليفونك برك. استعمل الحرف الأول كان تحب.','Les prénoms restent sur votre téléphone. Utilisez une initiale si vous préférez.'),
+  remove:L('نحّي من الخريطة','Retirer de la carte'), notes:L('ملاحظات','Notes'), notes_ph:L('شنوة لاحظت؟ شنوة يخدم معاه؟','Vos observations, ce qui marche avec lui'),
+  save:L('سجّل','Enregistrer'), unknown:L('؟','?'), see_flex:L('شوف «أنا وهو» معاه','Voir « Moi et lui » avec lui'),
+  missing:L('ما فماش «%s» في الخريطة.','Aucun « %s » sur la carte.'), dominant:L('«%s» يغلب (%n من %t).','« %s » domine (%n sur %t).'),
+  miss_D:L('شكون ياخذ القرار ويدفع للنتيجة؟','Qui tranche et pousse vers le résultat ?'), miss_I:L('شكون يحمّس ويجيب ناس جدد؟','Qui motive et attire de nouvelles personnes ?'),
+  miss_S:L('شكون يحافظ على الجو والمتابعة؟','Qui garde l’harmonie et assure le suivi ?'), miss_C:L('شكون يراجع الأرقام والتفاصيل؟','Qui vérifie les chiffres et les détails ?'),
+  dom_D:L('كيفاش تقسمو القرارات باش ما يصيرش صراع؟','Comment partager les décisions sans bras de fer ?'), dom_I:L('شكون يضمن المتابعة والتفاصيل؟','Qui garantit le suivi et les détails ?'),
+  dom_S:L('شكون يقول «نبدّلو» كي يلزم؟','Qui ose dire « on change » quand il le faut ?'), dom_C:L('كيفاش تثبتو وقت القرار باش ما يتأخرش؟','Comment fixer une date de décision pour ne pas traîner ?'),
+  squad_t:L('الفريق المشترك','Équipe partagée'), squad_d:L('الشاف يعمل كود، كل واحد من الفريق يعمل التست ويبعث نتيجتو بالكود، والشاف يشوف الكل.','Le responsable crée un code ; chaque membre fait le test et envoie son résultat avec ce code ; le responsable voit tout.'),
+  squad_new:L('اعمل فريق جديد','Créer une équipe'), squad_join:L('ادخل لفريق','Rejoindre une équipe'), squad_code:L('كود الفريق','Code de l’équipe'),
+  squad_send:L('ابعث نتيجتي','Envoyer mon résultat'), squad_sent:L('نتيجتك تبعثت للفريق','Résultat envoyé à l’équipe'), squad_need:L('اعمل التست قبل باش تبعث نتيجتك.','Faites d’abord le test pour envoyer votre résultat.'),
+  squad_mine:L('الفرق اللي عملتهم','Vos équipes'), squad_load:L('شوف شكون دخل','Voir les membres'), squad_import:L('زيدهم للخريطة','Les ajouter à la carte'), squad_empty:L('حتى حد ما دخل بعد.','Personne pour l’instant.'),
+  squad_share:L('ابعث للفريق: «حل شفرة الناس ← فريقي ← ادخل لفريق، واكتب الكود %s»','À envoyer à l’équipe : « Ouvrez Code Humain → Mon équipe → Rejoindre, code %s »'),
+  squad_priv:L('يتبعث الاسم والنمط وشنوة يحرّكك برك. أي حد عندو الكود ينجم يشوف القائمة، وكل واحد لازم يكون عندو حساب Claude.','Seuls le prénom, le profil et les motivations sont envoyés. Toute personne ayant le code peut voir la liste ; chacun doit avoir un compte Claude.'),
+  squad_err:L('ما نجمتش نوصل للفريق. عاود بعد شوية.','Impossible de joindre l’équipe. Réessayez plus tard.'),
+  set_t:L('الإعدادات','Réglages'), del_t:L('امسح معطياتي','Effacer mes données'), del_d:L('يمسح النتائج والأرشيف والخريطة من التليفون هذا.','Efface résultats, historique et carte de ce téléphone.'),
+  del_sure:L('متأكد؟ ما تنجمش ترجعهم.','Sûr ? C’est définitif.'), del_yes:L('إيه، امسح','Oui, effacer'), del_no:L('لا','Non'), deleted:L('تمسح كل شي','Tout est effacé'),
+  bk_t:L('نسخة احتياطية','Sauvegarde'), bk_d:L('سجّل معطياتك في ملف، وارجعهم في تليفون آخر.','Enregistrez vos données dans un fichier et restaurez-les sur un autre téléphone.'),
+  bk_export:L('سجّل الملف','Exporter'), bk_import:L('رجّع من ملف','Importer'), bk_ok:L('رجعو المعطيات','Données restaurées'), bk_bad:L('الملف هذا موش متاعنا','Fichier non reconnu'),
+  inst_t:L('حطها على شاشة التليفون','L’ajouter à l’écran d’accueil'), inst_d:L('آيفون: Safari ← زر المشاركة ← «Sur l’écran d’accueil». أندرويد: Chrome ← ⋮ ← «Ajouter à l’écran d’accueil».','iPhone : Safari → Partager → « Sur l’écran d’accueil ». Android : Chrome → ⋮ → « Ajouter à l’écran d’accueil ».'),
+  lock:L('سكّر بالكود','Verrouiller'),
+  which_type:L('أنهو نمط؟','Quel profil ?'), which_mp:L('أنهو واحد؟','Lequel ?'), correct:L('صحيح','bonnes'),
+  right:L('صحيح.','Exact.'), wrong:L('موش هذا.','Pas tout à fait.'), next_q:L('السؤال الجاي','Question suivante'), see_score:L('شوف النتيجة','Voir le score'),
+  score:L('النتيجة','Score'), again:L('عاود','Recommencer'),
+  sc_hi:L('عينك قوية. جرّب «إقرا» على ناس حقيقيين.','Bel œil ! Essayez « Lire » sur de vraies personnes.'), sc_mid:L('باهي. عاود التمرين بعد يومين باش تثبت.','Bien. Refaites l’exercice dans deux jours pour ancrer.'), sc_lo:L('عادي في البداية. إقرا الأنماط الأربعة وعاود.','Normal au début. Relisez les quatre profils et recommencez.'),
+  kid_badge:L('صغير','Enfant'), teen_badge:L('مراهق','Ado')
+};
+var READ_CH = {k:'channel',q:L('باش يقتنع، يحتاج أكثر:','Pour être convaincu, il a surtout besoin de :'),o:[['see',L('يشوف (صور، فيديو، عرض)','Voir (photos, vidéo, démonstration)')],['hear',L('يسمع من حد يثق فيه','Entendre quelqu’un de confiance')],['read',L('يقرا (أرقام، تعاليق، وثيقة)','Lire (chiffres, avis, document)')],['do',L('يجرّب بيدو','Essayer lui-même')],['x',L('ما نعرفش','Je ne sais pas')]]};
+var READ_ALL = READ_Q.map(function(q){ var has=q.o.some(function(o){return o[0]==='x'}); return has?q:{k:q.k,q:q.q,o:q.o.concat([['x',L('ما نعرفش','Je ne sais pas')]])}; }).concat([READ_CH]);
+
+/* ================= STATE ================= */
+var store = {
+  get:function(k,d){try{var v=localStorage.getItem('sn3_'+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set:function(k,v){try{localStorage.setItem('sn3_'+k,JSON.stringify(v))}catch(e){}},
+  old:function(k){try{var v=localStorage.getItem('sn2_'+k);return v?JSON.parse(v):null}catch(e){return null}}
+};
+function rkey(r){ return r.who==='adult' ? 'adult-'+r.ctx : r.who; }
+var S = {lang:store.get('lang','ar'), ctx:store.get('ctx','family'), rel:store.get('rel','child'), theme:store.get('theme','light'), tab:'home', view:null,
+  results:store.get('results',null), history:store.get('history',[]), team:store.get('team',null),
+  squads:store.get('squads',[]), unlocked:store.get('unlocked',false),
+  test:null, setup:null, read:null, quiz:null, scenSub:'scen', scenFilter:null, scenOpen:null, typeOpen:null, histOpen:null,
+  flex:{me:null,other:null,who:null,mp:{}}, member:null, msgType:'D', msgName:'', msgX:'', confirmDel:false, squad:{}};
+(function migrate(){
+  if(!S.results){ S.results={}; var o=store.old('result'); if(o){ S.results[rkey(o)]=o; S.history=[o]; } }
+  if(!S.team){ S.team=store.old('team')||{family:[],personal:[],pro:[]}; }
+  ['family','personal','pro'].forEach(function(c){ S.team[c]=S.team[c]||[]; });
+})();
+function saveAll(){ store.set('results',S.results); store.set('history',S.history); store.set('team',S.team); store.set('squads',S.squads); }
+function t(x){ if(x && typeof x==='object' && 'ar' in x) return x[S.lang]; return x; }
+function u(k){ return t(U[k]); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}); }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;} return a; }
+function mpById(id){ for(var i=0;i<MPS.length;i++) if(MPS[i].id===id) return MPS[i]; }
+function tn(k){ return t(TYPES[k].name); }
+function fnv(s){ var h=0x811c9dc5; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return h.toString(16); }
+function pName(m){ return S.lang==='fr' && m.f ? m.f : m.n; }
+function sep(){ return S.lang==='fr'?', ':'، '; }
+
+/* current result for the active context, else the newest adult/teen one */
+function curResult(){ var r=S.results['adult-'+S.ctx]; if(r) return r; var h=S.history.filter(function(x){return x.who!=='kid'}); return h[0]||null; }
+function myType(){ var r=curResult(); return r?r.primary:null; }
+function mpPole(x){ return x==null?null:(typeof x==='string'?x:x.p); }
+function mpVal(x){ if(x==null) return 0; if(typeof x==='string') return x==='a'?-1.5:x==='b'?1.5:0; return x.v; }
+function pctOf(r){ if(r.pct) return r.pct; var tot=0,o={}; ['D','I','S','C'].forEach(function(k){tot+=Math.max(r.disc[k],0)}); ['D','I','S','C'].forEach(function(k){o[k]=Math.round(Math.max(r.disc[k],0)/(tot||1)*100)}); return o; }
+
+/* ================= HELPERS ================= */
+var SHAPES={D:'<path d="M12 3l9.5 17h-19z"/>',I:'<path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/>',S:'<circle cx="12" cy="12" r="9"/>',C:'<rect x="3.5" y="3.5" width="17" height="17" rx="2"/>'};
+function ico(k){ return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+SHAPES[k]+'</svg>'; }
+function tagT(k,pre){ return '<span class="tag t-'+k+'">'+ico(k)+(pre?pre+' ':'')+tn(k)+'</span>'; }
+function sayBox(x){ var s=t(x); return '<div class="say"><span>«'+esc(s)+'»</span><button class="copy" data-act="copy" data-v="'+esc(s)+'">'+u('copy')+'</button></div>'; }
+function list(arr){ return '<ul class="dots">'+arr.map(function(x){return '<li>'+esc(t(x))+'</li>'}).join('')+'</ul>'; }
+function tile(k,extra){ var T=TYPES[k]; return '<button class="q t-'+k+'" data-act="type" data-v="'+k+'"><b>'+ico(k)+t(T.name)+'</b><span>'+t(T.axis)+'</span><span>'+t(T.short)+'</span>'+(extra||'')+'</button>'; }
+function axesTop(){ return '<div class="axis center"><span>'+u('fast')+'</span></div>'; }
+function axesBottom(){ return '<div class="axis"><span>'+u('task')+'</span><span>'+u('slow')+'</span><span>'+u('people')+'</span></div>'; }
+function compass(){ return '<div class="stack" style="gap:6px">'+axesTop()+'<div class="compass">'+tile('D')+tile('I')+tile('C')+tile('S')+'</div>'+axesBottom()+'</div>'; }
+function backBtn(act,label){ return '<button class="back" data-act="'+act+'">'+(label||u('back'))+'</button>'; }
+function ctxLabel(c){ return u('ctx_'+c); }
+function rLabel(r){ return r.who==='kid'?u('kid_badge'):r.who==='teen'?u('teen_badge'):ctxLabel(r.ctx); }
+function mini4(act,sel){ return '<div class="mini4">'+['D','I','S','C'].map(function(k){return '<button class="t-'+k+(sel===k?' on':'')+'" data-act="'+act+'" data-v="'+k+'">'+ico(k)+tn(k)+'</button>'}).join('')+'</div>'; }
+function ctxText(T,c){ return c==='pro'?['at_work',T.work]:c==='family'?['in_family',T.family]:null; }
+/* examples by relation: child / spouse (family), friend (personal), work (pro keeps the original content) */
+function famRel(){ return S.rel==='spouse'?'spouse':'child'; }
+function relOf(){ return S.ctx==='family'?famRel():S.ctx==='personal'?'friend':'work'; }
+function talkOf(k){ var r=relOf(), x=TALK[r]&&TALK[r][k]; return x?{talk:x.talk,avoid:t(x.avoid)}:{talk:TYPES[k].talk,avoid:TYPES[k].avoid.map(t).join(sep())+'.'}; }
+function phOf(k){ var r=relOf(); return (PH[r]&&PH[r][k])||TYPE_PHRASES[k]; }
+function openOf(me,k){ var r=relOf(); return (OPEN[r]&&OPEN[r][k])||FLEX[me][k].open; }
+function mpPh(id,p){ var r=relOf(); return (MPP[r]&&MPP[r][id]&&MPP[r][id][p])||mpById(id)[p].phrases.slice(0,2); }
+function relSeg(force){ if(!force && S.ctx!=='family') return ''; return '<div class="seg rel">'+['child','spouse'].map(function(k){return '<button class="'+(famRel()===k?'on':'')+'" data-act="rel" data-v="'+k+'">'+u('rel_'+k)+'</button>'}).join('')+'</div>'; }
+function talkBlock(k,n){ var x=talkOf(k); return '<h3>'+u('talk')+'</h3>'+list(n?x.talk.slice(0,n):x.talk)+'<div class="warn"><b>'+u('avoid')+'</b> '+esc(x.avoid)+'</div>'; }
+function scenFor(c,rel){ return SCEN.map(function(s,i){return {s:s,i:i}}).filter(function(x){ return (c==='all'||x.s.ctx===c) && (c!=='family'||!rel||!x.s.rel||x.s.rel===rel); }); }
+function mpSegRows(mp,act){ return MPS.map(function(m){ var v=mpPole(mp[m.id])||'u'; return '<div class="mprow"><span class="small"><b>'+t(m.name)+'</b></span><div class="seg">'+[['a',t(m.a.name)],['mix',u('both')],['b',t(m.b.name)],['u',u('unknown')]].map(function(o){return '<button class="'+(v===o[0]?'on':'')+'" data-act="'+act+'" data-v="'+m.id+':'+o[0]+'">'+esc(o[1])+'</button>'}).join('')+'</div></div>'}).join(''); }
+function mpSet(mp){ return MPS.filter(function(m){var p=mpPole(mp&&mp[m.id]);return p==='a'||p==='b'}).map(function(m){return {m:m,p:mpPole(mp[m.id])}}); }
+
+/* ================= HOME / TYPE ================= */
+function viewHome(){
+  if(S.view==='setup') return viewSetup();
+  if(S.view==='test') return viewTest();
+  if(S.view==='result') return viewResult(S.histOpen!=null?S.history[S.histOpen]:curResult());
+  if(S.view==='type') return viewType(S.typeOpen);
+  if(S.view==='quiz') return viewQuiz();
+  if(S.view==='settings') return viewSettings();
+  var r=curResult(), top;
+  if(r){
+    var T=TYPES[r.primary], other = r.who==='adult' && r.ctx!==S.ctx;
+    top=(other?'<p class="note">'+u('no_ctx_result').replace('%s',rLabel(r))+'</p>':'')+
+      '<section class="hero t-'+r.primary+'"><span class="eyebrow">'+u('your_code')+' · '+rLabel(r)+'</span>'+
+      '<h1>'+ico(r.primary)+t(T.name)+(r.secondary?' <span class="sub">+ '+tn(r.secondary)+'</span>':'')+'</h1><p>'+t(T.desc)+'</p>'+
+      '<div class="row"><button class="btn" data-act="go" data-v="result">'+u('see_card')+'</button><button class="btn line" data-act="setup">'+u('retake')+'</button></div></section>';
+  } else {
+    top='<section class="cover"><span class="eyebrow">'+u('start_eyebrow')+'</span><h1>'+u('start_title')+'</h1><p>'+u('start_desc')+'</p>'+
+      '<button class="btn block" data-act="setup">'+u('start_btn')+'</button></section>';
+  }
+  var hist = S.history.length>1 ? '<section class="card"><h2 class="edge">'+u('history')+'</h2><p class="small muted">'+u('history_d')+'</p>'+
+    S.history.slice(0,8).map(function(h,i){return '<div class="row between t-'+h.primary+'"><span class="row" style="gap:8px">'+tagT(h.primary)+'<span class="small muted">'+rLabel(h)+' · <span class="ltr">'+h.date+'</span></span></span><button class="link small" data-act="hist" data-v="'+i+'">'+u('open')+'</button></div>'}).join('')+'</section>' : '';
+  return top+
+   '<section class="card"><h2 class="edge">'+u('flex_promo_t')+'</h2><p class="small muted">'+u('flex_promo_d')+'</p><button class="btn ghost block" data-act="tab" data-v="flex">'+u('tab_flex')+'</button></section>'+
+   '<section class="card"><div class="row between"><h2 class="edge">'+u('mp_home_t')+'</h2><span class="tech">'+u('part2_tech')+'</span></div><p class="small muted">'+u('mp_home_d')+'</p>'+
+     (r&&r.mp&&r.who==='adult'?'<details class="more"><summary>'+u('your_mp_t')+'</summary><div>'+mpRows(r.mp)+'</div></details>':'')+
+     '<button class="btn ghost block" data-act="tab" data-v="flex">'+u('mp_home_btn')+'</button></section>'+
+   '<section class="card"><h2 class="edge">'+u('four')+'</h2><p class="small muted">'+u('four_desc')+'</p>'+compass()+'</section>'+
+   '<section class="card"><div class="row between"><h2 class="edge">'+u('quiz_title')+'</h2><span class="pole">10</span></div><p class="small muted">'+u('quiz_desc')+'</p><button class="btn ghost block" data-act="quiz">'+u('quiz_btn')+'</button></section>'+
+   hist+'<p class="foot">'+u('disclaimer')+'</p>';
+}
+function viewType(k){
+  var T=TYPES[k], me=myType();
+  return backBtn('home')+
+   '<section class="hero t-'+k+'"><span class="eyebrow">'+t(T.axis)+'</span><h1>'+ico(k)+t(T.name)+'</h1><p>'+t(T.desc)+'</p></section>'+
+   '<section class="card edge t-'+k+'"><h3>'+u('motiv')+'</h3><p>'+t(T.motiv)+'</p><h3>'+u('decide')+'</h3><p>'+t(T.decide)+'</p></section>'+
+   '<section class="card edge t-'+k+'"><h3>'+u('likes')+'</h3>'+list(T.likes)+'<h3>'+u('fears')+'</h3>'+list(T.fears)+'</section>'+
+   '<section class="card edge t-'+k+'"><h3>'+u('strengths')+'</h3>'+list(T.strengths)+'<h3>'+u('blind')+'</h3>'+list(T.blind)+'<p class="small muted"><b>'+u('stress')+'</b> '+t(T.stress)+'</p></section>'+
+   '<section class="card edge t-'+k+'">'+relSeg()+talkBlock(k)+'<h3>'+u('phrases_for')+'</h3><div class="phr">'+phOf(k).slice(0,3).map(sayBox).join('')+'<details class="more"><summary>'+u('more_phr')+'</summary><div>'+phOf(k).slice(3).map(sayBox).join('')+'</div></details></div></section>'+
+   (me?flexCard(me,k,null):'')+
+   '<section class="card edge t-'+k+'"><h3>'+u('in_family')+'</h3><p>'+t(T.family)+'</p><h3>'+u('at_work')+'</h3><p>'+t(T.work)+'</p><h3>'+u('as_kid')+'</h3><p>'+t(T.kid)+'</p></section>';
+}
+
+/* ================= TEST ================= */
+function viewSetup(){
+  var su=S.setup, has=su.who==='adult'?S.results['adult-'+su.ctx]:S.results[su.who];
+  var mins = su.who==='kid'?6:su.who==='teen'?8:12;
+  return backBtn('home')+
+   '<section class="card"><h1>'+u('setup_title')+'</h1><h3>'+u('who_q')+'</h3>'+
+   '<div class="pick three">'+['adult','teen','kid'].map(function(w){return '<button class="'+(su.who===w?'on':'')+'" data-act="who" data-v="'+w+'">'+u('who_'+w)+'<small>'+u('who_'+w+'_s')+'</small></button>'}).join('')+'</div>'+
+   (su.who==='adult'?
+     '<h3>'+u('ctx_q')+'</h3><div class="pick three">'+['family','personal','pro'].map(function(c){return '<button class="'+(su.ctx===c?'on':'')+'" data-act="sctx" data-v="'+c+'">'+ctxLabel(c)+'<small>'+u('ctxl_'+c)+'</small></button>'}).join('')+'</div><p class="small muted">'+u('ctx_hint')+'</p>'
+     :'<p class="note">'+u(su.who==='kid'?'kid_hint':'teen_hint')+'</p>')+
+   (has?'<p class="small muted">'+u('keep_note')+'</p>':'')+
+   '<p class="small muted">'+u('dur').replace('%n',mins)+'</p>'+
+   '<button class="btn block" data-act="begin">'+u('go')+'</button></section>';
+}
+function mk(kind,item){ return {kind:kind,q:item.q,e:item.e,o:shuffle(item.o)}; }
+function mpItems(bank,n){ var out=[]; Object.keys(bank).forEach(function(id){ shuffle(bank[id]).slice(0,n).forEach(function(r){ out.push({kind:'mps',id:id,q:r[0],a:r[1],b:r[2]}); }); }); return shuffle(out); }
+function buildTest(who,ctx){
+  var parts=[];
+  if(who==='kid'){
+    parts.push({key:1,qs:shuffle(DISC_KID).slice(0,10).map(function(x){return mk('disc',x)})});
+    parts.push({key:2,qs:mpItems(MP_KID,3)});
+  } else if(who==='teen'){
+    parts.push({key:1,qs:shuffle(DISC_TEEN).slice(0,10).map(function(x){return mk('disc2',x)})});
+    parts.push({key:2,qs:mpItems(MP_TEEN,3)});
+  } else {
+    parts.push({key:1,qs:shuffle(shuffle(DISC_GEN).slice(0,6).concat(shuffle(DISC_CTX[ctx]).slice(0,6))).map(function(x){return mk('disc2',x)})});
+    parts.push({key:2,qs:mpItems(MP_BANK,3)});
+    parts.push({key:3,qs:[{kind:'conv',id:'channel',q:CONV.channel.q,o:CONV.channel.o},{kind:'conv',id:'count',q:CONV.count.q,o:CONV.count.o}]});
+  }
+  return {who:who,ctx:ctx,parts:parts,p:0,i:-1,sub:0,ans:parts.map(function(){return []})};
+}
+function viewTest(){
+  var T=S.test, P=T.parts[T.p], kid=T.who==='kid';
+  var total=0, done=0; T.parts.forEach(function(pp,ix){ total+=pp.qs.length; if(ix<T.p) done+=pp.qs.length; }); done+=Math.max(T.i,0);
+  var head='<div class="stack" style="gap:6px"><div class="row between"><span class="eyebrow">'+u('part')+' '+P.key+' / '+T.parts.length+' · '+u('part'+P.key+'_t')+'</span><span class="small muted ltr">'+done+' / '+total+'</span></div><div class="prog"><i style="width:'+(done/total*100)+'%"></i></div></div>';
+  if(T.i<0){
+    var desc = P.key===1 && kid ? u('part1_dk') : u('part'+P.key+'_d');
+    var tech = u('part'+P.key+'_tech')||'';
+    return backBtn('testback')+head+
+     '<section class="cover"><span class="pill">'+u('part')+' '+P.key+'</span><h1>'+u('part'+P.key+'_t')+'</h1>'+(U['part'+P.key+'_tech']?'<span class="small" style="color:var(--head-sub)">'+tech+'</span>':'')+'<p>'+desc+'</p><p class="small">'+P.qs.length+' '+u('qcount')+'</p><button class="btn block" data-act="partgo">'+u('continue')+'</button></section>';
+  }
+  var q=P.qs[T.i], body='';
+  var qhead='<div class="qtitle">'+(q.e?'<span class="emo" aria-hidden="true">'+q.e+'</span>':'')+'<h2>'+esc(t(q.q))+'</h2></div>'+(kid?'<button class="speak" data-act="speak" data-v="'+esc(t(q.q))+'">'+u('listen')+'</button>':'');
+  if(q.kind==='disc2'){
+    var a=T.ans[T.p][T.i]||{};
+    body='<span class="step">'+(T.sub===0?u('most_q'):u('least_q'))+'</span><div class="stack">'+q.o.map(function(o){ var pk=T.sub===1&&a.m===o[0];
+      return '<button class="opt'+(pk?' picked':'')+'" data-act="ans" data-v="'+o[0]+'"'+(pk?' disabled':'')+'>'+(pk?'<b>'+u('most')+' · </b>':'')+esc(t(o[1]))+'</button>'}).join('')+'</div>';
+  } else if(q.kind==='disc'){
+    body='<div class="stack">'+q.o.map(function(o){return '<button class="opt" data-act="ans" data-v="'+o[0]+'">'+esc(t(o[1]))+'</button>'}).join('')+'<button class="opt x" data-act="ans" data-v="x">'+u('dk')+'</button></div>';
+  } else if(q.kind==='mps'){
+    if(kid){
+      body='<div class="stack"><button class="opt" data-act="ans" data-v="-2">'+esc(t(q.a))+'</button><button class="opt x" data-act="ans" data-v="0">'+u('both')+' / '+u('dk')+'</button><button class="opt" data-act="ans" data-v="2">'+esc(t(q.b))+'</button></div>';
+    } else {
+      body='<div class="poles"><div>'+esc(t(q.a))+'</div><div>'+esc(t(q.b))+'</div></div><div class="scale" role="group">'+[-2,-1,0,1,2].map(function(v){return '<button data-act="ans" data-v="'+v+'" aria-label="'+v+'"><i></i></button>'}).join('')+'</div><p class="small muted">'+u('scale_hint')+'</p>';
+    }
+  } else {
+    body='<div class="stack">'+q.o.map(function(o){return '<button class="opt" data-act="ans" data-v="'+o[0]+'">'+esc(t(o[1]))+'</button>'}).join('')+'</div>';
+  }
+  return backBtn('testback',u('prevQ'))+head+qhead+(q.kind==='disc2'&&T.sub===0?'<p class="small muted">'+u('honest')+'</p>':'')+body;
+}
+function finishTest(){
+  var T=S.test, raw={D:0,I:0,S:0,C:0}, mpc={}, conv={}, n=0, two=false;
+  T.parts.forEach(function(P,pi){ P.qs.forEach(function(q,qi){ var a=T.ans[pi][qi];
+    if(q.kind==='disc2'){ two=true; n++; raw[a.m]++; raw[a.l]--; }
+    else if(q.kind==='disc'){ if(a!=='x'){ raw[a]++; n++; } }
+    else if(q.kind==='mps'){ mpc[q.id]=mpc[q.id]||[]; mpc[q.id].push(+a); }
+    else conv[q.id]=a; }); });
+  var order=['D','I','S','C'].sort(function(x,y){return raw[y]-raw[x]});
+  var base=two?n:0, sum=0, pct={}; order.forEach(function(k){sum+=Math.max(raw[k]+base,0)}); order.forEach(function(k){pct[k]=Math.round(Math.max(raw[k]+base,0)/(sum||1)*100)});
+  var gap=raw[order[0]]-raw[order[1]];
+  var clarity = two ? (gap>=4?'clear':gap>=2?'mid':'close') : (gap>=3?'clear':gap>=2?'mid':'close');
+  var mp={}; Object.keys(mpc).forEach(function(id){ var arr=mpc[id], v=arr.reduce(function(s,x){return s+x},0)/arr.length; mp[id]={v:Math.round(v*100)/100,p:v<=-0.5?'a':v>=0.5?'b':'mix'}; });
+  var r={who:T.who,ctx:T.ctx,disc:raw,pct:pct,primary:order[0],secondary:clarity==='clear'?null:order[1],clarity:clarity,mp:mp,conv:Object.keys(conv).length?conv:null,date:new Date().toISOString().slice(0,10)};
+  S.results[rkey(r)]=r; S.history.unshift(r); S.history=S.history.slice(0,30); saveAll();
+  S.test=null; S.view='result'; S.histOpen=0;
+}
+function mpRows(mp){
+  return MPS.map(function(m){ var x=mp[m.id]; if(x==null) return '';
+    var p=mpPole(x), v=mpVal(x), pos=(v+2)/4*100;
+    var pole=p==='mix'?u('balanced'):t(m[p].name), d=p==='mix'?u('balanced_d'):t(m[p].desc);
+    return '<div class="mp"><div class="row between"><b>'+t(m.name)+'</b><span class="pole">'+esc(pole)+'</span></div><span class="tech">'+t(m.tech||m.name)+'</span>'+
+      '<div class="line"><i style="inset-inline-start:calc('+pos+'% - 9px)"></i></div><div class="ends"><span>'+t(m.a.name)+'</span><span>'+t(m.b.name)+'</span></div><p class="small muted">'+esc(d)+'</p></div>'; }).join('');
+}
+function barsOf(r){ var pc=pctOf(r); return '<div class="bars">'+['D','I','S','C'].map(function(k){return '<div class="bar t-'+k+'"><span class="lb">'+ico(k)+tn(k)+'</span><span class="tr"><i style="width:'+pc[k]+'%"></i></span><span class="n">'+pc[k]+'%</span></div>'}).join('')+'</div>'; }
+function viewResult(r){
+  if(!r){ S.view=null; return viewHome(); }
+  var T=TYPES[r.primary], cl=r.clarity||'mid';
+  var conv='';
+  if(r.conv){ var ch=CONV.channel.o.filter(function(o){return o[0]===r.conv.channel})[0], ct=CONV.count.o.filter(function(o){return o[0]===r.conv.count})[0];
+    if(ch&&ct) conv='<section class="card"><h2 class="edge">'+u('conv_t')+'</h2><p><b>'+esc(t(ch[1]))+'</b> · '+esc(t(ct[1]))+'</p><p class="small muted">'+u('conv_d')+'</p></section>'; }
+  var young=r.who!=='adult';
+  var kid = young ? '<section class="card gold"><p>'+u('kid_frame')+'</p></section><section class="card edge t-'+r.primary+'"><h3>'+u('for_parents')+'</h3><p>'+t(T.kid)+'</p>'+list(TALK.child[r.primary].talk)+'</section>' : '';
+  var cx = r.who==='adult' ? ctxText(T,r.ctx) : null;
+  var cmp='';
+  var fa=S.results['adult-family'], pr=S.results['adult-pro'];
+  if(r.who==='adult' && fa && pr && (r===fa||r===pr)){
+    cmp='<section class="card"><h2 class="edge">'+u('cmp_t')+'</h2><p class="small muted">'+u('cmp_d')+'</p><div class="cmp"><div class="t-'+fa.primary+'"><span class="small muted">'+ctxLabel('family')+'</span>'+tagT(fa.primary)+barsMini(fa)+'</div><div class="t-'+pr.primary+'"><span class="small muted">'+ctxLabel('pro')+'</span>'+tagT(pr.primary)+barsMini(pr)+'</div></div></section>';
+  }
+  return backBtn('home')+
+   '<section class="hero t-'+r.primary+'"><span class="eyebrow">'+u('card')+' · '+rLabel(r)+' · <span class="ltr">'+r.date+'</span></span>'+
+   '<h1>'+ico(r.primary)+t(T.name)+(r.secondary?' <span class="sub">+ '+tn(r.secondary)+'</span>':'')+'</h1><span class="clarity">'+u(cl)+'</span><p>'+t(T.desc)+'</p></section>'+
+   '<section class="card"><div class="row between"><h2 class="edge">'+u('p1')+'</h2><span class="tech">DISC</span></div>'+barsOf(r)+'<p class="small muted">'+u(cl+'_d')+' '+u('now_note').replace('%s',rLabel(r))+'</p></section>'+
+   kid+
+   '<section class="card edge t-'+r.primary+'"><h3>'+u('strengths')+'</h3>'+list(T.strengths)+'<h3>'+u('blind')+'</h3>'+list(T.blind)+'<p class="small muted"><b>'+u('stress')+'</b> '+t(T.stress)+'</p></section>'+
+   (cx?'<section class="card edge t-'+r.primary+'"><h3>'+u(cx[0])+'</h3><p>'+t(cx[1])+'</p></section>':'')+
+   (!young?'<section class="card edge t-'+r.primary+'"><h3>'+u('how_win')+'</h3><p class="small muted">'+u('how_win_d')+'</p>'+list(T.talk)+'</section>':'')+
+   '<section class="card"><div class="row between"><h2 class="edge">'+u('p2')+'</h2><span class="tech">'+u('part2_tech')+'</span></div>'+mpRows(r.mp)+'</section>'+
+   conv+cmp+
+   '<div class="row"><button class="btn goldb" data-act="img">'+u('img_btn')+'</button><button class="btn ghost" data-act="share">'+u('copy_result')+'</button><button class="btn ghost" data-act="setup">'+u('retake')+'</button></div>'+
+   '<p class="foot">'+u('disclaimer')+'</p>';
+}
+function barsMini(r){ var pc=pctOf(r); return ['D','I','S','C'].map(function(k){return '<div class="bar t-'+k+'" style="grid-template-columns:22px 1fr 34px;gap:6px"><span class="lb">'+ico(k)+'</span><span class="tr"><i style="width:'+pc[k]+'%"></i></span><span class="n">'+pc[k]+'</span></div>'}).join(''); }
+
+/* ================= IMAGE CARD ================= */
+function cssVar(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function wrap(cx,text,maxW){ var words=String(text).split(' '), lines=[], cur=''; words.forEach(function(w){ var tst=cur?cur+' '+w:w; if(cx.measureText(tst).width>maxW && cur){ lines.push(cur); cur=w; } else cur=tst; }); if(cur) lines.push(cur); return lines; }
+function makeCard(r){
+  var W=1080,H=1350, cv=document.createElement('canvas'); cv.width=W; cv.height=H; var cx=cv.getContext('2d');
+  var rtl=S.lang==='ar', f=rtl?'KacstOne, Poppins, sans-serif':'Poppins, KacstOne, sans-serif';
+  var col={D:'#D7262E',I:'#F2B300',S:'#1C9A57',C:'#1D6AD6'}, deep={D:'#97141A',I:'#B07E00',S:'#106637',C:'#11478F'}, on={D:'#fff',I:'#2A1E00',S:'#fff',C:'#fff'};
+  cx.fillStyle='#13213a'; cx.fillRect(0,0,W,H);
+  cx.strokeStyle='rgba(201,151,47,.35)'; cx.lineWidth=4; cx.beginPath(); cx.arc(rtl?60:W-60,90,230,0,Math.PI*2); cx.stroke();
+  cx.direction=rtl?'rtl':'ltr'; cx.textAlign=rtl?'right':'left'; var X=rtl?W-80:80;
+  // mini compass logo
+  var lx=rtl?80:W-160; [['D',0,0],['I',44,0],['C',0,44],['S',44,44]].forEach(function(a){cx.fillStyle=col[a[0]]; roundRect(cx,lx+a[1],70+a[2],38,38,8); cx.fill();});
+  cx.fillStyle='#c9972f'; cx.font='700 40px '+f; cx.fillText(u('brand'),X,110);
+  cx.fillStyle='#c3cad9'; cx.font='400 30px '+f; cx.fillText(u('card')+' · '+rLabel(r),X,160);
+  // profile tile
+  var k=r.primary, T=TYPES[k]; cx.fillStyle=deep[k]; roundRect(cx,70,222,W-140,330,36); cx.fill(); cx.fillStyle=col[k]; roundRect(cx,70,210,W-140,330,36); cx.fill();
+  cx.fillStyle='rgba(255,255,255,.18)'; roundRect(cx,70,210,W-140,120,36); cx.fill();
+  cx.fillStyle=on[k]; cx.font='700 92px '+f; cx.fillText(t(T.name),X,330);
+  cx.font='400 34px '+f; cx.fillText(t(T.axis)+(r.secondary?'  ·  + '+tn(r.secondary):''),X,390);
+  cx.font='400 32px '+f; wrap(cx,t(T.short),W-220).slice(0,2).forEach(function(l,i){cx.fillText(l,X,450+i*44)});
+  // bars
+  var pc=pctOf(r), y=620; cx.font='700 34px '+f;
+  ['D','I','S','C'].forEach(function(kk){ cx.fillStyle='#ffffff'; cx.fillText(tn(kk),X,y+12); var bx=rtl?80:340, bw=W-420; cx.fillStyle='rgba(255,255,255,.12)'; roundRect(cx,bx,y-14,bw,30,15); cx.fill();
+    cx.fillStyle=col[kk]; var w=Math.max(bw*pc[kk]/100,30); roundRect(cx,rtl?bx+bw-w:bx,y-14,w,30,15); cx.fill(); y+=74; });
+  // motivations
+  y+=20; cx.fillStyle='#c9972f'; cx.font='700 36px '+f; cx.fillText(u('p2'),X,y); y+=60; cx.font='400 32px '+f; cx.fillStyle='#ffffff';
+  MPS.filter(function(m){return r.mp[m.id]&&mpPole(r.mp[m.id])!=='mix'}).slice(0,4).forEach(function(m){ cx.fillText('• '+t(m[mpPole(r.mp[m.id])].name),X,y); y+=50; });
+  cx.fillStyle='#c3cad9'; cx.font='400 26px '+f; cx.fillText(u('disclaimer').split(/[.،,]/)[0],X,H-70);
+  return cv;
+}
+function roundRect(cx,x,y,w,h,r){ cx.beginPath(); cx.moveTo(x+r,y); cx.arcTo(x+w,y,x+w,y+h,r); cx.arcTo(x+w,y+h,x,y+h,r); cx.arcTo(x,y+h,x,y,r); cx.arcTo(x,y,x+w,y,r); cx.closePath(); }
+var CARD=null;
+function openCard(){
+  var r=S.histOpen!=null?S.history[S.histOpen]:curResult(); if(!r) return;
+  var go=function(){ var cv=makeCard(r); cv.toBlob(function(b){ CARD={blob:b,url:URL.createObjectURL(b)}; renderOverlay(); },'image/png'); };
+  try{ Promise.all([document.fonts.load('700 40px KacstOne'),document.fonts.load('400 30px KacstOne'),document.fonts.load('700 40px Poppins')]).then(go,go); }catch(e){ go(); }
+}
+function renderOverlay(){
+  var el=document.getElementById('ovl');
+  if(!CARD){ el.innerHTML=''; return; }
+  el.innerHTML='<div class="ov" role="dialog"><img src="'+CARD.url+'" alt="'+esc(u('card'))+'"><div class="row"><button class="btn wa" data-act="imgshare">'+u('img_share')+'</button>'+(CAP.downloads?'<button class="btn ghost" data-act="imgsave">'+u('img_save')+'</button>':'')+'<button class="btn ghost" data-act="imgclose">'+u('img_close')+'</button></div><p>'+u('img_hint')+'</p></div>';
+}
+function shareCard(){
+  var file; try{ file=new File([CARD.blob],'shifra.png',{type:'image/png'}); }catch(e){}
+  if(file && navigator.canShare && navigator.canShare({files:[file]})){ navigator.share({files:[file],title:u('brand')}).catch(function(){}); return; }
+  saveCard();
+}
+function saveCard(){
+  if(CAP.downloads){ CAP.downloads.save({filename:'shifra-'+(curResult()||{}).primary+'.png',data:CARD.blob}).then(function(){toast(u('saved'))},function(e){ if(e&&e.code==='declined') toast(u('declined')); }); return; }
+  toast(u('img_hint'));
+}
+
+/* ================= READ ================= */
+function viewRead(){
+  var R=S.read;
+  if(!R){
+    return '<section class="cover"><span class="eyebrow">'+u('read_eyebrow')+'</span><h1>'+u('read_title')+'</h1><p>'+u('read_desc')+'</p></section>'+
+     '<section class="card"><div class="field"><label for="rname">'+u('read_name')+'</label><input id="rname" maxlength="30" placeholder="'+u('read_ph')+'"></div>'+
+     '<h3>'+u('read_kid_q')+'</h3><div class="pick"><button class="'+(!S.readKid?'on':'')+'" data-act="rkid" data-v="0">'+u('who_adult')+'</button><button class="'+(S.readKid?'on':'')+'" data-act="rkid" data-v="1">'+u('who_kid')+'</button></div>'+
+     '<button class="btn block" data-act="readstart">'+u('read_start')+'</button></section>'+
+     '<section class="card gold"><h3>'+u('read_tip_t')+'</h3><p class="small">'+u('read_tip')+'</p></section>';
+  }
+  if(R.i<READ_ALL.length){
+    var q=READ_ALL[R.i];
+    return backBtn('readback',R.i?u('prevQ'):u('back'))+
+     '<div class="stack" style="gap:6px"><div class="row between"><span class="eyebrow">'+(R.name?esc(R.name):u('person'))+'</span><span class="small muted ltr">'+(R.i+1)+' / '+READ_ALL.length+'</span></div><div class="prog"><i style="width:'+(R.i/READ_ALL.length*100)+'%"></i></div></div>'+
+     '<h2>'+esc(t(q.q))+'</h2><div class="stack">'+q.o.map(function(o){return '<button class="opt'+(o[0]==='x'?' x':'')+'" data-act="readans" data-v="'+o[0]+'">'+esc(t(o[1]))+'</button>'}).join('')+'</div>';
+  }
+  var a=R.ans;
+  function axis(k1,k2,pos,neg){ var s=0,known=0; [a[k1],a[k2]].forEach(function(v){ if(v===pos){s++;known++} else if(v===neg){s--;known++} }); return {s:s,known:known,first:a[k1]!=='x'?a[k1]:a[k2]}; }
+  var P=axis('pace','pace2','fast','slow'), F=axis('focus','focus2','task','people');
+  function side(ax,pos){ return ax.s>0?true:ax.s<0?false:(ax.first===pos?true:ax.first==='x'||ax.first==null?null:false); }
+  var fast=side(P,'fast'), task=side(F,'task');
+  if(!R.type && fast!=null && task!=null) R.type=fast?(task?'D':'I'):(task?'C':'S');
+  var conf = (Math.abs(P.s)===2&&Math.abs(F.s)===2)?'conf_hi':(P.s===0||F.s===0)?'conf_lo':'conf_mid';
+  if(R.manual) conf='conf_lo';
+  if(!R.type){
+    return backBtn('readreset')+'<section class="card"><p>'+u('read_unknown')+'</p>'+mini4('readpick',null)+'</section>';
+  }
+  var k=R.type, T=TYPES[k], me=myType();
+  var mps=MPS.filter(function(m){return a[m.id]&&a[m.id]!=='x'});
+  function mpDiv(m){var p=m[a[m.id]];return '<div class="mp"><b>'+t(p.name)+'</b><p class="small muted">'+t(p.talk)+'</p>'+sayBox(mpPh(m.id,a[m.id])[0])+'</div>';}
+  var mpHtml=mps.slice(0,3).map(mpDiv).join('');
+  var mpMore=mps.slice(3).map(mpDiv).join('')+mps.map(function(m){var p=m[a[m.id]];return mpPh(m.id,a[m.id]).slice(1,2).map(sayBox).join('')}).join('');
+  var ch = a.channel && a.channel!=='x' && CONV_TXT && CONV_TXT[a.channel] ? '<section class="card"><h2 class="edge">'+u('channel_t')+'</h2><p>'+esc(t(CONV_TXT[a.channel]))+'</p></section>' : '';
+  var cx = R.kid ? ['as_kid',T.kid] : ctxText(T,S.ctx);
+  return '<section class="hero t-'+k+'"><span class="eyebrow">'+(R.name?esc(R.name)+' · ':'')+u('approx')+'</span><h1>'+ico(k)+t(T.name)+'</h1><span class="clarity">'+u(conf)+'</span><p>'+t(T.desc)+'</p></section>'+
+   (cx?'<section class="card edge t-'+k+'"><h3>'+u(cx[0])+'</h3><p>'+t(cx[1])+'</p></section>':'')+
+   '<section class="card edge t-'+k+'">'+relSeg()+talkBlock(k,3)+sayBox(phOf(k)[0])+'<details class="more"><summary>'+u('more_phr')+'</summary><div>'+phOf(k).slice(1,4).map(sayBox).join('')+'</div></details></section>'+
+   (me?flexCard(me,k,R.name):'')+
+   (mpHtml?'<section class="card"><h2 class="edge">'+u('to_convince')+'</h2>'+mpHtml+(mpMore?'<details class="more"><summary>'+u('more_phr')+'</summary><div>'+mpMore+'</div></details>':'')+'</section>':'')+
+   ch+
+   '<p class="ethic">'+u('ethic')+'</p>'+
+   '<div class="row"><button class="btn" data-act="readsave">'+u('add_to')+u('team_'+S.ctx)+'</button><button class="btn ghost" data-act="readflex">'+u('read_flex')+'</button><button class="btn ghost" data-act="readreset">'+u('another')+'</button></div>'+
+   '<p class="foot">'+u('approx_note')+'</p>';
+}
+
+/* ================= ME AND THEM ================= */
+function flexCard(me,other,name){
+  var F=FLEX[me][other];
+  var title=u('you_with').replace('%a',tn(me)).replace('%b',name?esc(name)+' ('+tn(other)+')':tn(other));
+  return '<section class="card edge t-'+other+'"><div class="row" style="gap:6px">'+tagT(me)+'<span aria-hidden="true">⇄</span>'+tagT(other)+'</div><h2>'+title+'</h2>'+
+   '<h3>'+u('adapt')+'</h3><p>'+t(F.adapt)+'</p><h3>'+u('clash')+'</h3><p>'+t(F.clash)+'</p><h3>'+u('opener')+'</h3>'+sayBox(openOf(me,other))+'</section>';
+}
+function flexMp(){ var F=S.flex, members=S.team[S.ctx]||[], who=F.who!=null?members[F.who]:null; if(who){ who.mp=who.mp||{}; return who.mp; } F.mp=F.mp||{}; return F.mp; }
+function libItem(x,k,set,j){
+  var s=x.s, add='';
+  if(set.length){ var e=set[j%set.length], ph=mpPh(e.m.id,e.p); add='<p class="mpnote"><span class="pole">'+esc(t(e.m[e.p].name))+'</span> '+esc(t(e.m[e.p].talk))+'</p>'+sayBox(ph[j%ph.length]); }
+  return '<details class="lib t-'+k+'"><summary><span><b>'+esc(t(s.t))+'</b><small>'+esc(t(s.s))+'</small></span></summary><div><p>'+esc(t(s[k][0]))+'</p>'+sayBox(s[k][1])+add+
+    '<div class="warn"><b>'+u('avoid')+'</b> '+esc(t(s.no))+'</div>'+(set.length?'':'<p class="small muted"><b>'+u('with_mp')+'</b> '+esc(t(s.mp))+'</p>')+'</div></details>';
+}
+function viewFlex(){
+  var F=S.flex, auto=myType(), me=F.me||auto, other=F.other, members=S.team[S.ctx]||[], who=F.who!=null?members[F.who]:null;
+  if(who) other=who.t;
+  var mp=flexMp(), set=mpSet(mp);
+  var out='<section class="stack"><h1>'+u('flex_title')+'</h1><p class="muted small">'+u('flex_desc')+'</p>'+relSeg()+'</section>'+
+   '<section class="card"><div class="row between"><h3>'+u('me')+'</h3>'+(auto&&!F.me?'<span class="small muted">'+u('from_test')+'</span>':'')+'</div>'+
+   (!auto&&!F.me?'<p class="small muted">'+u('pick_me')+' <button class="link" data-act="setup">'+u('do_test')+'</button>.</p>':'')+mini4('flexme',me)+
+   '<h3>'+u('him')+'</h3>'+mini4('flexother',who?null:other)+
+   (members.length?'<p class="small muted">'+u('from_team')+' «'+u('team_'+S.ctx)+'»:</p><div class="row" style="gap:6px">'+members.map(function(m,i){return '<button class="chip'+(F.who===i?' on':'')+'" data-act="flexwho" data-v="'+i+'">'+esc(m.n)+'</button>'}).join('')+'</div>':'')+
+   '</section>'+
+   '<section class="card"><h3>'+u('mp_him_t')+'</h3><p class="small muted">'+u('mp_him_d')+'</p>'+mpSegRows(mp,'fmp')+'</section>';
+  if(me && other){
+    out+=flexCard(me,other,who?who.n:null)+
+     '<section class="card edge t-'+other+'">'+talkBlock(other,3)+'</section>';
+    if(set.length) out+='<section class="card"><h2 class="edge">'+(who?u('his_mp').replace('%s',esc(who.n)):u('mp_his_t'))+'</h2>'+set.map(function(e){var p=e.m[e.p];return '<div class="mp"><b>'+esc(t(p.name))+'</b><p class="small muted">'+esc(t(p.talk))+'</p>'+mpPh(e.m.id,e.p).map(sayBox).join('')+'</div>'}).join('')+'</section>';
+    var items=scenFor(S.ctx,S.ctx==='family'?famRel():null);
+    out+='<section class="stack"><h2 class="edge">'+u('lib_t')+'</h2>'+(items.length?'<p class="small muted">'+u('lib_d').replace('%n',items.length).replace('%m',set.length?u('lib_m'):'')+'</p>':'<p class="small muted">'+u('lib_none')+'</p>')+
+     (set.length?'':'<p class="small muted">'+u('lib_mp_hint')+'</p>')+items.map(function(x,j){return libItem(x,other,set,j)}).join('')+'</section>';
+    out+='<p class="ethic">'+u('ethic')+'</p>';
+  }
+  return out;
+}
+
+/* ================= SITUATIONS / PHRASES / MESSAGES ================= */
+function viewScen(){
+  if(S.scenSub==='msg' && S.ctx!=='pro') S.scenSub='scen';
+  var seg='<div class="seg">'+(S.ctx==='pro'?['scen','phr','msg']:['scen','phr']).map(function(k){return '<button class="'+(S.scenSub===k?'on':'')+'" data-act="scensub" data-v="'+k+'">'+u('sub_'+k)+'</button>'}).join('')+'</div>';
+  if(S.scenSub==='phr') return seg+viewPhr();
+  if(S.scenSub==='msg') return seg+viewMsg();
+  var me=myType();
+  if(S.scenOpen!=null){
+    var s=SCEN[S.scenOpen];
+    return backBtn('scenclose')+
+     '<section class="card"><span class="eyebrow">'+ctxLabel(s.ctx)+'</span><h1>'+t(s.t)+'</h1><p class="muted">'+t(s.s)+'</p></section>'+
+     ['D','I','S','C'].map(function(k){return '<section class="tip t-'+k+'">'+tagT(k,u('if_he'))+'<p>'+t(s[k][0])+'</p>'+sayBox(s[k][1])+
+       (me?'<details class="more"><summary>'+u('your_adapt').replace('%s',tn(me))+'</summary><div><p class="small">'+t(FLEX[me][k].adapt)+'</p></div></details>':'')+'</section>'}).join('')+
+     '<section class="card"><div class="warn"><b>'+u('avoid_all')+'</b> '+t(s.no)+'</div><p class="small"><b>'+u('with_mp')+'</b> '+t(s.mp)+'</p></section>'+
+     '<p class="foot">'+u('dont_know')+' <button class="link" data-act="tab" data-v="read">'+u('read_it')+'</button></p>';
+  }
+  var f=S.scenFilter||S.ctx;
+  var items=scenFor(f,f==='family'?famRel():null);
+  return seg+'<section class="stack"><h1>'+u('scen_title')+'</h1><p class="muted small">'+u('scen_desc')+'</p>'+
+   '<div class="row" style="gap:6px">'+['family','personal','pro','all'].map(function(c){return '<button class="chip'+(f===c?' on':'')+'" data-act="scenf" data-v="'+c+'">'+(c==='all'?u('all'):ctxLabel(c))+'</button>'}).join('')+'</div>'+(f==='family'?relSeg(true):'')+'</section>'+
+   '<div class="stack">'+items.map(function(x){return '<button class="sc-item" data-act="scen" data-v="'+x.i+'"><span><b>'+t(x.s.t)+'</b><small>'+t(x.s.s)+'</small></span><span class="go">'+(S.lang==='fr'?'›':'‹')+'</span></button>'}).join('')+'</div>';
+}
+function viewPhr(){
+  return '<section class="stack"><h1>'+u('phr_title')+'</h1><p class="muted small">'+u('phr_desc')+'</p></section>'+
+   '<section class="card"><h2 class="edge">'+u('by_type')+'</h2>'+relSeg()+['D','I','S','C'].map(function(k){return '<div class="stack t-'+k+'" style="gap:7px">'+tagT(k)+'<div class="phr">'+phOf(k).slice(0,2).map(sayBox).join('')+'<details class="more"><summary>'+u('more_phr')+'</summary><div>'+phOf(k).slice(2).map(sayBox).join('')+'</div></details></div></div>'}).join('')+'</section>'+
+   '<h2 class="edge">'+u('by_mp')+'</h2>'+
+   MPS.map(function(m){return '<section class="card"><h3>'+t(m.name)+'</h3><span class="tech">'+t(m.tech||m.name)+'</span><p class="small muted">'+t(m.hint)+'</p>'+
+     ['a','b'].map(function(k){return '<div class="stack" style="gap:7px"><span class="pole">'+t(m[k].name)+'</span><span class="small muted">'+t(m[k].talk)+'</span><div class="phr">'+mpPh(m.id,k).map(sayBox).join('')+'<details class="more"><summary>'+u('more_phr')+'</summary><div>'+m[k].phrases.map(sayBox).join('')+'</div></details></div></div>'}).join('')+'</section>'}).join('');
+}
+function fillMsg(m){ return t(m).replace(/\{n\}/g,S.msgName||'...').replace(/\{x\}/g,S.msgX||'...'); }
+function viewMsg(){
+  var k=S.msgType;
+  return '<section class="stack"><h1>'+u('msg_title')+'</h1><p class="muted small">'+u('msg_desc')+'</p></section>'+
+   '<section class="card">'+mini4('msgtype',k)+'<div class="row"><div class="field"><label for="mname">'+u('msg_name')+'</label><input id="mname" data-in="msgName" maxlength="30" value="'+esc(S.msgName)+'"></div>'+
+   '<div class="field"><label for="mx">'+u('msg_x')+'</label><input id="mx" data-in="msgX" maxlength="60" placeholder="'+esc(u('msg_x_ph'))+'" value="'+esc(S.msgX)+'"></div></div></section>'+
+   MSG[k].map(function(m,i){ var txt=fillMsg(m.m); return '<section class="tip t-'+k+'"><b>'+t(m.t)+'</b><div class="say" id="msg'+i+'"><span>'+esc(txt)+'</span></div><div class="row"><button class="btn wa sm" data-act="wa" data-v="'+i+'">'+u('send_wa')+'</button><button class="btn ghost sm" data-act="copymsg" data-v="'+i+'">'+u('copy')+'</button></div></section>'}).join('')+
+   '<p class="ethic">'+u('ethic')+'</p>';
+}
+
+/* ================= TEAM ================= */
+function insights(members){
+  var counts={D:0,I:0,S:0,C:0}; members.forEach(function(m){counts[m.t]++}); var n=members.length, ins=[];
+  if(n>=3){ ['D','I','S','C'].forEach(function(k){ if(counts[k]===0) ins.push(u('missing').replace('%s',tn(k))+' '+u('miss_'+k)); });
+    ['D','I','S','C'].forEach(function(k){ if(counts[k]/n>=0.4) ins.push(u('dominant').replace('%s',tn(k)).replace('%n',counts[k]).replace('%t',n)+' '+u('dom_'+k)); }); }
+  return {counts:counts,ins:ins};
+}
+function viewTeam(){
+  if(S.member!=null) return viewMember();
+  var c=S.ctx, mine=S.team[c]||[], real=mine.length>0, members=real?mine:EXAMPLE_TEAM[c];
+  var I=insights(members);
+  function cell(k){ return '<div class="q t-'+k+'" style="min-height:120px"><b>'+ico(k)+tn(k)+'</b><span class="count">'+I.counts[k]+'</span><div class="members">'+
+    members.map(function(m,i){return m.t===k?(real?'<button class="member" data-act="member" data-v="'+i+'">'+esc(m.n)+'</button>':'<span class="member">'+esc(pName(m))+'</span>'):''}).join('')+'</div></div>'; }
+  return '<section class="stack"><h1>'+u('map_'+c)+'</h1><p class="muted small">'+u('team_desc')+'</p></section>'+
+   (!real?'<p class="note">'+u('example_note')+'</p>':'')+
+   '<div class="stack" style="gap:6px">'+axesTop()+'<div class="compass">'+cell('D')+cell('I')+cell('C')+cell('S')+'</div>'+axesBottom()+'</div>'+
+   (I.ins.length?'<section class="card"><h2 class="edge">'+u('notice')+'</h2>'+list(I.ins)+'</section>':'')+
+   '<p class="ethic">'+u('ethic_team')+'</p>'+
+   '<section class="card"><h2 class="edge">'+u('add_person')+'</h2><div class="row" style="align-items:flex-end"><div class="field"><label for="tname">'+u('name')+'</label><input id="tname" maxlength="30" placeholder="'+u('name_ph')+'"></div>'+
+   '<div class="field" style="flex:0 0 140px"><label for="ttype">'+u('type')+'</label><select id="ttype">'+['D','I','S','C'].map(function(k){return '<option value="'+k+'">'+tn(k)+'</option>'}).join('')+'</select></div></div>'+
+   '<button class="btn block" data-act="add">'+u('add')+'</button><p class="small muted">'+u('dont_know')+' <button class="link" data-act="tab" data-v="read">'+u('read_it')+'</button></p></section>'+
+   squadCard()+
+   '<p class="foot">'+u('privacy')+'</p>';
+}
+function viewMember(){
+  var m=S.team[S.ctx][S.member]; if(!m){ S.member=null; return viewTeam(); }
+  var T=TYPES[m.t], me=myType(); m.mp=m.mp||{};
+  return backBtn('memberclose')+
+   '<section class="hero t-'+m.t+'"><span class="eyebrow">'+u('team_'+S.ctx)+'</span><h1>'+ico(m.t)+esc(m.n)+'</h1><p>'+t(T.name)+' · '+t(T.axis)+'</p></section>'+
+   '<section class="card"><div class="row" style="align-items:flex-end"><div class="field"><label for="mn">'+u('name')+'</label><input id="mn" maxlength="30" value="'+esc(m.n)+'"></div></div>'+
+   '<h3>'+u('type')+'</h3>'+mini4('mtype',m.t)+
+   (S.ctx==='family'?'<h3>'+u('rel_q')+'</h3><div class="seg">'+['child','spouse'].map(function(k){return '<button class="'+((m.rel||'child')===k?'on':'')+'" data-act="mrel" data-v="'+k+'">'+u('rel_'+k)+'</button>'}).join('')+'</div>':'')+
+   '<h3>'+u('mp_title')+'</h3>'+mpSegRows(m.mp,'mmp')+
+   '<div class="field"><label for="mnote">'+u('notes')+'</label><textarea id="mnote" maxlength="600" placeholder="'+esc(u('notes_ph'))+'">'+esc(m.note||'')+'</textarea></div>'+
+   '<button class="btn block" data-act="msave">'+u('save')+'</button></section>'+
+   '<section class="card edge t-'+m.t+'">'+talkBlock(m.t)+'</section>'+
+   (me?flexCard(me,m.t,m.n):'')+
+   '<div class="row"><button class="btn ghost" data-act="mflex">'+u('see_flex')+'</button><button class="btn ghost" data-act="rm">'+u('remove')+'</button></div>';
+}
+function squadCard(){
+  if(!CAP.db) return '';
+  var Q=S.squad, r=curResult();
+  var mine=S.squads.map(function(code){ var lst=Q['l_'+code];
+    return '<div class="stack" style="gap:6px;border-top:1px solid var(--line);padding-top:10px"><div class="code">'+esc(code)+'</div><p class="small muted">'+esc(u('squad_share').replace('%s',code))+'</p>'+
+      '<div class="row"><button class="btn ghost sm" data-act="sqload" data-v="'+esc(code)+'">'+u('squad_load')+'</button>'+(lst&&lst.length?'<button class="btn sm" data-act="sqimport" data-v="'+esc(code)+'">'+u('squad_import')+'</button>':'')+'</div>'+
+      (lst?(lst.length?'<div class="row" style="gap:6px">'+lst.map(function(x){return tagT(x.t,esc(x.name)+' ·')}).join('')+'</div>':'<p class="small muted">'+u('squad_empty')+'</p>'):'')+'</div>'; }).join('');
+  return '<section class="card"><h2 class="edge">'+u('squad_t')+'</h2><p class="small muted">'+u('squad_d')+'</p>'+
+   '<button class="btn ghost block" data-act="sqnew">'+u('squad_new')+'</button>'+(mine?'<h3>'+u('squad_mine')+'</h3>'+mine:'')+
+   '<h3>'+u('squad_join')+'</h3>'+(r?'<div class="row" style="align-items:flex-end"><div class="field"><label for="sqc">'+u('squad_code')+'</label><input id="sqc" maxlength="8" style="text-transform:uppercase;font-family:Poppins,sans-serif"></div><div class="field"><label for="sqn">'+u('name')+'</label><input id="sqn" maxlength="30" placeholder="'+u('name_ph')+'"></div></div><button class="btn block" data-act="sqsend">'+u('squad_send')+'</button>':'<p class="small muted">'+u('squad_need')+'</p>')+
+   '<p class="small muted">'+u('squad_priv')+'</p></section>';
+}
+
+/* ================= SETTINGS ================= */
+function viewSettings(){
+  return backBtn('home')+'<section class="stack"><h1>'+u('set_t')+'</h1></section>'+
+   '<section class="card"><h2 class="edge">'+u('theme_t')+'</h2><div class="seg">'+['light','dark'].map(function(k){return '<button class="'+((S.theme||'light')===k?'on':'')+'" data-act="theme" data-v="'+k+'">'+u('theme_'+k)+'</button>'}).join('')+'</div></section>'+
+   '<section class="card"><h2 class="edge">'+u('bk_t')+'</h2><p class="small muted">'+u('bk_d')+'</p><div class="row"><button class="btn ghost" data-act="export">'+u('bk_export')+'</button><label class="btn ghost" for="imp">'+u('bk_import')+'</label><input id="imp" type="file" accept=".json,application/json" hidden></div></section>'+
+   '<section class="card"><h2 class="edge">'+u('inst_t')+'</h2><p class="small">'+u('inst_d')+'</p></section>'+
+   '<section class="card"><h2 class="edge">'+u('del_t')+'</h2><p class="small muted">'+u('del_d')+'</p>'+
+   (S.confirmDel?'<p><b>'+u('del_sure')+'</b></p><div class="row"><button class="btn danger" data-act="delyes">'+u('del_yes')+'</button><button class="btn ghost" data-act="delno">'+u('del_no')+'</button></div>':'<button class="btn ghost" data-act="del">'+u('del_t')+'</button>')+'</section>'+
+   '<section class="card"><button class="btn ghost block" data-act="lock">'+u('lock')+'</button></section>'+
+   '<p class="ethic">'+u('ethic')+'</p><p class="foot">'+u('disclaimer')+'</p>';
+}
+function exportData(){
+  var data=JSON.stringify({app:'shifra',v:3,results:S.results,history:S.history,team:S.team,squads:S.squads},null,1);
+  if(CAP.downloads){ CAP.downloads.save({filename:'shifra-backup.json',data:data}).then(function(){toast(u('saved'))},function(e){ if(e&&e.code==='declined') toast(u('declined')); else copyText(data); }); }
+  else copyText(data);
+}
+
+/* ================= QUIZ ================= */
+function viewQuiz(){
+  var Z=S.quiz;
+  if(Z.i>=Z.items.length){
+    var sc=Z.score;
+    return '<section class="cover"><span class="eyebrow">'+u('score')+'</span><h1 style="font-size:44px" class="ltr">'+sc+' / '+Z.items.length+'</h1><p>'+(sc>=8?u('sc_hi'):sc>=6?u('sc_mid'):u('sc_lo'))+'</p>'+
+     '<div class="row"><button class="btn" data-act="quiz">'+u('again')+'</button><button class="btn line" data-act="home">'+u('back')+'</button></div></section>';
+  }
+  var q=Z.items[Z.i];
+  var opts=q.k==='disc'?['D','I','S','C'].map(function(k){return [k,tn(k)]}):[['a',t(mpById(q.id).a.name)],['b',t(mpById(q.id).b.name)]];
+  var done=Z.picked!=null;
+  return backBtn('home',u('stop'))+
+   '<div class="stack" style="gap:6px"><div class="row between"><span class="eyebrow">'+(q.k==='disc'?u('which_type'):u('which_mp')+' · '+t(mpById(q.id).name))+'</span><span class="small muted">'+(Z.i+1)+' / '+Z.items.length+' · '+Z.score+' '+u('correct')+'</span></div><div class="prog"><i style="width:'+(Z.i/Z.items.length*100)+'%"></i></div></div>'+
+   '<section class="card"><h2>'+esc(t(q.q))+'</h2></section>'+
+   '<div class="stack">'+opts.map(function(o){var cls='opt'+(done&&o[0]===q.a?' ok':'')+(done&&o[0]===Z.picked&&o[0]!==q.a?' bad':'');return '<button class="'+cls+'" data-act="qpick" data-v="'+o[0]+'"'+(done?' disabled':'')+'>'+(q.k==='disc'?ico(o[0])+' ':'')+esc(o[1])+'</button>'}).join('')+'</div>'+
+   (done?'<section class="card"><p><b>'+(Z.picked===q.a?u('right'):u('wrong'))+'</b> '+esc(t(q.why))+'</p><button class="btn block" data-act="qnext">'+(Z.i+1<Z.items.length?u('next_q'):u('see_score'))+'</button></section>':'');
+}
+
+/* ================= GATE ================= */
+function viewGate(){
+  return '<section class="gate"><section class="cover"><span class="eyebrow">'+u('brand')+'</span><h1>'+u('gate_t')+'</h1><p>'+u('gate_d')+'</p></section>'+
+   '<section class="card"><input id="gcode" maxlength="20" autocomplete="off" placeholder="'+u('gate_ph')+'"><button class="btn block" data-act="unlock">'+u('gate_btn')+'</button><p class="err" id="gerr"></p></section></section>';
+}
+
+/* ================= RENDER ================= */
+var ICONS={
+ home:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+ read:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+ flex:'<circle cx="8" cy="12" r="4.5"/><circle cx="16" cy="12" r="4.5"/>',
+ scen:'<path d="M5 5h14v10H9l-4 4z"/>',
+ team:'<circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M15 15.2c2.5-.4 4.6.9 5.5 3.8"/>'
+};
+var lastKey='';
+function render(){
+  var html=document.documentElement; html.lang=S.lang; html.dir=S.lang==='fr'?'ltr':'rtl'; html.dataset.theme=S.theme==='dark'?'dark':'light';
+  document.title=u('brand'); document.getElementById('brand').textContent=u('brand');
+  document.getElementById('l-ar').classList.toggle('on',S.lang==='ar');
+  document.getElementById('l-fr').classList.toggle('on',S.lang==='fr');
+  var locked=!S.unlocked;
+  document.getElementById('ctxsel').hidden=locked; document.getElementById('gear').hidden=locked; document.getElementById('nav').hidden=locked;
+  document.getElementById('ctxsel').innerHTML=['family','personal','pro'].map(function(c){return '<option value="'+c+'"'+(S.ctx===c?' selected':'')+'>'+ctxLabel(c)+'</option>'}).join('');
+  document.getElementById('tabs').innerHTML=['home','read','flex','scen','team'].map(function(k){
+    var label=k==='team'?u('team_'+S.ctx):u('tab_'+k);
+    return '<button class="'+(S.tab===k?'on':'')+'" data-act="tab" data-v="'+k+'"'+(S.tab===k?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[k]+'</svg>'+label+'</button>'}).join('');
+  var v;
+  if(locked) v=viewGate();
+  else if(S.tab==='home') v=viewHome(); else if(S.tab==='read') v=viewRead(); else if(S.tab==='flex') v=viewFlex(); else if(S.tab==='scen') v=viewScen(); else v=viewTeam();
+  var m=document.getElementById('main');
+  var key=[locked,S.tab,S.view,S.scenOpen,S.scenSub,S.member,S.typeOpen,S.test&&S.test.p,S.test&&S.test.i<0,S.read&&S.read.i>=READ_ALL.length,S.histOpen].join('|');
+  m.classList.toggle('anim',key!==lastKey); lastKey=key;
+  m.innerHTML=v;
+}
+function toast(msg){var el=document.getElementById('toast');el.textContent=msg;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(function(){el.hidden=true},1900)}
+function copyText(txt){
+  function ok(){toast(u('copied'))}
+  function fb(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){toast(u('copy_fail'))}ta.remove()}
+  try{navigator.clipboard.writeText(txt).then(ok).catch(fb)}catch(e){fb()}
+}
+function toTop(){window.scrollTo(0,0)}
+function speak(text){
+  var lang=S.lang==='fr'?'fr':'ar';
+  if(CAP.tts){ CAP.tts.speak(text,{language:lang}).catch(function(){}); return; }
+  try{ var s=new SpeechSynthesisUtterance(text); s.lang=lang==='fr'?'fr-FR':'ar-SA'; s.rate=.9; speechSynthesis.cancel(); speechSynthesis.speak(s); }catch(e){}
+}
+function newCode(){ var A='ABCDEFGHJKMNPQRSTUVWXYZ23456789', s=''; var r=new Uint32Array(6); try{crypto.getRandomValues(r)}catch(e){for(var i=0;i<6;i++)r[i]=Math.floor(Math.random()*1e9)} for(var j=0;j<6;j++) s+=A[r[j]%A.length]; return s; }
+
+/* runtime capabilities: all optional, the page works without them */
+var CAP={downloads:null,tts:null,db:null,user:null};
+if(!(window.claude&&window.claude.use)){ CAP.downloads={save:function(o){ return new Promise(function(ok){ var bl=o.data instanceof Blob?o.data:new Blob([o.data],{type:'application/json'}); var url=URL.createObjectURL(bl); var a=document.createElement('a'); a.href=url; a.download=o.filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(url)},4000); ok(); }); }}; }
+(function(){ if(!(window.claude&&window.claude.use)) return;
+  ['downloads','tts','db','user'].forEach(function(n){ window.claude.use(n).then(function(x){ CAP[n]=x; if(x&&(n==='db'||n==='downloads')) render(); },function(){}); });
+})();
+function squadSend(){
+  var code=(document.getElementById('sqc').value||'').trim().toUpperCase(), name=(document.getElementById('sqn').value||'').trim(), r=curResult();
+  if(!code||!name||!r){ toast(u('name_first')); return; }
+  var mp={}; Object.keys(r.mp||{}).forEach(function(id){mp[id]=mpPole(r.mp[id])});
+  (CAP.user?CAP.user.id():Promise.reject()).then(function(id){
+    return CAP.db.doc('squads/'+id).set({team:code,name:name.slice(0,30),t:r.primary,mp:mp,ctx:r.ctx||'',at:Date.now()});
+  }).then(function(){toast(u('squad_sent'))},function(){toast(u('squad_err'))});
+}
+function squadLoad(code){
+  var done=false, timer=setTimeout(function(){ if(!done) toast(u('squad_err')); },10000);
+  CAP.db.collection('squads').where('team','==',code).get().then(function(snap){ done=true; clearTimeout(timer);
+    var out=[]; snap.docs.forEach(function(d){ var x=d.data(); if(x && /^[DISC]$/.test(x.t)) out.push({name:String(x.name||'').slice(0,30),t:x.t,mp:x.mp||{}}); });
+    S.squad['l_'+code]=out; render(); },function(){ done=true; clearTimeout(timer); toast(u('squad_err')); });
+}
+
+document.addEventListener('input',function(e){ var k=e.target.dataset&&e.target.dataset.in; if(!k) return; S[k]=e.target.value;
+  MSG[S.msgType].forEach(function(m,i){ var el=document.getElementById('msg'+i); if(el) el.firstChild.textContent=fillMsg(m.m); }); });
+document.addEventListener('change',function(e){
+  if(e.target.id==='ctxsel'){ S.ctx=e.target.value; store.set('ctx',S.ctx); S.scenFilter=null; S.member=null; S.flex.who=null; render(); }
+  if(e.target.id==='imp'){ var f=e.target.files&&e.target.files[0]; if(!f) return; var rd=new FileReader(); rd.onload=function(){ try{ var d=JSON.parse(rd.result); if(d.app!=='shifra') throw 0; S.results=d.results||{}; S.history=d.history||[]; S.team=d.team||S.team; S.squads=d.squads||[]; saveAll(); toast(u('bk_ok')); render(); }catch(x){ toast(u('bk_bad')); } }; rd.readAsText(f); }
+});
+document.addEventListener('keydown',function(e){ if(e.key==='Enter' && e.target.id==='gcode'){ e.preventDefault(); document.querySelector('[data-act=unlock]').click(); } });
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]'); if(!b) return;
+  var act=b.dataset.act, v=b.dataset.v;
+  switch(act){
+    case 'lang': S.lang=v; store.set('lang',v); break;
+    case 'unlock': { var c=(document.getElementById('gcode').value||'').toUpperCase().replace(/[\s\-_]/g,'');
+      if(ACCESS.indexOf(fnv(c))>=0){ S.unlocked=true; store.set('unlocked',true); } else { document.getElementById('gerr').textContent=u('gate_err'); return; } break; }
+    case 'lock': S.unlocked=false; store.set('unlocked',false); S.view=null; break;
+    case 'tab': S.tab=v; S.view=null; S.scenOpen=null; S.member=null; S.histOpen=null; toTop(); break;
+    case 'home': S.tab='home'; S.view=null; S.histOpen=null; S.confirmDel=false; toTop(); break;
+    case 'settings': S.tab='home'; S.view='settings'; S.confirmDel=false; toTop(); break;
+    case 'go': S.view=v; S.histOpen=null; toTop(); break;
+    case 'hist': S.view='result'; S.histOpen=+v; toTop(); break;
+    case 'type': S.tab='home'; S.view='type'; S.typeOpen=v; toTop(); break;
+    case 'setup': S.tab='home'; var lr=curResult(); S.setup={who:(lr&&lr.who)||'adult',ctx:S.ctx}; S.view='setup'; toTop(); break;
+    case 'who': S.setup.who=v; break;
+    case 'sctx': S.setup.ctx=v; break;
+    case 'begin': S.test=buildTest(S.setup.who,S.setup.ctx); if(S.setup.who==='adult'){ S.ctx=S.setup.ctx; store.set('ctx',S.ctx); } S.view='test'; toTop(); break;
+    case 'partgo': S.test.i=0; S.test.sub=0; toTop(); break;
+    case 'speak': speak(v); return;
+    case 'ans': { var T=S.test, q=T.parts[T.p].qs[T.i];
+      if(q.kind==='disc2'){ if(T.sub===0){ T.ans[T.p][T.i]={m:v}; T.sub=1; render(); return; } T.ans[T.p][T.i].l=v; T.sub=0; }
+      else T.ans[T.p][T.i]=v;
+      T.i++;
+      if(T.i>=T.parts[T.p].qs.length){ if(T.p+1<T.parts.length){ T.p++; T.i=-1; } else finishTest(); }
+      toTop(); break; }
+    case 'testback': { var T2=S.test;
+      if(T2.i>=0 && T2.sub===1){ T2.sub=0; break; }
+      if(T2.i>0){ T2.i--; T2.sub=0; } else if(T2.i===0) T2.i=-1; else if(T2.p>0){ T2.p--; T2.i=T2.parts[T2.p].qs.length-1; T2.sub=0; } else { S.test=null; S.view='setup'; }
+      break; }
+    case 'share': { var r=S.histOpen!=null?S.history[S.histOpen]:curResult(), TT=TYPES[r.primary];
+      var mpTxt=MPS.map(function(m){var x=mpPole(r.mp[m.id]); return x?'- '+t(m.name)+' '+(x==='mix'?u('balanced'):t(m[x].name)):''}).filter(Boolean).join('\n');
+      copyText(u('card')+': '+t(TT.name)+(r.secondary?' + '+tn(r.secondary):'')+' ('+u(r.clarity||'mid')+')\n'+t(TT.desc)+'\n\n'+u('how_win')+':\n'+TT.talk.map(function(x){return '- '+t(x)}).join('\n')+'\n\n'+u('mp_title')+':\n'+mpTxt); return; }
+    case 'img': openCard(); return;
+    case 'imgshare': shareCard(); return;
+    case 'imgsave': saveCard(); return;
+    case 'imgclose': if(CARD){ URL.revokeObjectURL(CARD.url); CARD=null; } renderOverlay(); return;
+    case 'copy': copyText(v); return;
+    case 'copymsg': copyText(fillMsg(MSG[S.msgType][+v].m)); return;
+    case 'wa': { var a=document.createElement('a'); a.href='https://wa.me/?text='+encodeURIComponent(fillMsg(MSG[S.msgType][+v].m)); a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); return; }
+    case 'msgtype': S.msgType=v; break;
+    case 'rkid': S.readKid = v==='1'; break;
+    case 'readstart': S.read={name:(document.getElementById('rname').value||'').trim(),kid:!!S.readKid,i:0,ans:{}}; toTop(); break;
+    case 'readans': S.read.ans[READ_ALL[S.read.i].k]=v; S.read.i++; S.read.type=null; toTop(); break;
+    case 'readpick': S.read.type=v; S.read.manual=true; break;
+    case 'readback': if(S.read.i>0) S.read.i--; else S.read=null; break;
+    case 'readreset': S.read=null; toTop(); break;
+    case 'readsave': { var R=S.read, l2=S.team[S.ctx], mp={}; MPS.forEach(function(m){ var x=R.ans[m.id]; if(x==='a'||x==='b') mp[m.id]=x; });
+      l2.push({n:R.name||(u('person')+' '+(l2.length+1)),t:R.type,mp:mp,ch:R.ans.channel!=='x'?R.ans.channel:null}); saveAll(); S.read=null; S.tab='team'; toast(u('added')); toTop(); break; }
+    case 'flexme': S.flex.me=v; break;
+    case 'flexwho': S.flex.who=+v; var fw=S.team[S.ctx][+v]; if(S.ctx==='family'&&fw&&fw.rel){ S.rel=fw.rel; store.set('rel',S.rel); } break;
+    case 'flexother': S.flex.other=v; S.flex.who=null; break;
+    case 'fmp': { var fp=v.split(':'), fm=flexMp(); if(fp[1]==='u') delete fm[fp[0]]; else fm[fp[0]]=fp[1]; if(S.flex.who!=null) saveAll(); break; }
+    case 'rel': S.rel=v; store.set('rel',v); break;
+    case 'mrel': S.team[S.ctx][S.member].rel=v; S.rel=v; store.set('rel',v); saveAll(); break;
+    case 'theme': S.theme=v; store.set('theme',v); break;
+    case 'readflex': { var RF=S.read, fmp={}; MPS.forEach(function(m){ var x=RF.ans[m.id]; if(x==='a'||x==='b') fmp[m.id]=x; }); S.flex.other=RF.type; S.flex.who=null; S.flex.mp=fmp; S.tab='flex'; toTop(); break; }
+    case 'scensub': S.scenSub=v; S.scenOpen=null; break;
+    case 'scenf': S.scenFilter=v; break;
+    case 'scen': S.scenOpen=+v; toTop(); break;
+    case 'scenclose': S.scenOpen=null; break;
+    case 'add': { var nm=(document.getElementById('tname').value||'').trim(); if(!nm){ toast(u('name_first')); document.getElementById('tname').focus(); return; }
+      S.team[S.ctx].push({n:nm,t:document.getElementById('ttype').value,mp:{}}); saveAll(); toast(u('added')); break; }
+    case 'member': S.member=+v; toTop(); break;
+    case 'memberclose': S.member=null; break;
+    case 'mtype': S.team[S.ctx][S.member].t=v; saveAll(); break;
+    case 'mmp': { var pr=v.split(':'), mm=S.team[S.ctx][S.member]; mm.mp=mm.mp||{}; if(pr[1]==='u') delete mm.mp[pr[0]]; else mm.mp[pr[0]]=pr[1]; saveAll(); break; }
+    case 'msave': { var m3=S.team[S.ctx][S.member], nn=(document.getElementById('mn').value||'').trim(); if(nn) m3.n=nn; m3.note=document.getElementById('mnote').value||''; saveAll(); toast(u('saved')); break; }
+    case 'mflex': var mf=S.team[S.ctx][S.member]; if(S.ctx==='family'&&mf&&mf.rel){ S.rel=mf.rel; store.set('rel',S.rel); } S.flex.who=S.member; S.flex.other=null; S.tab='flex'; S.member=null; toTop(); break;
+    case 'rm': S.team[S.ctx].splice(S.member,1); S.member=null; saveAll(); break;
+    case 'sqnew': S.squads.unshift(newCode()); S.squads=S.squads.slice(0,5); saveAll(); break;
+    case 'sqsend': squadSend(); return;
+    case 'sqload': squadLoad(v); return;
+    case 'sqimport': { var l4=S.team.pro; (S.squad['l_'+v]||[]).forEach(function(x){ if(!l4.some(function(y){return y.n===x.name})) l4.push({n:x.name,t:x.t,mp:x.mp}); }); saveAll(); S.ctx='pro'; store.set('ctx','pro'); toast(u('added')); break; }
+    case 'export': exportData(); return;
+    case 'del': S.confirmDel=true; break;
+    case 'delno': S.confirmDel=false; break;
+    case 'delyes': S.results={}; S.history=[]; S.team={family:[],personal:[],pro:[]}; S.squads=[]; saveAll();
+      try{ ['result','team'].forEach(function(k){localStorage.removeItem('sn2_'+k)}); }catch(x){}
+      S.confirmDel=false; S.view=null; toast(u('deleted')); break;
+    case 'quiz': S.tab='home'; S.view='quiz'; S.quiz={items:shuffle(QUIZ).slice(0,10),i:0,score:0,picked:null}; toTop(); break;
+    case 'qpick': if(S.quiz.picked==null){ S.quiz.picked=v; if(v===S.quiz.items[S.quiz.i].a) S.quiz.score++; } break;
+    case 'qnext': S.quiz.i++; S.quiz.picked=null; toTop(); break;
+  }
+  render();
+});
+render();
+</script>
+<script>if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }</script>
