@@ -1,7 +1,7 @@
 /* شفرة الناس — content (Arabic / French). Needs L() from bank.js. */
 
 var TYPES = {
- D:{name:L('القائد','Le Leader'), axis:L('سريع · يركّز على المهمة','Rapide · orienté tâche'), short:L('يمشي طول للنتيجة','Va droit au résultat'),
+ D:{name:L('المهيمن','Le Dominant'), axis:L('سريع · يركّز على المهمة','Rapide · orienté tâche'), short:L('يمشي طول للنتيجة','Va droit au résultat'),
   desc:L('سريع، مباشر، ويحب ياخذ القرار. يشوف الهدف قبل كل شي، وما يصبرش على اللف والدوران. يحب التحدي ويتحمّل المسؤولية.','Rapide, direct, il aime décider. Il voit l’objectif avant tout et ne supporte pas qu’on tourne autour du pot. Il aime les défis et assume les responsabilités.'),
   motiv:L('الإنجاز، التحدي، والنتائج اللي تتشاف.','Les réalisations, les défis, les résultats visibles.'),
   decide:L('بسرعة، على النتيجة المتوقعة، حتى بمعلومات ناقصة.','Vite, sur le résultat attendu, même avec des informations incomplètes.'),
@@ -43,7 +43,7 @@ var TYPES = {
   family:L('هو اللي يجمع العايلة ويحافظ على الهدوء. ردّ بالك: ينجم يتعب في سكات.','C’est lui qui rassemble et apaise. Attention : il peut s’épuiser en silence.'),
   work:L('ممتاز في المتابعة وخدمة الحرفاء والخدمة الجماعية. يحتاج وقت باش يتأقلم مع التبديل.','Excellent en suivi, service client et travail d’équipe. Il lui faut du temps pour s’adapter au changement.'),
   kid:L('يرتاح بالروتين: نفس الوقت ونفس البلاصة، وإنت حذاه. حضّرو للتبديل قبل بوقت (قراية جديدة، سفر).','Il a besoin de routine et de votre présence. Préparez-le longtemps à l’avance aux changements (nouvelle école, voyage).')},
- C:{name:L('الدقيق','Le Rigoureux'), axis:L('هادي · يركّز على المهمة','Posé · orienté tâche'), short:L('يحب الجودة والمنطق','Aime la qualité et la logique'),
+ C:{name:L('الملتزم','Le Conforme'), axis:L('هادي · يركّز على المهمة','Posé · orienté tâche'), short:L('يحب الجودة والمنطق','Aime la qualité et la logique'),
   desc:L('منظم، دقيق، ويحلل. يحب يفهم «علاش» و«كيفاش» قبل ما يتحرك، ويتقلق من الغلط والغموض. كلمتو موزونة.','Organisé, précis, analytique. Il veut comprendre le pourquoi et le comment avant d’agir, et déteste l’erreur et le flou. Ses mots sont pesés.'),
   motiv:L('الخدمة المتقنة، الفهم، والقواعد العادلة.','Le travail bien fait, comprendre, des règles justes.'),
   decide:L('بعد ما يجمع المعلومات ويقارن. يحتاج يكون متأكد.','Après avoir rassemblé et comparé les informations. Il doit être sûr.'),

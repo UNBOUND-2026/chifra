@@ -1,5 +1,5 @@
 /* offline cache; the version changes on every build so phones pick up updates */
-var V='shifra-10e93a90fe';
+var V='shifra-051ed86556';
 var FILES=["./", "index.html", "manifest.webmanifest", "poppins.css", "bank.js", "bank2.js", "content.js", "content2.js", "content3.js", "fonts.css", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "fonts/poppins-400-latin-ext.woff2", "fonts/poppins-400-latin.woff2", "fonts/poppins-600-latin-ext.woff2", "fonts/poppins-600-latin.woff2", "fonts/poppins-700-latin-ext.woff2", "fonts/poppins-700-latin.woff2"];
 self.addEventListener('install',function(e){ e.waitUntil(caches.open(V).then(function(c){return c.addAll(FILES)}).then(function(){return self.skipWaiting()})); });
 self.addEventListener('activate',function(e){ e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==V}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()})); });
