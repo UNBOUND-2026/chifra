@@ -285,6 +285,7 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--paper
 
 <script src="bank.js"></script>
 <script src="content.js"></script>
+<script src="bank2.js"></script>
 <script src="content2.js"></script>
 <script src="content3.js"></script>
 <script>
@@ -294,6 +295,18 @@ var ACCESS = ['32621250'];
 
 /* ================= UI STRINGS ================= */
 var U = {
+  code_t:L('ابعث شفرتك','Envoyez votre code'), code_d:L('اللي تبعثلو الكود يزيدك عندو في «عايلتي» ولا «فريقي»، ويعرف كيفاش يتعامل معاك. ما فيهش اسمك ولا أجوبتك.','La personne qui reçoit ce code vous ajoute dans « Ma famille » ou « Mon équipe » et sait comment s’y prendre avec vous. Il ne contient ni votre nom ni vos réponses.'),
+  code_msg:L('هاي شفرتي في «شفرة الناس»: %t.\nباش تزيدني عندك: «عايلتي» ولا «فريقي» ← «عندك كود؟» واكتب: %c','Mon code dans « Code Humain » : %t.\nPour m’ajouter : « Ma famille » ou « Mon équipe » → « Vous avez un code ? » et tapez : %c'),
+  rcode_t:L('ابعث القراية لـ%s','Envoyez votre lecture à %s'), rcode_d:L('هو يحطها في التطبيق متاعو ويقارن كيفاش تشوفو إنت مع التست اللي عملو.','Il la saisit dans son appli et compare votre regard avec son propre test.'),
+  rcode_msg:L('قريتك في «شفرة الناس» وشفتك: %t.\nباش تقارن مع التست متاعك: «عايلتي» ولا «فريقي» ← «عندك كود؟» واكتب: %c','Je vous ai « lu » dans « Code Humain » : %t.\nPour comparer avec votre test : « Ma famille » ou « Mon équipe » → « Vous avez un code ? » et tapez : %c'),
+  imp_t:L('عندك كود؟','Vous avez un code ?'), imp_d:L('حد عمل التست وبعثلك الكود متاعو، ولا حد قراك وبعثلك كيفاش يشوفك.','Quelqu’un a fait le test et vous a envoyé son code, ou vous a « lu » et vous envoie son regard.'),
+  imp_code:L('الكود','Code'), imp_check:L('شوف','Voir'), imp_bad:L('الكود هذا موش صحيح. ثبّت فيه حرف بحرف.','Ce code n’est pas valide. Vérifiez-le lettre par lettre.'),
+  imp_is_test:L('نتيجة تست','Résultat d’un test'), imp_is_read:L('قراية عليك: كيفاش يشوفك','Une lecture de vous : son regard sur vous'),
+  imp_by:L('شكون قراك؟','Qui vous a lu ?'), imp_seen:L('سجّل في «كيفاش يشوفوني»','Enregistrer dans « Comment on me voit »'),
+  seen_t:L('كيفاش يشوفوك الناس','Comment les autres vous voient'), seen_d:L('الناس يشوفو تصرفك، وإنت تعرف نيتك. الفرق موش غلطة: يوريك وين تصرفك يبان غير اللي في بالك.','Les autres voient vos actes, vous connaissez vos intentions. L’écart n’est pas une erreur : il montre où vos actes paraissent différents de ce que vous croyez.'),
+  seen_same:L('يشوفك كيف ما تشوف روحك.','Il vous voit comme vous vous voyez.'), seen_diff:L('يشوفك «%a»، وإنت تشوف روحك «%b». شوف وقتاش تتصرف هكا قدامو.','Il vous voit « %a », vous vous voyez « %b ». Observez quand vous agissez ainsi devant lui.'),
+  seen_mp:L('يشوفك %a، وإنت قلت %b','il vous voit %a, vous avez répondu %b'), seen_saved:L('تسجّلت. شوفها في البطاقة متاعك.','Enregistré. Voyez-le sur votre carte.'),
+  you:L('إنت','vous'),
   rel_q:L('شكون هو بالنسبة ليك؟','Qui est-ce pour vous ?'), rel_child:L('مع صغيري','Avec mon enfant'), rel_spouse:L('مع شريكي','Avec mon conjoint'),
   theme_t:L('شكل الشاشة','Affichage'), theme_light:L('☀️ فاتح','☀️ Clair'), theme_dark:L('🌙 داكن','🌙 Sombre'),
   mp_him_t:L('شنوة يحرّكو؟ (الميتا-برامج)','Qu’est-ce qui le fait avancer ? (méta-programmes)'),
@@ -368,7 +381,7 @@ var U = {
   in_family:L('في العايلة والكوبل','En famille et en couple'), at_work:L('في الخدمة','Au travail'), as_kid:L('كي يكون صغير','Quand c’est un enfant'), with_friends:L('مع الأصحاب','Entre amis'),
   phrases_for:L('جمل تخدم معاه','Phrases qui marchent avec lui'),
   history:L('الأرشيف','Historique'), history_d:L('نتائجك اللي فاتت، الأحدث الفوق.','Vos résultats précédents, du plus récent au plus ancien.'), open:L('حل','Ouvrir'),
-  read_eyebrow:L('إقرا اللي قدامك','Lire l’autre'), read_title:L('اعرف نمط حد آخر في دقيقتين','Repérez le profil de quelqu’un en deux minutes'),
+  read_eyebrow:L('إقرا اللي قدامك','Lire l’autre'), read_title:L('اعرف نمط حد آخر في 4 دقايق','Repérez le profil de quelqu’un en 4 minutes'),
   read_desc:L('11 سؤال على اللي لاحظتو عليه. تخرجلك كيفاش تحكي معاه وكيفاش يقتنع.','11 questions sur ce que vous observez. Vous saurez comment lui parler et comment il est convaincu.'),
   read_name:L('اسمو ولا حرفو الأول (اختياري)','Son prénom ou son initiale (facultatif)'), read_ph:L('مثلا: سامي','ex. : Sami'),
   read_kid_q:L('الشخص هذا:','Cette personne est :'), read_start:L('ابدا','Commencer'),
@@ -388,7 +401,7 @@ var U = {
   scen_title:L('المواقف','Situations'), scen_desc:L('موقف من الحياة، وكيفاش تتصرف حسب نمط الشخص اللي قدامك، بجمل جاهزة.','Une situation réelle et comment agir selon le profil de la personne, avec des phrases prêtes à l’emploi.'),
   sub_scen:L('مواقف','Situations'), sub_phr:L('جمل','Phrases'), sub_msg:L('ميساجات','Messages'),
   all:L('الكل','Tout'), if_he:L('كان هو','S’il est'), avoid_all:L('مع الكل، تجنّب:','Avec tous, évitez :'), with_mp:L('حسب شنوة يحرّكو:','Selon ce qui le motive :'),
-  dont_know:L('ما تعرفش نمطو؟','Vous ne connaissez pas son profil ?'), read_it:L('إقراه في دقيقتين','Lisez-le en deux minutes'),
+  dont_know:L('ما تعرفش نمطو؟','Vous ne connaissez pas son profil ?'), read_it:L('إقراه في 4 دقايق','Lisez-le en 4 minutes'),
   phr_title:L('بنك الجمل','Banque de phrases'), phr_desc:L('جمل جاهزة حسب الشخص اللي قدامك. انقر «انسخ» واستعملها.','Des phrases prêtes selon votre interlocuteur. Touchez « Copier ».'),
   by_type:L('حسب النمط','Selon le profil'), by_mp:L('حسب شنوة يحرّكو','Selon ce qui le motive'),
   msg_title:L('ميساجات جاهزة','Messages prêts'), msg_desc:L('اختار نمط الحريف، اكتب اسمو والربح اللي يجيبهولو، وابعث.','Choisissez le profil du client, son prénom et le bénéfice, puis envoyez.'),
@@ -439,13 +452,13 @@ var S = {lang:store.get('lang','ar'), ctx:store.get('ctx','family'), rel:store.g
   results:store.get('results',null), history:store.get('history',[]), team:store.get('team',null),
   squads:store.get('squads',[]), unlocked:store.get('unlocked',false),
   test:null, setup:null, read:null, quiz:null, scenSub:'scen', scenFilter:null, scenOpen:null, typeOpen:null, histOpen:null,
-  flex:{me:null,other:null,who:null,mp:{}}, member:null, msgType:'D', msgName:'', msgX:'', confirmDel:false, squad:{}};
+  flex:{me:null,other:null,who:null,mp:{}}, seen:store.get('seen',[]), imp:null, impCode:'', impBad:false, lastCode:null, member:null, msgType:'D', msgName:'', msgX:'', confirmDel:false, squad:{}};
 (function migrate(){
   if(!S.results){ S.results={}; var o=store.old('result'); if(o){ S.results[rkey(o)]=o; S.history=[o]; } }
   if(!S.team){ S.team=store.old('team')||{family:[],personal:[],pro:[]}; }
   ['family','personal','pro'].forEach(function(c){ S.team[c]=S.team[c]||[]; });
 })();
-function saveAll(){ store.set('results',S.results); store.set('history',S.history); store.set('team',S.team); store.set('squads',S.squads); }
+function saveAll(){ store.set('seen',S.seen); store.set('results',S.results); store.set('history',S.history); store.set('team',S.team); store.set('squads',S.squads); }
 function t(x){ if(x && typeof x==='object' && 'ar' in x) return x[S.lang]; return x; }
 function u(k){ return t(U[k]); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}); }
@@ -479,6 +492,50 @@ function rLabel(r){ return r.who==='kid'?u('kid_badge'):r.who==='teen'?u('teen_b
 function mini4(act,sel){ return '<div class="mini4">'+['D','I','S','C'].map(function(k){return '<button class="t-'+k+(sel===k?' on':'')+'" data-act="'+act+'" data-v="'+k+'">'+ico(k)+tn(k)+'</button>'}).join('')+'</div>'; }
 function ctxText(T,c){ return c==='pro'?['at_work',T.work]:c==='family'?['in_family',T.family]:null; }
 /* examples by relation: child / spouse (family), friend (personal), work (pro keeps the original content) */
+/* ===== result code: share a profile by WhatsApp, import it on another phone ===== */
+function readMp(ans){ var o={}; MPS.forEach(function(m){ var sc=0,kn=0; [ans[m.id],ans[m.id+'2']].forEach(function(v){ if(v==='a'){sc--;kn++} else if(v==='b'){sc++;kn++} }); if(kn) o[m.id]=sc<0?'a':sc>0?'b':'mix'; }); return o; }
+function chk2(b){ return ('0'+(parseInt(fnv(b),16)%1296).toString(36)).slice(-2); }
+function encCode(w,o){ var mp=MPS.map(function(m){var x=mpPole(o.mp&&o.mp[m.id]);return x==='mix'?'m':x==='a'||x==='b'?x:'n'}).join('');
+  var pc=o.pct?['D','I','S','C'].map(function(k){return ('0'+Math.min(99,o.pct[k]||0)).slice(-2)}).join(''):'';
+  var b=('1'+w+o.p+(o.s||'n')+(o.c||'2')+mp+pc).toLowerCase(), full=(b+chk2(b)).toUpperCase();
+  return full.match(/.{1,4}/g).join('-'); }
+function decCode(str){ var x=String(str||'').toLowerCase().replace(/^.*#c=/,'').replace(/[^a-z0-9]/g,'');
+  if(x.length!==13 && x.length!==21) return null; var b=x.slice(0,-2); if(chk2(b)!==x.slice(-2) || x[0]!=='1') return null;
+  var w=x[1], p=x[2].toUpperCase(), sc=x[3].toUpperCase(), c=x[4]; if('atkr'.indexOf(w)<0 || !TYPES[p] || '123'.indexOf(c)<0) return null;
+  var mp={}; MPS.forEach(function(m,i){ var ch=x[5+i]; if(ch==='a'||ch==='b') mp[m.id]=ch; else if(ch==='m') mp[m.id]='mix'; });
+  var o={w:w,p:p,s:TYPES[sc]?sc:null,c:c,mp:mp};
+  if(x.length===21){ o.pct={}; ['D','I','S','C'].forEach(function(k,i){ o.pct[k]=+x.substr(11+i*2,2); }); }
+  return o; }
+function appLink(code){ var ok=/^https?:$/.test(location.protocol) && !/claude|anthropic|localhost|127\.0/.test(location.hostname); return ok ? location.href.split('#')[0]+'#c='+code.replace(/-/g,'') : ''; }
+function codeMsg(kind,o,code){ var tt=tn(o.p)+(o.s?' + '+tn(o.s):''), lk=appLink(code);
+  return u(kind==='r'?'rcode_msg':'code_msg').replace('%t',tt).replace('%c',code)+(lk?'\n'+lk:''); }
+function codeCard(kind,o,name){ var code=encCode(kind,o); S.lastCode={kind:kind,o:o,code:code};
+  return '<section class="card gold"><h2 class="edge">'+u(kind==='r'?'rcode_t':'code_t').replace('%s',esc(name||u('person')))+'</h2><p class="small">'+u(kind==='r'?'rcode_d':'code_d')+'</p>'+
+   '<div class="code ltr">'+esc(code)+'</div><div class="row"><button class="btn wa sm" data-act="codewa">'+u('send_wa')+'</button><button class="btn ghost sm" data-act="codecopy">'+u('copy')+'</button></div></section>'; }
+function resultCode(r){ return {p:r.primary,s:r.secondary,c:r.clarity==='clear'?'1':r.clarity==='close'?'3':'2',mp:r.mp,pct:pctOf(r)}; }
+function whoLetter(r){ return r.who==='teen'?'t':r.who==='kid'?'k':'a'; }
+function impCard(){
+  var I=S.imp, bad=S.impBad;
+  var h='<section class="card" id="impcard"><h2 class="edge">'+u('imp_t')+'</h2><p class="small muted">'+u('imp_d')+'</p>'+
+   '<div class="row" style="align-items:flex-end"><div class="field"><label for="icode">'+u('imp_code')+'</label><input id="icode" class="ltr" maxlength="40" autocomplete="off" value="'+esc(S.impCode||'')+'" style="text-transform:uppercase;font-family:Poppins,sans-serif"></div>'+
+   '<button class="btn ghost" data-act="codecheck" style="flex:0 0 auto">'+u('imp_check')+'</button></div>'+(bad?'<p class="warn">'+u('imp_bad')+'</p>':'');
+  if(I){ var T=TYPES[I.p];
+    h+='<div class="tip t-'+I.p+'"><span class="small muted">'+u(I.w==='r'?'imp_is_read':'imp_is_test')+'</span><div class="row" style="gap:6px">'+tagT(I.p)+(I.s?tagT(I.s,'+'):'')+'</div><p class="small">'+t(T.desc)+'</p>'+
+      (Object.keys(I.mp).length?'<p class="small muted">'+MPS.filter(function(m){return I.mp[m.id]==='a'||I.mp[m.id]==='b'}).map(function(m){return esc(t(m[I.mp[m.id]].name))}).join(' · ')+'</p>':'')+'</div>'+
+      '<div class="field"><label for="iname">'+u(I.w==='r'?'imp_by':'name')+'</label><input id="iname" maxlength="30" placeholder="'+esc(u('name_ph'))+'"></div>'+
+      (I.w==='r'?'<button class="btn block" data-act="codeseen">'+u('imp_seen')+'</button>':'<button class="btn block" data-act="codeadd">'+u('add_to')+u('team_'+S.ctx)+'</button>');
+  }
+  return h+'</section>';
+}
+function seenCard(r){
+  if(!S.seen.length || !r) return '';
+  return '<section class="card"><h2 class="edge">'+u('seen_t')+'</h2><p class="small muted">'+u('seen_d')+'</p>'+S.seen.map(function(x,i){
+    var diff=MPS.filter(function(m){ var a1=mpPole(r.mp&&r.mp[m.id]), b1=x.mp[m.id]; return (a1==='a'||a1==='b')&&(b1==='a'||b1==='b')&&a1!==b1; });
+    return '<div class="tip t-'+x.t+'"><div class="row between"><span class="row" style="gap:6px">'+tagT(x.t,esc(x.by)+' ·')+'</span><button class="link small" data-act="seenrm" data-v="'+i+'">'+u('remove')+'</button></div>'+
+      '<p class="small">'+(x.t===r.primary?u('seen_same'):u('seen_diff').replace('%a',tn(x.t)).replace('%b',tn(r.primary)))+'</p>'+
+      diff.map(function(m){ return '<p class="small muted">'+esc(t(m.name))+': '+u('seen_mp').replace('%a','«'+esc(t(m[x.mp[m.id]].name))+'»').replace('%b','«'+esc(t(m[mpPole(r.mp[m.id])].name))+'»')+'</p>'; }).join('')+'</div>';
+  }).join('')+'</section>';
+}
 function famRel(){ return S.rel==='spouse'?'spouse':'child'; }
 function relOf(){ return S.ctx==='family'?famRel():S.ctx==='personal'?'friend':'work'; }
 function talkOf(k){ var r=relOf(), x=TALK[r]&&TALK[r][k]; return x?{talk:x.talk,avoid:t(x.avoid)}:{talk:TYPES[k].talk,avoid:TYPES[k].avoid.map(t).join(sep())+'.'}; }
@@ -536,7 +593,7 @@ function viewType(k){
 /* ================= TEST ================= */
 function viewSetup(){
   var su=S.setup, has=su.who==='adult'?S.results['adult-'+su.ctx]:S.results[su.who];
-  var mins = su.who==='kid'?6:su.who==='teen'?8:12;
+  var mins = su.who==='kid'?6:su.who==='teen'?10:15;
   return backBtn('home')+
    '<section class="card"><h1>'+u('setup_title')+'</h1><h3>'+u('who_q')+'</h3>'+
    '<div class="pick three">'+['adult','teen','kid'].map(function(w){return '<button class="'+(su.who===w?'on':'')+'" data-act="who" data-v="'+w+'">'+u('who_'+w)+'<small>'+u('who_'+w+'_s')+'</small></button>'}).join('')+'</div>'+
@@ -555,11 +612,11 @@ function buildTest(who,ctx){
     parts.push({key:1,qs:shuffle(DISC_KID).slice(0,10).map(function(x){return mk('disc',x)})});
     parts.push({key:2,qs:mpItems(MP_KID,3)});
   } else if(who==='teen'){
-    parts.push({key:1,qs:shuffle(DISC_TEEN).slice(0,10).map(function(x){return mk('disc2',x)})});
-    parts.push({key:2,qs:mpItems(MP_TEEN,3)});
+    parts.push({key:1,qs:shuffle(DISC_TEEN).slice(0,14).map(function(x){return mk('disc2',x)})});
+    parts.push({key:2,qs:mpItems(MP_TEEN,4)});
   } else {
-    parts.push({key:1,qs:shuffle(shuffle(DISC_GEN).slice(0,6).concat(shuffle(DISC_CTX[ctx]).slice(0,6))).map(function(x){return mk('disc2',x)})});
-    parts.push({key:2,qs:mpItems(MP_BANK,3)});
+    parts.push({key:1,qs:shuffle(shuffle(DISC_GEN).slice(0,12).concat(shuffle(DISC_CTX[ctx]).slice(0,12))).map(function(x){return mk('disc2',x)})});
+    parts.push({key:2,qs:mpItems(MP_BANK,5)});
     parts.push({key:3,qs:[{kind:'conv',id:'channel',q:CONV.channel.q,o:CONV.channel.o},{kind:'conv',id:'count',q:CONV.count.q,o:CONV.count.o}]});
   }
   return {who:who,ctx:ctx,parts:parts,p:0,i:-1,sub:0,ans:parts.map(function(){return []})};
@@ -603,7 +660,7 @@ function finishTest(){
   var order=['D','I','S','C'].sort(function(x,y){return raw[y]-raw[x]});
   var base=two?n:0, sum=0, pct={}; order.forEach(function(k){sum+=Math.max(raw[k]+base,0)}); order.forEach(function(k){pct[k]=Math.round(Math.max(raw[k]+base,0)/(sum||1)*100)});
   var gap=raw[order[0]]-raw[order[1]];
-  var clarity = two ? (gap>=4?'clear':gap>=2?'mid':'close') : (gap>=3?'clear':gap>=2?'mid':'close');
+  var fq=Math.sqrt(Math.max(n,1)/12), clarity = two ? (gap>=Math.round(4*fq)?'clear':gap>=Math.round(2*fq)?'mid':'close') : (gap>=3?'clear':gap>=2?'mid':'close');
   var mp={}; Object.keys(mpc).forEach(function(id){ var arr=mpc[id], v=arr.reduce(function(s,x){return s+x},0)/arr.length; mp[id]={v:Math.round(v*100)/100,p:v<=-0.5?'a':v>=0.5?'b':'mix'}; });
   var r={who:T.who,ctx:T.ctx,disc:raw,pct:pct,primary:order[0],secondary:clarity==='clear'?null:order[1],clarity:clarity,mp:mp,conv:Object.keys(conv).length?conv:null,date:new Date().toISOString().slice(0,10)};
   S.results[rkey(r)]=r; S.history.unshift(r); S.history=S.history.slice(0,30); saveAll();
@@ -640,7 +697,7 @@ function viewResult(r){
    (cx?'<section class="card edge t-'+r.primary+'"><h3>'+u(cx[0])+'</h3><p>'+t(cx[1])+'</p></section>':'')+
    (!young?'<section class="card edge t-'+r.primary+'"><h3>'+u('how_win')+'</h3><p class="small muted">'+u('how_win_d')+'</p>'+list(T.talk)+'</section>':'')+
    '<section class="card"><div class="row between"><h2 class="edge">'+u('p2')+'</h2><span class="tech">'+u('part2_tech')+'</span></div>'+mpRows(r.mp)+'</section>'+
-   conv+cmp+
+   conv+cmp+(r.who==='adult'?seenCard(r):'')+codeCard(whoLetter(r),resultCode(r),u('you'))+
    '<div class="row"><button class="btn goldb" data-act="img">'+u('img_btn')+'</button><button class="btn ghost" data-act="share">'+u('copy_result')+'</button><button class="btn ghost" data-act="setup">'+u('retake')+'</button></div>'+
    '<p class="foot">'+u('disclaimer')+'</p>';
 }
@@ -715,21 +772,22 @@ function viewRead(){
      '<h2>'+esc(t(q.q))+'</h2><div class="stack">'+q.o.map(function(o){return '<button class="opt'+(o[0]==='x'?' x':'')+'" data-act="readans" data-v="'+o[0]+'">'+esc(t(o[1]))+'</button>'}).join('')+'</div>';
   }
   var a=R.ans;
-  function axis(k1,k2,pos,neg){ var s=0,known=0; [a[k1],a[k2]].forEach(function(v){ if(v===pos){s++;known++} else if(v===neg){s--;known++} }); return {s:s,known:known,first:a[k1]!=='x'?a[k1]:a[k2]}; }
-  var P=axis('pace','pace2','fast','slow'), F=axis('focus','focus2','task','people');
+  function axis(ks,pos,neg){ var s=0,known=0,first=null; ks.forEach(function(k){ var v=a[k]; if(v===pos){s++;known++} else if(v===neg){s--;known++} if(first==null&&v&&v!=='x') first=v; }); return {s:s,known:known,first:first}; }
+  var P=axis(['pace','pace2','pace3'],'fast','slow'), F=axis(['focus','focus2','focus3'],'task','people');
   function side(ax,pos){ return ax.s>0?true:ax.s<0?false:(ax.first===pos?true:ax.first==='x'||ax.first==null?null:false); }
   var fast=side(P,'fast'), task=side(F,'task');
   if(!R.type && fast!=null && task!=null) R.type=fast?(task?'D':'I'):(task?'C':'S');
-  var conf = (Math.abs(P.s)===2&&Math.abs(F.s)===2)?'conf_hi':(P.s===0||F.s===0)?'conf_lo':'conf_mid';
+  var conf = (P.known>=2&&F.known>=2&&Math.abs(P.s)===P.known&&Math.abs(F.s)===F.known)?'conf_hi':(P.s===0||F.s===0||P.known<2||F.known<2)?'conf_lo':'conf_mid';
+  R.conf=conf;
   if(R.manual) conf='conf_lo';
   if(!R.type){
     return backBtn('readreset')+'<section class="card"><p>'+u('read_unknown')+'</p>'+mini4('readpick',null)+'</section>';
   }
   var k=R.type, T=TYPES[k], me=myType();
-  var mps=MPS.filter(function(m){return a[m.id]&&a[m.id]!=='x'});
-  function mpDiv(m){var p=m[a[m.id]];return '<div class="mp"><b>'+t(p.name)+'</b><p class="small muted">'+t(p.talk)+'</p>'+sayBox(mpPh(m.id,a[m.id])[0])+'</div>';}
+  var rmp=readMp(a), mps=MPS.filter(function(m){return rmp[m.id]==='a'||rmp[m.id]==='b'});
+  function mpDiv(m){var p=m[rmp[m.id]];return '<div class="mp"><b>'+t(p.name)+'</b><p class="small muted">'+t(p.talk)+'</p>'+sayBox(mpPh(m.id,rmp[m.id])[0])+'</div>';}
   var mpHtml=mps.slice(0,3).map(mpDiv).join('');
-  var mpMore=mps.slice(3).map(mpDiv).join('')+mps.map(function(m){var p=m[a[m.id]];return mpPh(m.id,a[m.id]).slice(1,2).map(sayBox).join('')}).join('');
+  var mpMore=mps.slice(3).map(mpDiv).join('')+mps.map(function(m){return mpPh(m.id,rmp[m.id]).slice(1,2).map(sayBox).join('')}).join('');
   var ch = a.channel && a.channel!=='x' && CONV_TXT && CONV_TXT[a.channel] ? '<section class="card"><h2 class="edge">'+u('channel_t')+'</h2><p>'+esc(t(CONV_TXT[a.channel]))+'</p></section>' : '';
   var cx = R.kid ? ['as_kid',T.kid] : ctxText(T,S.ctx);
   return '<section class="hero t-'+k+'"><span class="eyebrow">'+(R.name?esc(R.name)+' · ':'')+u('approx')+'</span><h1>'+ico(k)+t(T.name)+'</h1><span class="clarity">'+u(conf)+'</span><p>'+t(T.desc)+'</p></section>'+
@@ -737,7 +795,7 @@ function viewRead(){
    '<section class="card edge t-'+k+'">'+relSeg()+talkBlock(k,3)+sayBox(phOf(k)[0])+'<details class="more"><summary>'+u('more_phr')+'</summary><div>'+phOf(k).slice(1,4).map(sayBox).join('')+'</div></details></section>'+
    (me?flexCard(me,k,R.name):'')+
    (mpHtml?'<section class="card"><h2 class="edge">'+u('to_convince')+'</h2>'+mpHtml+(mpMore?'<details class="more"><summary>'+u('more_phr')+'</summary><div>'+mpMore+'</div></details>':'')+'</section>':'')+
-   ch+
+   ch+codeCard('r',{p:k,c:conf==='conf_hi'?'1':conf==='conf_mid'?'2':'3',mp:rmp},R.name)+
    '<p class="ethic">'+u('ethic')+'</p>'+
    '<div class="row"><button class="btn" data-act="readsave">'+u('add_to')+u('team_'+S.ctx)+'</button><button class="btn ghost" data-act="readflex">'+u('read_flex')+'</button><button class="btn ghost" data-act="readreset">'+u('another')+'</button></div>'+
    '<p class="foot">'+u('approx_note')+'</p>';
@@ -840,7 +898,7 @@ function viewTeam(){
    '<section class="card"><h2 class="edge">'+u('add_person')+'</h2><div class="row" style="align-items:flex-end"><div class="field"><label for="tname">'+u('name')+'</label><input id="tname" maxlength="30" placeholder="'+u('name_ph')+'"></div>'+
    '<div class="field" style="flex:0 0 140px"><label for="ttype">'+u('type')+'</label><select id="ttype">'+['D','I','S','C'].map(function(k){return '<option value="'+k+'">'+tn(k)+'</option>'}).join('')+'</select></div></div>'+
    '<button class="btn block" data-act="add">'+u('add')+'</button><p class="small muted">'+u('dont_know')+' <button class="link" data-act="tab" data-v="read">'+u('read_it')+'</button></p></section>'+
-   squadCard()+
+   impCard()+squadCard()+
    '<p class="foot">'+u('privacy')+'</p>';
 }
 function viewMember(){
@@ -883,7 +941,7 @@ function viewSettings(){
    '<p class="ethic">'+u('ethic')+'</p><p class="foot">'+u('disclaimer')+'</p>';
 }
 function exportData(){
-  var data=JSON.stringify({app:'shifra',v:3,results:S.results,history:S.history,team:S.team,squads:S.squads},null,1);
+  var data=JSON.stringify({app:'shifra',v:4,results:S.results,history:S.history,team:S.team,squads:S.squads,seen:S.seen},null,1);
   if(CAP.downloads){ CAP.downloads.save({filename:'shifra-backup.json',data:data}).then(function(){toast(u('saved'))},function(e){ if(e&&e.code==='declined') toast(u('declined')); else copyText(data); }); }
   else copyText(data);
 }
@@ -979,7 +1037,7 @@ document.addEventListener('input',function(e){ var k=e.target.dataset&&e.target.
   MSG[S.msgType].forEach(function(m,i){ var el=document.getElementById('msg'+i); if(el) el.firstChild.textContent=fillMsg(m.m); }); });
 document.addEventListener('change',function(e){
   if(e.target.id==='ctxsel'){ S.ctx=e.target.value; store.set('ctx',S.ctx); S.scenFilter=null; S.member=null; S.flex.who=null; render(); }
-  if(e.target.id==='imp'){ var f=e.target.files&&e.target.files[0]; if(!f) return; var rd=new FileReader(); rd.onload=function(){ try{ var d=JSON.parse(rd.result); if(d.app!=='shifra') throw 0; S.results=d.results||{}; S.history=d.history||[]; S.team=d.team||S.team; S.squads=d.squads||[]; saveAll(); toast(u('bk_ok')); render(); }catch(x){ toast(u('bk_bad')); } }; rd.readAsText(f); }
+  if(e.target.id==='imp'){ var f=e.target.files&&e.target.files[0]; if(!f) return; var rd=new FileReader(); rd.onload=function(){ try{ var d=JSON.parse(rd.result); if(d.app!=='shifra') throw 0; S.results=d.results||{}; S.history=d.history||[]; S.team=d.team||S.team; S.squads=d.squads||[]; S.seen=d.seen||[]; saveAll(); toast(u('bk_ok')); render(); }catch(x){ toast(u('bk_bad')); } }; rd.readAsText(f); }
 });
 document.addEventListener('keydown',function(e){ if(e.key==='Enter' && e.target.id==='gcode'){ e.preventDefault(); document.querySelector('[data-act=unlock]').click(); } });
 document.addEventListener('click',function(e){
@@ -1029,16 +1087,25 @@ document.addEventListener('click',function(e){
     case 'readpick': S.read.type=v; S.read.manual=true; break;
     case 'readback': if(S.read.i>0) S.read.i--; else S.read=null; break;
     case 'readreset': S.read=null; toTop(); break;
-    case 'readsave': { var R=S.read, l2=S.team[S.ctx], mp={}; MPS.forEach(function(m){ var x=R.ans[m.id]; if(x==='a'||x==='b') mp[m.id]=x; });
+    case 'readsave': { var R=S.read, l2=S.team[S.ctx], mp=readMp(R.ans);
       l2.push({n:R.name||(u('person')+' '+(l2.length+1)),t:R.type,mp:mp,ch:R.ans.channel!=='x'?R.ans.channel:null}); saveAll(); S.read=null; S.tab='team'; toast(u('added')); toTop(); break; }
     case 'flexme': S.flex.me=v; break;
     case 'flexwho': S.flex.who=+v; var fw=S.team[S.ctx][+v]; if(S.ctx==='family'&&fw&&fw.rel){ S.rel=fw.rel; store.set('rel',S.rel); } break;
     case 'flexother': S.flex.other=v; S.flex.who=null; break;
     case 'fmp': { var fp=v.split(':'), fm=flexMp(); if(fp[1]==='u') delete fm[fp[0]]; else fm[fp[0]]=fp[1]; if(S.flex.who!=null) saveAll(); break; }
+    case 'codewa': if(S.lastCode){ var aw=document.createElement('a'); aw.href='https://wa.me/?text='+encodeURIComponent(codeMsg(S.lastCode.kind,S.lastCode.o,S.lastCode.code)); aw.target='_blank'; aw.rel='noopener'; document.body.appendChild(aw); aw.click(); aw.remove(); } return;
+    case 'codecopy': if(S.lastCode) copyText(codeMsg(S.lastCode.kind,S.lastCode.o,S.lastCode.code)); return;
+    case 'codecheck': { var cv=(document.getElementById('icode').value||'').trim(); S.impCode=cv; S.imp=decCode(cv); S.impBad=!S.imp; break; }
+    case 'codeadd': { var nm2=(document.getElementById('iname').value||'').trim(); if(!nm2){ toast(u('name_first')); document.getElementById('iname').focus(); return; }
+      S.team[S.ctx].push({n:nm2,t:S.imp.p,mp:S.imp.mp,src:'code'}); saveAll(); S.imp=null; S.impCode=''; toast(u('added')); break; }
+    case 'codeseen': { var nm3=(document.getElementById('iname').value||'').trim()||u('person');
+      S.seen.unshift({by:nm3,t:S.imp.p,mp:S.imp.mp,date:new Date().toISOString().slice(0,10)}); S.seen=S.seen.slice(0,10); saveAll(); S.imp=null; S.impCode=''; toast(u('seen_saved'));
+      if(curResult()){ S.tab='home'; S.view='result'; S.histOpen=null; toTop(); } break; }
+    case 'seenrm': S.seen.splice(+v,1); saveAll(); break;
     case 'rel': S.rel=v; store.set('rel',v); break;
     case 'mrel': S.team[S.ctx][S.member].rel=v; S.rel=v; store.set('rel',v); saveAll(); break;
     case 'theme': S.theme=v; store.set('theme',v); break;
-    case 'readflex': { var RF=S.read, fmp={}; MPS.forEach(function(m){ var x=RF.ans[m.id]; if(x==='a'||x==='b') fmp[m.id]=x; }); S.flex.other=RF.type; S.flex.who=null; S.flex.mp=fmp; S.tab='flex'; toTop(); break; }
+    case 'readflex': { var RF=S.read, fmp=readMp(RF.ans); S.flex.other=RF.type; S.flex.who=null; S.flex.mp=fmp; S.tab='flex'; toTop(); break; }
     case 'scensub': S.scenSub=v; S.scenOpen=null; break;
     case 'scenf': S.scenFilter=v; break;
     case 'scen': S.scenOpen=+v; toTop(); break;
@@ -1059,7 +1126,7 @@ document.addEventListener('click',function(e){
     case 'export': exportData(); return;
     case 'del': S.confirmDel=true; break;
     case 'delno': S.confirmDel=false; break;
-    case 'delyes': S.results={}; S.history=[]; S.team={family:[],personal:[],pro:[]}; S.squads=[]; saveAll();
+    case 'delyes': S.results={}; S.history=[]; S.seen=[]; S.team={family:[],personal:[],pro:[]}; S.squads=[]; saveAll();
       try{ ['result','team'].forEach(function(k){localStorage.removeItem('sn2_'+k)}); }catch(x){}
       S.confirmDel=false; S.view=null; toast(u('deleted')); break;
     case 'quiz': S.tab='home'; S.view='quiz'; S.quiz={items:shuffle(QUIZ).slice(0,10),i:0,score:0,picked:null}; toTop(); break;
@@ -1068,6 +1135,8 @@ document.addEventListener('click',function(e){
   }
   render();
 });
+(function(){ var m=/#c=([A-Za-z0-9-]+)/.exec(location.hash||''); if(!m) return; S.impCode=m[1].toUpperCase(); S.imp=decCode(m[1]); S.impBad=!S.imp; S.tab='team'; S.view=null;
+  try{ history.replaceState(null,'',location.href.split('#')[0]); }catch(e){} })();
 render();
 </script>
 <script>if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }</script>
