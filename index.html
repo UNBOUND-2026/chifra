@@ -187,6 +187,15 @@ ul.dots li::marker{color:var(--t,var(--gold))}
 .opt.ok{border-color:var(--s);background:var(--s-soft);box-shadow:0 3px 0 var(--s-deep)}
 .opt.bad{border-color:var(--d);background:var(--d-soft);box-shadow:0 3px 0 var(--d-deep)}
 .opt:disabled{cursor:default}
+.steps2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.steps2 span{text-align:center;font-size:13.5px;font-weight:700;padding:6px 4px;border-radius:10px;background:var(--chip);color:var(--ink-soft)}
+.steps2 span.on{background:var(--gold);color:#13213a}
+.steps2 span.done{background:var(--gold-soft);color:var(--ink);border:1px solid var(--gold)}
+.step2{margin:0;padding:10px 12px;border-radius:12px;background:var(--gold-soft);border:2px solid var(--gold);font-weight:700;font-size:16px}
+.opt.picked{opacity:.55;pointer-events:none}
+.pop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.96);opacity:.4}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
 .step{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;padding:3px 12px;border-radius:999px;background:var(--gold-soft);border:1px solid var(--gold);align-self:flex-start}
 .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .scale button{border:2px solid var(--line);background:var(--paper);border-radius:12px;height:54px;box-shadow:0 3px 0 var(--line-deep);display:grid;place-items:center}
@@ -295,6 +304,18 @@ var ACCESS = ['32621250'];
 
 /* ================= UI STRINGS ================= */
 var U = {
+  nat_badge:L('طبعي','Naturel'), work_badge:L('في الخدمة','Au travail'), min_short:L('دقايق','min'),
+  kind_q:L('أنهو تست؟','Quel test ?'), kind_nat:L('طبعي الحقيقي','Mon profil naturel'), kind_nat_s:L('الأساسي · 15 دقيقة','Le principal · 15 min'),
+  kind_work:L('كيفاش نتصرف في الخدمة','Mon profil au travail'), kind_work_s:L('اختياري · 5 دقايق','Optionnel · 5 min'),
+  kind_hint:L('ابدا بطبعك الحقيقي: أسئلة على حياتك العادية، ما تتبدّلش حسب المجال. العايلة والخدمة والأصحاب تختارهم من بعد في «أنا وهو» و«مواقف».','Commencez par votre profil naturel : des questions sur votre vie de tous les jours. Famille, travail et amis se choisissent ensuite dans « Moi et lui » et « Situations ».'),
+  kind_work_first:L('خير تعمل طبعك الحقيقي قبل، باش تنجم تقارن.','Faites d’abord votre profil naturel pour pouvoir comparer.'),
+  partw_d:L('12 سؤال على الخدمة. جاوب كيفاش تتصرف في الحقيقة في الخدمة، موش كيفاش يحبوك تكون.','12 questions sur le travail. Répondez comme vous agissez vraiment au travail, pas comme on attend de vous.'),
+  work_promo_t:L('في الخدمة: نفس الشخص؟','Au travail : la même personne ?'), work_promo_d:L('تست قصير (12 سؤال) يقارن كيفاش تتصرف في الخدمة مع طبعك. كي الفرق كبير، معناها الخدمة تطلب منك مجهود يتعب.','Un test court (12 questions) compare votre façon d’agir au travail avec votre naturel. Un grand écart veut dire que le travail vous demande un effort qui fatigue.'),
+  work_btn:L('اعمل تست الخدمة','Faire le test travail'),
+  shift:L('الفرق:','Écart :'), cmp_ok:L('في الخدمة تتصرف قريب من طبعك. ما فماش ضغط كبير.','Au travail, vous restez proche de votre naturel. Peu de tension.'),
+  cmp_mid:L('في الخدمة تتأقلم شوية: تزيد من «%b». عادي، أما راقب التعب في آخر النهار.','Au travail, vous vous adaptez un peu : plus de « %b ». Normal, mais surveillez la fatigue.'),
+  cmp_hi:L('الفرق كبير: في الخدمة تزيد برشا من «%b». على المدى الطويل هذا يتعب. شوف شنوة الخدمة تطلب منك، ووين تنجم ترجع لطبعك.','Grand écart : au travail, beaucoup plus de « %b ». À la longue, ça épuise. Voyez ce que le poste exige et où vous pouvez revenir à votre naturel.'),
+  least_now:L('👇 توا اختار الأبعد عليك (اللي ما يشبهلكش)','👇 Maintenant, choisissez celui qui vous ressemble le MOINS'),
   code_t:L('ابعث شفرتك','Envoyez votre code'), code_d:L('اللي تبعثلو الكود يزيدك عندو في «عايلتي» ولا «فريقي»، ويعرف كيفاش يتعامل معاك. ما فيهش اسمك ولا أجوبتك.','La personne qui reçoit ce code vous ajoute dans « Ma famille » ou « Mon équipe » et sait comment s’y prendre avec vous. Il ne contient ni votre nom ni vos réponses.'),
   code_msg:L('هاي شفرتي في «شفرة الناس»: %t.\nباش تزيدني عندك: «عايلتي» ولا «فريقي» ← «عندك كود؟» واكتب: %c','Mon code dans « Code Humain » : %t.\nPour m’ajouter : « Ma famille » ou « Mon équipe » → « Vous avez un code ? » et tapez : %c'),
   rcode_t:L('ابعث القراية لـ%s','Envoyez votre lecture à %s'), rcode_d:L('هو يحطها في التطبيق متاعو ويقارن كيفاش تشوفو إنت مع التست اللي عملو.','Il la saisit dans son appli et compare votre regard avec son propre test.'),
@@ -373,7 +394,7 @@ var U = {
   balanced_d:L('عندك من الزوز، حسب الموقف.','Vous avez des deux, selon la situation.'),
   conv_t:L('كيفاش تقتنع','Comment vous êtes convaincu'), conv_d:L('ردّ بالك: الناس يقنعو غيرهم بالطريقة اللي يقتنعو بيها هوما. قناتك موش ضرورة قناة اللي قدامك.','Attention : on convainc souvent les autres comme on aime être convaincu. Votre canal n’est pas forcément le leur.'),
   for_parents:L('للوالدين: كيفاش تتعامل معاه','Pour les parents : comment l’accompagner'),
-  cmp_t:L('في الدار مقابل في الخدمة','À la maison vs au travail'), cmp_d:L('نفس الشخص، زوز مجالات. الفرق عادي: يورّي كيفاش تتأقلم.','Même personne, deux domaines. L’écart est normal : il montre comment vous vous adaptez.'),
+  cmp_t:L('طبعك مقابل في الخدمة','Naturel vs au travail'), cmp_d:L('نفس الشخص، زوز مجالات. الفرق عادي: يورّي كيفاش تتأقلم.','Même personne, deux domaines. L’écart est normal : il montre comment vous vous adaptez.'),
   img_btn:L('صورة للواتساب','Image pour WhatsApp'), copy_result:L('انسخ النص','Copier le texte'), copied:L('تنسخت','Copié'), copy_fail:L('ما نجمتش ننسخ، اختار النص بيدك','Copie impossible, sélectionnez le texte'), copy:L('انسخ','Copier'),
   img_share:L('ابعث','Partager'), img_save:L('سجّل','Enregistrer'), img_close:L('سكّر','Fermer'), img_hint:L('كان البوتونات ما خدموش: اضغط مطوّل على الصورة وسجّلها.','Si les boutons ne marchent pas : appui long sur l’image pour l’enregistrer.'),
   saved:L('تسجّلت','Enregistré'), declined:L('ما تسجّلتش','Non enregistré'),
@@ -470,7 +491,7 @@ function pName(m){ return S.lang==='fr' && m.f ? m.f : m.n; }
 function sep(){ return S.lang==='fr'?', ':'، '; }
 
 /* current result for the active context, else the newest adult/teen one */
-function curResult(){ var r=S.results['adult-'+S.ctx]; if(r) return r; var h=S.history.filter(function(x){return x.who!=='kid'}); return h[0]||null; }
+function curResult(){ var r=S.results['adult-nat']; if(r) return r; var h=S.history.filter(function(x){return x.who!=='kid'&&x.ctx!=='work'}); return h[0]||S.results['adult-work']||null; }
 function myType(){ var r=curResult(); return r?r.primary:null; }
 function mpPole(x){ return x==null?null:(typeof x==='string'?x:x.p); }
 function mpVal(x){ if(x==null) return 0; if(typeof x==='string') return x==='a'?-1.5:x==='b'?1.5:0; return x.v; }
@@ -488,7 +509,7 @@ function axesBottom(){ return '<div class="axis"><span>'+u('task')+'</span><span
 function compass(){ return '<div class="stack" style="gap:6px">'+axesTop()+'<div class="compass">'+tile('D')+tile('I')+tile('C')+tile('S')+'</div>'+axesBottom()+'</div>'; }
 function backBtn(act,label){ return '<button class="back" data-act="'+act+'">'+(label||u('back'))+'</button>'; }
 function ctxLabel(c){ return u('ctx_'+c); }
-function rLabel(r){ return r.who==='kid'?u('kid_badge'):r.who==='teen'?u('teen_badge'):ctxLabel(r.ctx); }
+function rLabel(r){ return r.who==='kid'?u('kid_badge'):r.who==='teen'?u('teen_badge'):r.ctx==='nat'?u('nat_badge'):r.ctx==='work'?u('work_badge'):ctxLabel(r.ctx); }
 function mini4(act,sel){ return '<div class="mini4">'+['D','I','S','C'].map(function(k){return '<button class="t-'+k+(sel===k?' on':'')+'" data-act="'+act+'" data-v="'+k+'">'+ico(k)+tn(k)+'</button>'}).join('')+'</div>'; }
 function ctxText(T,c){ return c==='pro'?['at_work',T.work]:c==='family'?['in_family',T.family]:null; }
 /* examples by relation: child / spouse (family), friend (personal), work (pro keeps the original content) */
@@ -558,8 +579,8 @@ function viewHome(){
   if(S.view==='settings') return viewSettings();
   var r=curResult(), top;
   if(r){
-    var T=TYPES[r.primary], other = r.who==='adult' && r.ctx!==S.ctx;
-    top=(other?'<p class="note">'+u('no_ctx_result').replace('%s',rLabel(r))+'</p>':'')+
+    var T=TYPES[r.primary];
+    top=
       '<section class="hero t-'+r.primary+'"><span class="eyebrow">'+u('your_code')+' · '+rLabel(r)+'</span>'+
       '<h1>'+ico(r.primary)+t(T.name)+(r.secondary?' <span class="sub">+ '+tn(r.secondary)+'</span>':'')+'</h1><p>'+t(T.desc)+'</p>'+
       '<div class="row"><button class="btn" data-act="go" data-v="result">'+u('see_card')+'</button><button class="btn line" data-act="setup">'+u('retake')+'</button></div></section>';
@@ -570,6 +591,7 @@ function viewHome(){
   var hist = S.history.length>1 ? '<section class="card"><h2 class="edge">'+u('history')+'</h2><p class="small muted">'+u('history_d')+'</p>'+
     S.history.slice(0,8).map(function(h,i){return '<div class="row between t-'+h.primary+'"><span class="row" style="gap:8px">'+tagT(h.primary)+'<span class="small muted">'+rLabel(h)+' · <span class="ltr">'+h.date+'</span></span></span><button class="link small" data-act="hist" data-v="'+i+'">'+u('open')+'</button></div>'}).join('')+'</section>' : '';
   return top+
+   (r&&r.who==='adult'&&r.ctx==='nat'&&!S.results['adult-work']?'<section class="card"><div class="row between"><h2 class="edge">'+u('work_promo_t')+'</h2><span class="pole">5 '+u('min_short')+'</span></div><p class="small muted">'+u('work_promo_d')+'</p><button class="btn ghost block" data-act="worktest">'+u('work_btn')+'</button></section>':'')+
    '<section class="card"><h2 class="edge">'+u('flex_promo_t')+'</h2><p class="small muted">'+u('flex_promo_d')+'</p><button class="btn ghost block" data-act="tab" data-v="flex">'+u('tab_flex')+'</button></section>'+
    '<section class="card"><div class="row between"><h2 class="edge">'+u('mp_home_t')+'</h2><span class="tech">'+u('part2_tech')+'</span></div><p class="small muted">'+u('mp_home_d')+'</p>'+
      (r&&r.mp&&r.who==='adult'?'<details class="more"><summary>'+u('your_mp_t')+'</summary><div>'+mpRows(r.mp)+'</div></details>':'')+
@@ -593,12 +615,12 @@ function viewType(k){
 /* ================= TEST ================= */
 function viewSetup(){
   var su=S.setup, has=su.who==='adult'?S.results['adult-'+su.ctx]:S.results[su.who];
-  var mins = su.who==='kid'?6:su.who==='teen'?10:15;
+  var mins = su.who==='kid'?6:su.who==='teen'?10:su.ctx==='work'?5:15;
   return backBtn('home')+
    '<section class="card"><h1>'+u('setup_title')+'</h1><h3>'+u('who_q')+'</h3>'+
    '<div class="pick three">'+['adult','teen','kid'].map(function(w){return '<button class="'+(su.who===w?'on':'')+'" data-act="who" data-v="'+w+'">'+u('who_'+w)+'<small>'+u('who_'+w+'_s')+'</small></button>'}).join('')+'</div>'+
    (su.who==='adult'?
-     '<h3>'+u('ctx_q')+'</h3><div class="pick three">'+['family','personal','pro'].map(function(c){return '<button class="'+(su.ctx===c?'on':'')+'" data-act="sctx" data-v="'+c+'">'+ctxLabel(c)+'<small>'+u('ctxl_'+c)+'</small></button>'}).join('')+'</div><p class="small muted">'+u('ctx_hint')+'</p>'
+     '<h3>'+u('kind_q')+'</h3><div class="pick">'+['nat','work'].map(function(c){return '<button class="'+(su.ctx===c?'on':'')+'" data-act="sctx" data-v="'+c+'">'+u('kind_'+c)+'<small>'+u('kind_'+c+'_s')+'</small></button>'}).join('')+'</div><p class="small muted">'+u(su.ctx==='work'&&!S.results['adult-nat']?'kind_work_first':'kind_hint')+'</p>'
      :'<p class="note">'+u(su.who==='kid'?'kid_hint':'teen_hint')+'</p>')+
    (has?'<p class="small muted">'+u('keep_note')+'</p>':'')+
    '<p class="small muted">'+u('dur').replace('%n',mins)+'</p>'+
@@ -615,7 +637,12 @@ function buildTest(who,ctx){
     parts.push({key:1,qs:shuffle(DISC_TEEN).slice(0,14).map(function(x){return mk('disc2',x)})});
     parts.push({key:2,qs:mpItems(MP_TEEN,4)});
   } else {
-    parts.push({key:1,qs:shuffle(shuffle(DISC_GEN).slice(0,12).concat(shuffle(DISC_CTX[ctx]).slice(0,12))).map(function(x){return mk('disc2',x)})});
+    if(ctx==='work'){
+      parts.push({key:1,qs:shuffle(DISC_CTX.pro).slice(0,12).map(function(x){return mk('disc2',x)})});
+      return {who:who,ctx:ctx,parts:parts,p:0,i:-1,sub:0,ans:parts.map(function(){return []})};
+    }
+    /* natural profile: everyday-life items only, no work items */
+    parts.push({key:1,qs:shuffle(DISC_GEN.concat(shuffle(DISC_CTX.family).slice(0,4),shuffle(DISC_CTX.personal).slice(0,4))).map(function(x){return mk('disc2',x)})});
     parts.push({key:2,qs:mpItems(MP_BANK,5)});
     parts.push({key:3,qs:[{kind:'conv',id:'channel',q:CONV.channel.q,o:CONV.channel.o},{kind:'conv',id:'count',q:CONV.count.q,o:CONV.count.o}]});
   }
@@ -626,7 +653,7 @@ function viewTest(){
   var total=0, done=0; T.parts.forEach(function(pp,ix){ total+=pp.qs.length; if(ix<T.p) done+=pp.qs.length; }); done+=Math.max(T.i,0);
   var head='<div class="stack" style="gap:6px"><div class="row between"><span class="eyebrow">'+u('part')+' '+P.key+' / '+T.parts.length+' · '+u('part'+P.key+'_t')+'</span><span class="small muted ltr">'+done+' / '+total+'</span></div><div class="prog"><i style="width:'+(done/total*100)+'%"></i></div></div>';
   if(T.i<0){
-    var desc = P.key===1 && kid ? u('part1_dk') : u('part'+P.key+'_d');
+    var desc = P.key===1 && kid ? u('part1_dk') : P.key===1 && T.ctx==='work' ? u('partw_d') : u('part'+P.key+'_d');
     var tech = u('part'+P.key+'_tech')||'';
     return backBtn('testback')+head+
      '<section class="cover"><span class="pill">'+u('part')+' '+P.key+'</span><h1>'+u('part'+P.key+'_t')+'</h1>'+(U['part'+P.key+'_tech']?'<span class="small" style="color:var(--head-sub)">'+tech+'</span>':'')+'<p>'+desc+'</p><p class="small">'+P.qs.length+' '+u('qcount')+'</p><button class="btn block" data-act="partgo">'+u('continue')+'</button></section>';
@@ -635,8 +662,10 @@ function viewTest(){
   var qhead='<div class="qtitle">'+(q.e?'<span class="emo" aria-hidden="true">'+q.e+'</span>':'')+'<h2>'+esc(t(q.q))+'</h2></div>'+(kid?'<button class="speak" data-act="speak" data-v="'+esc(t(q.q))+'">'+u('listen')+'</button>':'');
   if(q.kind==='disc2'){
     var a=T.ans[T.p][T.i]||{};
-    body='<span class="step">'+(T.sub===0?u('most_q'):u('least_q'))+'</span><div class="stack">'+q.o.map(function(o){ var pk=T.sub===1&&a.m===o[0];
-      return '<button class="opt'+(pk?' picked':'')+'" data-act="ans" data-v="'+o[0]+'"'+(pk?' disabled':'')+'>'+(pk?'<b>'+u('most')+' · </b>':'')+esc(t(o[1]))+'</button>'}).join('')+'</div>';
+    body='<div class="steps2"><span class="'+(T.sub===0?'on':'done')+'">'+(T.sub===0?'1':'✓')+' · '+u('most')+'</span><span class="'+(T.sub===1?'on':'')+'">2 · '+u('least')+'</span></div>'+
+      (T.sub===1?'<p class="step2 pop">'+u('least_now')+'</p>':'<span class="step">'+u('most_q')+'</span>')+
+      '<div class="stack">'+q.o.map(function(o){ var pk=T.sub===1&&a.m===o[0];
+      return '<button class="opt'+(pk?' picked':'')+'" data-act="ans" data-v="'+o[0]+'"'+(pk?' disabled aria-disabled="true"':'')+'>'+(pk?'<b>✓ '+u('most')+' · </b>':'')+esc(t(o[1]))+'</button>'}).join('')+'</div>';
   } else if(q.kind==='disc'){
     body='<div class="stack">'+q.o.map(function(o){return '<button class="opt" data-act="ans" data-v="'+o[0]+'">'+esc(t(o[1]))+'</button>'}).join('')+'<button class="opt x" data-act="ans" data-v="x">'+u('dk')+'</button></div>';
   } else if(q.kind==='mps'){
@@ -682,11 +711,14 @@ function viewResult(r){
     if(ch&&ct) conv='<section class="card"><h2 class="edge">'+u('conv_t')+'</h2><p><b>'+esc(t(ch[1]))+'</b> · '+esc(t(ct[1]))+'</p><p class="small muted">'+u('conv_d')+'</p></section>'; }
   var young=r.who!=='adult';
   var kid = young ? '<section class="card gold"><p>'+u('kid_frame')+'</p></section><section class="card edge t-'+r.primary+'"><h3>'+u('for_parents')+'</h3><p>'+t(T.kid)+'</p>'+list(TALK.child[r.primary].talk)+'</section>' : '';
-  var cx = r.who==='adult' ? ctxText(T,r.ctx) : null;
+  var cx = r.who==='adult' && r.ctx==='work' ? ['at_work',T.work] : null;
   var cmp='';
-  var fa=S.results['adult-family'], pr=S.results['adult-pro'];
+  var fa=S.results['adult-nat'], pr=S.results['adult-work'];
   if(r.who==='adult' && fa && pr && (r===fa||r===pr)){
-    cmp='<section class="card"><h2 class="edge">'+u('cmp_t')+'</h2><p class="small muted">'+u('cmp_d')+'</p><div class="cmp"><div class="t-'+fa.primary+'"><span class="small muted">'+ctxLabel('family')+'</span>'+tagT(fa.primary)+barsMini(fa)+'</div><div class="t-'+pr.primary+'"><span class="small muted">'+ctxLabel('pro')+'</span>'+tagT(pr.primary)+barsMini(pr)+'</div></div></section>';
+    var pa=pctOf(fa), pb=pctOf(pr), shift=Math.round(['D','I','S','C'].reduce(function(acc,k){return acc+Math.abs(pa[k]-pb[k])},0)/2);
+    var up=['D','I','S','C'].sort(function(x,y){return (pb[y]-pa[y])-(pb[x]-pa[x])})[0];
+    var lvl=fa.primary===pr.primary&&shift<20?'cmp_ok':shift<35?'cmp_mid':'cmp_hi';
+    cmp='<section class="card"><h2 class="edge">'+u('cmp_t')+'</h2><p class="small muted">'+u('cmp_d')+'</p><div class="tip t-'+(lvl==='cmp_hi'?'D':lvl==='cmp_mid'?'I':'S')+'"><b>'+u('shift')+' '+shift+'%</b><p class="small">'+u(lvl).replace('%b',tn(up))+'</p></div><div class="cmp"><div class="t-'+fa.primary+'"><span class="small muted">'+u('nat_badge')+'</span>'+tagT(fa.primary)+barsMini(fa)+'</div><div class="t-'+pr.primary+'"><span class="small muted">'+u('work_badge')+'</span>'+tagT(pr.primary)+barsMini(pr)+'</div></div></section>';
   }
   return backBtn('home')+
    '<section class="hero t-'+r.primary+'"><span class="eyebrow">'+u('card')+' · '+rLabel(r)+' · <span class="ltr">'+r.date+'</span></span>'+
@@ -696,8 +728,8 @@ function viewResult(r){
    '<section class="card edge t-'+r.primary+'"><h3>'+u('strengths')+'</h3>'+list(T.strengths)+'<h3>'+u('blind')+'</h3>'+list(T.blind)+'<p class="small muted"><b>'+u('stress')+'</b> '+t(T.stress)+'</p></section>'+
    (cx?'<section class="card edge t-'+r.primary+'"><h3>'+u(cx[0])+'</h3><p>'+t(cx[1])+'</p></section>':'')+
    (!young?'<section class="card edge t-'+r.primary+'"><h3>'+u('how_win')+'</h3><p class="small muted">'+u('how_win_d')+'</p>'+list(T.talk)+'</section>':'')+
-   '<section class="card"><div class="row between"><h2 class="edge">'+u('p2')+'</h2><span class="tech">'+u('part2_tech')+'</span></div>'+mpRows(r.mp)+'</section>'+
-   conv+cmp+(r.who==='adult'?seenCard(r):'')+codeCard(whoLetter(r),resultCode(r),u('you'))+
+   (r.mp&&Object.keys(r.mp).length?'<section class="card"><div class="row between"><h2 class="edge">'+u('p2')+'</h2><span class="tech">'+u('part2_tech')+'</span></div>'+mpRows(r.mp)+'</section>':'')+
+   conv+cmp+(r.who==='adult'&&r.ctx==='nat'&&!S.results['adult-work']?'<section class="card"><h2 class="edge">'+u('work_promo_t')+'</h2><p class="small muted">'+u('work_promo_d')+'</p><button class="btn ghost block" data-act="worktest">'+u('work_btn')+'</button></section>':'')+(r.who==='adult'?seenCard(r):'')+codeCard(whoLetter(r),resultCode(r),u('you'))+
    '<div class="row"><button class="btn goldb" data-act="img">'+u('img_btn')+'</button><button class="btn ghost" data-act="share">'+u('copy_result')+'</button><button class="btn ghost" data-act="setup">'+u('retake')+'</button></div>'+
    '<p class="foot">'+u('disclaimer')+'</p>';
 }
@@ -1054,14 +1086,15 @@ document.addEventListener('click',function(e){
     case 'go': S.view=v; S.histOpen=null; toTop(); break;
     case 'hist': S.view='result'; S.histOpen=+v; toTop(); break;
     case 'type': S.tab='home'; S.view='type'; S.typeOpen=v; toTop(); break;
-    case 'setup': S.tab='home'; var lr=curResult(); S.setup={who:(lr&&lr.who)||'adult',ctx:S.ctx}; S.view='setup'; toTop(); break;
+    case 'setup': S.tab='home'; var lr=curResult(); S.setup={who:(lr&&lr.who)||'adult',ctx:'nat'}; S.view='setup'; toTop(); break;
+    case 'worktest': S.tab='home'; S.setup={who:'adult',ctx:'work'}; S.view='setup'; toTop(); break;
     case 'who': S.setup.who=v; break;
     case 'sctx': S.setup.ctx=v; break;
-    case 'begin': S.test=buildTest(S.setup.who,S.setup.ctx); if(S.setup.who==='adult'){ S.ctx=S.setup.ctx; store.set('ctx',S.ctx); } S.view='test'; toTop(); break;
+    case 'begin': S.test=buildTest(S.setup.who,S.setup.ctx||'nat'); S.view='test'; toTop(); break;
     case 'partgo': S.test.i=0; S.test.sub=0; toTop(); break;
     case 'speak': speak(v); return;
     case 'ans': { var T=S.test, q=T.parts[T.p].qs[T.i];
-      if(q.kind==='disc2'){ if(T.sub===0){ T.ans[T.p][T.i]={m:v}; T.sub=1; render(); return; } T.ans[T.p][T.i].l=v; T.sub=0; }
+      if(q.kind==='disc2'){ if(T.sub===0){ T.ans[T.p][T.i]={m:v}; T.sub=1; render(); if(navigator.vibrate) try{navigator.vibrate(15)}catch(x){} return; } if(v===T.ans[T.p][T.i].m) return; T.ans[T.p][T.i].l=v; T.sub=0; }
       else T.ans[T.p][T.i]=v;
       T.i++;
       if(T.i>=T.parts[T.p].qs.length){ if(T.p+1<T.parts.length){ T.p++; T.i=-1; } else finishTest(); }
