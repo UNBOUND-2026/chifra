@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="شفرة الناس">
 <title>شفرة الناس</title>
 <link rel="stylesheet" href="poppins.css">
-<link rel="stylesheet" href="fonts.css?v=59">
+<link rel="stylesheet" href="fonts.css?v=510">
 <style>
 /* شفرة الناس 2 — three doors. Charte: navy + gold, KacstOne + Poppins. DISC colours only for profiles. */
 :root{
@@ -335,10 +335,10 @@ body::after{width:65vmax;height:65vmax;bottom:-25vmax;inset-inline-end:-25vmax;b
 .thb .sw{width:34px;height:34px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 /* ===== Vivid themes: Rouge vif, Jaune vif, Marron vif (2026-12-02: the black versions were too dark) ===== */
 :root[data-theme="red"]{
-  --ink:#ffffff; --ink-soft:#ffd6d8; --paper:#a10d16; --page:#d3121c; --line:#c4323a; --chip:#b5141e; --navy:#7a0910;
-  --gold:#ffffff; --gold-2:#ffe7e8; --gold-soft:#8c0b13;
-  --d-soft:#7d0a12; --i-soft:#7a4a06; --s-soft:#0f5a35; --c-soft:#123f80;
-  --shadow:0 1px 2px rgba(60,0,4,.25),0 12px 30px rgba(60,0,4,.3); --shadow-lg:0 2px 4px rgba(60,0,4,.3),0 22px 50px rgba(60,0,4,.4); color-scheme:dark;}
+  --ink:#f6f6f6; --ink-soft:#b8aaab; --paper:#141414; --page:#070707; --line:#3a1013; --chip:#221315; --navy:#000;
+  --gold:#E50914; --gold-2:#ff2e3a; --gold-soft:#2a080b;
+  --d-soft:#3b1719; --i-soft:#3a2e0b; --s-soft:#0f3322; --c-soft:#1d2433;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 12px 30px rgba(0,0,0,.55); --shadow-lg:0 2px 4px rgba(0,0,0,.6),0 22px 50px rgba(0,0,0,.7); color-scheme:dark;}
 :root[data-theme="yellow"]{
   --ink:#1a1400; --ink-soft:#5c4a00; --paper:#fff8d6; --page:#f7c600; --line:#e2b800; --chip:#ffe680; --navy:#1a1400;
   --gold:#1a1400; --gold-2:#3d3200; --gold-soft:#fff1a8;
@@ -349,28 +349,33 @@ body::after{width:65vmax;height:65vmax;bottom:-25vmax;inset-inline-end:-25vmax;b
   --gold:#ffb547; --gold-2:#ffd08a; --gold-soft:#6b3613;
   --d-soft:#6e1a14; --i-soft:#7a5208; --s-soft:#1d5a35; --c-soft:#1d4278;
   --shadow:0 1px 2px rgba(40,15,0,.25),0 12px 30px rgba(40,15,0,.3); --shadow-lg:0 2px 4px rgba(40,15,0,.3),0 22px 50px rgba(40,15,0,.4); color-scheme:dark;}
-:root[data-theme="red"] body{background:linear-gradient(160deg,#e3162a 0%,#c8101a 45%,#a50c15 100%) fixed}
+:root[data-theme="red"] body{background:radial-gradient(120% 60% at 50% -10%,#5c0309 0%,#1a0204 45%,#070707 75%) fixed}
 :root[data-theme="yellow"] body{background:linear-gradient(160deg,#ffd84a 0%,#f7c600 50%,#eab000 100%) fixed}
 :root[data-theme="brown"] body{background:linear-gradient(160deg,#c06a2a 0%,#a6561f 50%,#87431a 100%) fixed}
-:root[data-theme="red"] .btn{background:#fff;color:#c8101a;box-shadow:0 6px 18px rgba(60,0,4,.3)}
+:root[data-theme="red"] .btn{background:#E50914;color:#fff;box-shadow:0 6px 18px rgba(229,9,20,.4)}
 :root[data-theme="yellow"] .btn{background:#1a1400;color:#ffd84a;box-shadow:0 6px 18px rgba(90,70,0,.3)}
 :root[data-theme="brown"] .btn{background:var(--gold);color:#3a1a05;box-shadow:0 6px 18px rgba(40,15,0,.3)}
-:root[data-theme="red"] .btn.gold,:root[data-theme="red"] .cta .btn{background:linear-gradient(135deg,#fff,#ffe1e3);color:#b00d17}
+:root[data-theme="red"] .btn.gold,:root[data-theme="red"] .cta .btn{background:linear-gradient(135deg,#ff2e3a,#b8060f);color:#fff}
 :root[data-theme="yellow"] .btn.gold,:root[data-theme="yellow"] .cta .btn{background:linear-gradient(135deg,#3d3200,#1a1400);color:#ffd84a}
 :root[data-theme="brown"] .btn.gold,:root[data-theme="brown"] .cta .btn{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#3a1a05}
 :root[data-theme="red"] .btn.ghost,:root[data-theme="yellow"] .btn.ghost,:root[data-theme="brown"] .btn.ghost{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
-:root[data-theme="red"] .toast{background:#fff;color:#b00d17}
+:root[data-theme="red"] .toast{background:#E50914;color:#fff}
 :root[data-theme="yellow"] .toast{background:#1a1400;color:#ffd84a}
 :root[data-theme="brown"] .toast{background:var(--gold);color:#3a1a05}
-:root[data-theme="red"] body::before{background:radial-gradient(circle,#ff6a72 0%,transparent 65%);opacity:.35}
-:root[data-theme="red"] body::after{background:radial-gradient(circle,#ff2d3a 0%,transparent 65%);opacity:.3}
+:root[data-theme="red"] body::before{background:radial-gradient(circle,#E50914 0%,transparent 65%);opacity:.22}
+:root[data-theme="red"] body::after{background:radial-gradient(circle,#8a0a12 0%,transparent 65%);opacity:.25}
+:root[data-theme="red"] .door{--dg1:#E50914;--dg2:#5c0309;box-shadow:0 12px 28px -10px rgba(229,9,20,.6)}
+:root[data-theme="red"] .door:nth-child(2){--dg1:#c70711;--dg2:#2a0205}:root[data-theme="red"] .door:nth-child(3){--dg1:#ff2e3a;--dg2:#7a0309}
+:root[data-theme="red"] .card,:root[data-theme="red"] .exc,:root[data-theme="red"] .exl,:root[data-theme="red"] .person,:root[data-theme="red"] .mecard{border:1px solid #3a1013}
+:root[data-theme="red"] .exc{--rc:#E50914;--rc2:#ff5a3c}
+:root[data-theme="red"] h2{text-shadow:0 0 18px rgba(229,9,20,.35)}
 :root[data-theme="yellow"] body::before{background:radial-gradient(circle,#fff3a0 0%,transparent 65%);opacity:.55}
 :root[data-theme="yellow"] body::after{background:radial-gradient(circle,#ffb300 0%,transparent 65%);opacity:.35}
 :root[data-theme="brown"] body::before{background:radial-gradient(circle,#ffb547 0%,transparent 65%);opacity:.3}
 :root[data-theme="brown"] body::after{background:radial-gradient(circle,#d9773a 0%,transparent 65%);opacity:.3}
-:root[data-theme="red"] .d-couple,:root[data-theme="brown"] .d-couple{--dc-soft:#6e1230}
-:root[data-theme="red"] .d-child,:root[data-theme="brown"] .d-child{--dc-soft:#6e4a10}
-:root[data-theme="red"] .d-work,:root[data-theme="brown"] .d-work{--dc-soft:#123f80}
+:root[data-theme="brown"] .d-couple{--dc-soft:#6e1230}
+:root[data-theme="brown"] .d-child{--dc-soft:#6e4a10}
+:root[data-theme="brown"] .d-work{--dc-soft:#123f80}
 
 .exc{flex:0 0 78%;max-width:300px;scroll-snap-align:start;text-align:start;background:var(--paper);border-radius:20px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:8px;border:0;color:var(--ink);transition:transform .15s}
 .exc:active{transform:scale(.97)}
@@ -406,20 +411,20 @@ body::after{width:65vmax;height:65vmax;bottom:-25vmax;inset-inline-end:-25vmax;b
 <div id="sheet"></div>
 <div id="toast"></div>
 
-<script src="bank.js?v=59"></script>
-<script src="content.js?v=59"></script>
-<script src="bank2.js?v=59"></script>
-<script src="content2.js?v=59"></script>
-<script src="content3.js?v=59"></script>
-<script src="content5.js?v=59"></script>
-<script src="content6.js?v=59"></script>
-<script src="content7.js?v=59"></script>
-<script src="content8.js?v=59"></script>
-<script src="why1.js?v=59"></script>
-<script src="why2.js?v=59"></script>
-<script src="why3.js?v=59"></script>
-<script src="why4.js?v=59"></script>
-<script src="content9.js?v=59"></script>
+<script src="bank.js?v=510"></script>
+<script src="content.js?v=510"></script>
+<script src="bank2.js?v=510"></script>
+<script src="content2.js?v=510"></script>
+<script src="content3.js?v=510"></script>
+<script src="content5.js?v=510"></script>
+<script src="content6.js?v=510"></script>
+<script src="content7.js?v=510"></script>
+<script src="content8.js?v=510"></script>
+<script src="why1.js?v=510"></script>
+<script src="why2.js?v=510"></script>
+<script src="why3.js?v=510"></script>
+<script src="why4.js?v=510"></script>
+<script src="content9.js?v=510"></script>
 <script>
 /* ================= STRINGS ================= */
 var U5 = {
@@ -737,7 +742,7 @@ function scrMore(){
    (S.me?row(ico(S.me.t),u('me'),tn(S.me.t),'','go','me'):row('🪞',u('me'),u('cta_btn'),'','startme',''))+
    '<div class="mrow"><span class="em">🌐</span><span class="tx"><b>'+u('set_lang')+'</b></span><span class="lang2"><button class="'+(S.lang==='ar'?'on':'')+'" data-act="lang" data-v="ar">ع</button><button class="'+(S.lang==='fr'?'on':'')+'" data-act="lang" data-v="fr">FR</button></span></div>'+
    '<div class="throw"><div class="row" style="gap:10px"><span class="em" style="font-size:20px">🎨</span><b>'+u('set_theme')+'</b></div><div class="thgrid">'+
-     [['light',u('light'),'linear-gradient(135deg,#fff4e8 50%,#c9972f 50%)'],['dark',u('dark'),'linear-gradient(135deg,#0c1424 50%,#e2b453 50%)'],['red',u('th_red'),'linear-gradient(135deg,#d3121c 50%,#ffffff 50%)'],['yellow',u('th_yel'),'linear-gradient(135deg,#fff8d6 50%,#f7c600 50%)'],['brown',u('th_brn'),'linear-gradient(135deg,#7a3f17 50%,#ffb547 50%)']].map(function(o){ return '<button class="thb'+(effTheme()===o[0]?' on':'')+'" data-act="theme" data-v="'+o[0]+'"><span class="sw" style="background:'+o[2]+'"></span>'+o[1]+'</button>'; }).join('')+
+     [['light',u('light'),'linear-gradient(135deg,#fff4e8 50%,#c9972f 50%)'],['dark',u('dark'),'linear-gradient(135deg,#0c1424 50%,#e2b453 50%)'],['red',u('th_red'),'linear-gradient(135deg,#070707 50%,#E50914 50%)'],['yellow',u('th_yel'),'linear-gradient(135deg,#fff8d6 50%,#f7c600 50%)'],['brown',u('th_brn'),'linear-gradient(135deg,#7a3f17 50%,#ffb547 50%)']].map(function(o){ return '<button class="thb'+(effTheme()===o[0]?' on':'')+'" data-act="theme" data-v="'+o[0]+'"><span class="sw" style="background:'+o[2]+'"></span>'+o[1]+'</button>'; }).join('')+
    '</div></div>'+
    row('🔊',u('set_sound'),u('set_sound_s'),'<span class="sw'+(S.sound?' on':'')+'"></span>','tsound')+
    row('📳',u('set_hap'),u('set_hap_s'),'<span class="sw'+(S.haptic?' on':'')+'"></span>','thap')+
@@ -747,7 +752,7 @@ function scrMore(){
    row('📲',u('set_install'),u('set_install_s'),'','')+
    '</div><div class="card" style="gap:0">'+
    (S.confirmDel?'<div class="mrow"><span class="em">🗑️</span><span class="tx"><b>'+u('del_sure')+'</b></span><button class="btn sm" style="background:var(--d)" data-act="delyes">'+u('set_del')+'</button><button class="btn sm ghost" data-act="delno">'+u('back')+'</button></div>':row('🗑️',u('set_del'),u('set_del_s'),'','delask'))+
-   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.9 · 2026-12-02</span></p></div>';
+   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.10 · 2026-12-02</span></p></div>';
 }
 /* invitee */
 function scrInv(){ var I=S.inv, f=esc(I.from||u('person'));
@@ -784,7 +789,7 @@ function header(){ var c=cur(), locked=!S.unlocked && !S.inv;
   return left+(c.s==='quiz'?'':'<button class="ib" data-act="go" data-v="more" aria-label="'+esc(u('more'))+'"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none">'+SV.more+'</svg></button>');
 }
 function render(){
-  var html=document.documentElement; html.lang=S.lang; html.dir=S.lang==='fr'?'ltr':'rtl'; if(S.theme) html.dataset.theme=S.theme; else delete html.dataset.theme;
+  var html=document.documentElement; html.lang=S.lang; html.dir=S.lang==='fr'?'ltr':'rtl'; if(S.theme) html.dataset.theme=S.theme; else delete html.dataset.theme; try{ var tc=document.querySelector('meta[name=theme-color]'); if(!tc){ tc=document.createElement('meta'); tc.name='theme-color'; document.head.appendChild(tc); } tc.content={light:'#fff4e8',dark:'#0c1424',red:'#070707',yellow:'#f7c600',brown:'#a6561f'}[effTheme()]||'#13213a'; }catch(e){}
   document.title=u('brand');
   var c=cur(), v;
   if(!S.unlocked && !S.inv) v=scrGate();
@@ -820,7 +825,7 @@ Object.assign(U5,{
   nf_how:L('كيفاش يتصرّف في خدمتو','Comment il agit dans son métier'),
   nf_code:L('الشفرة','Code'),
   why_t:L('علاش تنجح الجملة هاذي؟','Pourquoi ça marche ?'),
-  th_red:L('أحمر','Rouge vif'), th_yel:L('أصفر','Jaune vif'), th_brn:L('قهوي','Marron')
+  th_red:L('أحمر وأسود','Rouge & Noir'), th_yel:L('أصفر','Jaune vif'), th_brn:L('قهوي','Marron')
 });
 var PERSO={
  D:[
