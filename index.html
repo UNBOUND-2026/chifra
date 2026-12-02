@@ -246,7 +246,7 @@ p{margin:0}
 @keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .exrow{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:6px 16px 16px;scrollbar-width:none;direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent)}
-.exc.r-spouse{--rc:#ff4f8b;--rc2:#ff9a62}.exc.r-child{--rc:#ff9f1c;--rc2:#ffd23f}.exc.r-team{--rc:#2f7bff;--rc2:#2ad0c4}.exc.r-boss{--rc:#7b4dff;--rc2:#c86bff}
+.exc.r-friend{--rc:#14b37d;--rc2:#7ed957}.exc.r-spouse{--rc:#ff4f8b;--rc2:#ff9a62}.exc.r-child{--rc:#ff9f1c;--rc2:#ffd23f}.exc.r-team{--rc:#2f7bff;--rc2:#2ad0c4}.exc.r-boss{--rc:#7b4dff;--rc2:#c86bff}
 .exc{position:relative;overflow:hidden;border-top:0}
 .exc::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--rc),var(--rc2))}
 .exc .tge{width:30px;height:30px;border-radius:10px;display:inline-grid;place-items:center;background:linear-gradient(135deg,var(--rc),var(--rc2));font-size:16px;animation:float 3.5s ease-in-out infinite}
@@ -465,11 +465,15 @@ function talk5(rel,k){ var x=TALK[rel]&&TALK[rel][k]; if(x) return {talk:x.talk,
 function ph5(rel,k){ return (PH[rel]&&PH[rel][k]) || TYPE_PHRASES[k]; }
 function open5(rel,me,k){ return (OPEN[rel]&&OPEN[rel][k]) || (me?FLEX[me][k].open:TYPE_PHRASES[k][0]); }
 function mpPh5(rel,id,p){ var m=MPS.filter(function(x){return x.id===id})[0]; return (MPP[rel]&&MPP[rel][id]&&MPP[rel][id][p]) || m[p].phrases.slice(0,2); }
-function scen5(rel){ return exList(rel).concat(scen5old(rel)).slice(0,14); }
+function scen5(rel){ return exList(rel); }
+/* the earlier situations (content.js, content3.js, content5.js) stay in the lists, after the new ones */
 function scen5old(rel){
   if(rel==='boss') return SCEN_BOSS;
-  if(rel==='team') return SCEN.filter(function(s){ return TEAM_SCEN_FR.indexOf(s.t.fr)>=0; });
-  return SCEN.filter(function(s){ return s.ctx==='family' && s.rel===rel; });
+  if(rel==='team') return SCEN.filter(function(s){ return s.ctx==='pro'; });
+  if(rel==='spouse') return SCEN.filter(function(s){ return s.ctx==='family' && (s.rel==='spouse' || !s.rel); });
+  if(rel==='child') return SCEN.filter(function(s){ return s.ctx==='family' && s.rel==='child'; });
+  if(rel==='friend') return SCEN.filter(function(s){ return s.ctx==='personal'; });
+  return [];
 }
 
 /* ================= RESULT CODE (compatible with the full toolbox) ================= */
@@ -584,10 +588,14 @@ function keyEditor(mp,act){ return KEYS5.map(function(id){ var v=mp[id]||'u';
   return '<div class="kseg"><span class="small"><b>'+u('k_'+id)+'</b></span><div class="seg">'+[['a',u('k_'+id+'_a')],['mix',u('k_mix')],['b',u('k_'+id+'_b')],['u',u('k_u')]].map(function(o){ return '<button class="'+(v===o[0]?'on':'')+'" data-act="'+act+'" data-v="'+id+':'+o[0]+'">'+esc(o[1])+'</button>'; }).join('')+'</div></div>'; }).join(''); }
 function mini4(act,sel){ return '<div class="mini4">'+['D','I','S','C'].map(function(k){ return '<button class="t-'+k+(sel===k?' on':'')+'" data-act="'+act+'" data-v="'+k+'">'+ico(k)+tn(k)+'</button>'; }).join('')+'</div>'; }
 function scrPickType(c){ var p=personById(c.id); return '<div class="stack fade-up"><div class="card"><p>'+u('pick_type')+'</p>'+mini4('setptype',p&&p.t)+'</div></div>'; }
-function exList(rel){ return SCEN_TN.filter(function(x){ return x.rel===rel; }); }
+var EXL={};
+function exList(rel){ if(EXL[rel]) return EXL[rel]; var seen={}, out=[];
+  SCEN_TN.filter(function(x){ return x.rel===rel; }).concat(scen5old(rel)).forEach(function(x){ var k=x.t.fr; if(!seen[k]){ seen[k]=1; out.push(x); } });
+  return (EXL[rel]=out); }
+REL5.friend={door:null, icon:'🤝', name:L('صاحبي','Mon ami'), who:L('صاحبك','votre ami'), link:true};
 var EX_PICK=null;
 function exHome(){ if(EX_PICK) return EX_PICK; var all=[];
-  ['spouse','child','team','boss'].forEach(function(rel){ exList(rel).forEach(function(x,i){ all.push([rel,i]); }); });
+  ['spouse','child','team','boss','friend'].forEach(function(rel){ exList(rel).forEach(function(x,i){ all.push([rel,i]); }); });
   for(var i=all.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), tmp=all[i]; all[i]=all[j]; all[j]=tmp; }
   EX_PICK=all.slice(0,14); return EX_PICK; }
 function exCard(rel,i){ var x=exList(rel)[i]; return '<button class="exc r-'+rel+'" dir="'+(S.lang==='fr'?'ltr':'rtl')+'" data-act="ex" data-v="'+rel+':'+i+'"><span class="tg"><span class="tge">'+REL5[rel].icon+'</span>'+relName(rel)+'</span><b>'+esc(t(x.t))+'</b><small>'+esc(t(x.s))+'</small><span class="more">'+u('ex_see')+'</span></button>'; }
@@ -599,7 +607,7 @@ function scrEx(c){ var x=exList(c.rel)[c.i]; if(!x) return scrHome();
    '<div class="q-title">'+u('ex_which')+'</div>'+who+mini4('exk',k)+
    '<div class="card t-'+k+'">'+secH('🎯',u('ex_with').replace('%s',tn(k)))+'<p class="do">'+esc(t(x[k][0]))+'</p>'+sayBox(x[k][1])+'</div>'+
    '<div class="card">'+secH('⛔',u('g_avoid'))+'<p>'+esc(t(x.no))+'</p></div>'+
-   (ps.length?'':'<div class="note">'+u('ex_cta')+'</div><button class="btn block gold" data-act="add" data-v="'+c.rel+'">＋ '+u('add_first')+'</button>')+'</div>'; }
+   (ps.length||c.rel==='friend'?'':'<div class="note">'+u('ex_cta')+'</div><button class="btn block gold" data-act="add" data-v="'+c.rel+'">＋ '+u('add_first')+'</button>')+'</div>'; }
 function scrGuide(c){
   var p=personById(c.id); if(!p) return scrHome();
   if(!p.t){ return '<div class="stack fade-up"><div class="card center"><span style="font-size:52px">⏳</span><h2>'+esc(p.n)+'</h2><p class="muted">'+u('inv_sent')+'</p></div>'+
@@ -636,7 +644,7 @@ function scrMore(){
    row('📲',u('set_install'),u('set_install_s'),'','')+
    '</div><div class="card" style="gap:0">'+
    (S.confirmDel?'<div class="mrow"><span class="em">🗑️</span><span class="tx"><b>'+u('del_sure')+'</b></span><button class="btn sm" style="background:var(--d)" data-act="delyes">'+u('set_del')+'</button><button class="btn sm ghost" data-act="delno">'+u('back')+'</button></div>':row('🗑️',u('set_del'),u('set_del_s'),'','delask'))+
-   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.2 · 2026-12-02</span></p></div>';
+   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.3 · 2026-12-02</span></p></div>';
 }
 /* invitee */
 function scrInv(){ var I=S.inv, f=esc(I.from||u('person'));
