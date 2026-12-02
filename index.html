@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="شفرة الناس">
 <title>شفرة الناس</title>
 <link rel="stylesheet" href="poppins.css">
-<link rel="stylesheet" href="fonts.css?v=514">
+<link rel="stylesheet" href="fonts.css?v=515">
 <style>
 /* شفرة الناس 2 — three doors. Charte: navy + gold, KacstOne + Poppins. DISC colours only for profiles. */
 :root{
@@ -422,6 +422,7 @@ body::after{width:65vmax;height:65vmax;bottom:-25vmax;inset-inline-end:-25vmax;b
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chipb{padding:8px 12px;border-radius:999px;background:var(--chip);color:var(--ink);font-weight:600;font-size:14px}
 .lbadge{text-align:center;align-items:center}.lbadge .big{font-size:56px}
 #encq{width:100%}
+.ins{border-radius:14px;background:var(--chip);padding:10px 14px;margin:8px 0}.ins summary{font-weight:700;cursor:pointer;list-style:none}.ins summary::-webkit-details-marker{display:none}.ins summary::after{content:' ＋';color:var(--gold)}.ins[open] summary::after{content:' －'}.ins ol{margin:6px 0 0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
 </style>
 
 <header class="top" id="top"></header>
@@ -429,24 +430,25 @@ body::after{width:65vmax;height:65vmax;bottom:-25vmax;inset-inline-end:-25vmax;b
 <div id="sheet"></div>
 <div id="toast"></div>
 
-<script src="bank.js?v=514"></script>
-<script src="content.js?v=514"></script>
-<script src="bank2.js?v=514"></script>
-<script src="content2.js?v=514"></script>
-<script src="content3.js?v=514"></script>
-<script src="content5.js?v=514"></script>
-<script src="content6.js?v=514"></script>
-<script src="content7.js?v=514"></script>
-<script src="content8.js?v=514"></script>
-<script src="why1.js?v=514"></script>
-<script src="why2.js?v=514"></script>
-<script src="why3.js?v=514"></script>
-<script src="why4.js?v=514"></script>
-<script src="content9.js?v=514"></script>
-<script src="content10.js?v=514"></script>
-<script src="tools6.js?v=514"></script>
-<script src="content11.js?v=514"></script>
-<script src="content12.js?v=514"></script>
+<script src="bank.js?v=515"></script>
+<script src="content.js?v=515"></script>
+<script src="bank2.js?v=515"></script>
+<script src="content2.js?v=515"></script>
+<script src="content3.js?v=515"></script>
+<script src="content5.js?v=515"></script>
+<script src="content6.js?v=515"></script>
+<script src="content7.js?v=515"></script>
+<script src="content8.js?v=515"></script>
+<script src="why1.js?v=515"></script>
+<script src="why2.js?v=515"></script>
+<script src="why3.js?v=515"></script>
+<script src="why4.js?v=515"></script>
+<script src="content9.js?v=515"></script>
+<script src="content10.js?v=515"></script>
+<script src="tools6.js?v=515"></script>
+<script src="content11.js?v=515"></script>
+<script src="content12.js?v=515"></script>
+<script src="content13.js?v=515"></script>
 <script>
 /* ================= STRINGS ================= */
 var U5 = {
@@ -730,7 +732,7 @@ function scrEx(c){ var x=exList(c.rel)[c.i]; if(!x) return scrHome();
   var who= ps.length? '<div class="row" style="flex-wrap:wrap;gap:8px">'+ps.map(function(p){ return '<button class="pill t-'+p.t+(c.k===p.t||(!c.k&&p===ps[0])?' on':'')+'" data-act="exk" data-v="'+p.t+'" style="border:2px solid '+(p.t===k?'var(--t)':'transparent')+';background:var(--ts);padding:6px 12px;border-radius:999px;font-weight:700">'+ico(p.t)+' '+esc(p.n)+'</button>'; }).join('')+'</div>' : '';
   return '<div class="stack fade-up"><div class="exsetup"><span class="eyebrow">'+REL5[c.rel].icon+' '+relName(c.rel)+'</span><h1>'+esc(t(x.t))+'</h1><p class="muted">'+esc(t(x.s))+'</p></div>'+
    '<div class="q-title">'+u('ex_which')+'</div>'+who+mini4('exk',k)+
-   '<div class="card t-'+k+'">'+secH('🎯',u('ex_with').replace('%s',tn(k)))+'<p class="do">'+esc(t(x[k][0]))+'</p>'+sayBox(x[k][1])+whyBox(x,k)+'</div>'+
+   '<div class="card t-'+k+'">'+secH('🎯',u('ex_with').replace('%s',tn(k)))+'<p class="do">'+esc(t(x[k][0]))+'</p>'+sayBox(x[k][1])+whyBox(x,k)+insistBox(c.rel,k)+'</div>'+
    '<div class="card">'+secH('⛔',u('g_avoid'))+'<p>'+esc(t(x.no))+'</p></div>'+
    (ps.length||c.rel==='friend'?'':'<div class="note">'+u('ex_cta')+'</div><button class="btn block gold" data-act="add" data-v="'+c.rel+'">＋ '+u('add_first')+'</button>')+'</div>'; }
 function bonifBtn(p){ if(!window.BONIF||!BONIF[p.rel]) return ''; return '<button class="btn block gold bonif-btn" data-act="bonif" data-v="'+p.id+'">'+esc(t(BONIF_LBL[p.rel]).replace('%n',p.n))+'</button>'; }
@@ -753,7 +755,7 @@ function scrGuide(c){
   var keys= set.length? set.map(function(id){ var pole=p.mp[id]; return '<div class="key"><span class="k">'+u('k_'+id)+'</span><b>'+keyName(id,pole)+'</b>'+sayBox(mpPh5(rel,id,pole)[0])+'</div>'; }).join('')
     : '<p class="small muted">'+u('g_keys_none')+'</p><button class="btn sm ghost" data-act="editp" data-v="'+p.id+'">🔑 '+u('keys')+'</button>';
   var sc=scs.map(function(s,j){ var extra=''; if(set.length){ var id=set[j%set.length], kh=KEYHINT[id]&&KEYHINT[id][p.mp[id]]; if(kh) extra='<p class="small muted">🔑 <b>'+keyName(id,p.mp[id])+'</b> : '+esc(t(kh))+'</p>'; }
-    return '<details class="sc t-'+k+'"><summary><span class="tx"><b>'+esc(t(s.t))+'</b><small>'+esc(t(s.s))+'</small></span><span class="pl">+</span></summary><div class="body"><p class="do">'+esc(t(s[k][0]))+'</p>'+sayBox(s[k][1])+whyBox(s,k)+extra+'<p class="warn"><b>⛔</b> '+esc(t(s.no))+'</p></div></details>'; }).join('');
+    return '<details class="sc t-'+k+'"><summary><span class="tx"><b>'+esc(t(s.t))+'</b><small>'+esc(t(s.s))+'</small></span><span class="pl">+</span></summary><div class="body"><p class="do">'+esc(t(s[k][0]))+'</p>'+sayBox(s[k][1])+whyBox(s,k)+extra+insistBox(rel,k)+'<p class="warn"><b>⛔</b> '+esc(t(s.no))+'</p></div></details>'; }).join('');
   return '<div class="stack fade-up">'+hero+bonifBtn(p)+
    '<div class="card t-'+k+'">'+secH('✅',u('g_do'))+list(tk.talk.slice(0,3))+'</div>'+
    '<div class="card">'+secH('⛔',u('g_avoid'))+list(tk.avoid.slice(0,2),'no')+'</div>'+
@@ -783,7 +785,7 @@ function scrMore(){
    row('📲',u('set_install'),u('set_install_s'),'','')+
    '</div><div class="card" style="gap:0">'+
    (S.confirmDel?'<div class="mrow"><span class="em">🗑️</span><span class="tx"><b>'+u('del_sure')+'</b></span><button class="btn sm" style="background:var(--d)" data-act="delyes">'+u('set_del')+'</button><button class="btn sm ghost" data-act="delno">'+u('back')+'</button></div>':row('🗑️',u('set_del'),u('set_del_s'),'','delask'))+
-   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.14 · 2026-12-02</span></p></div>';
+   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.15 · 2026-12-02</span></p></div>';
 }
 /* invitee */
 function scrInv(){ var I=S.inv, f=esc(I.from||u('person'));

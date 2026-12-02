@@ -1,0 +1,97 @@
+/* v5.15 «S'il insiste» : the same 4-step process for every situation, adapted to relation × profile.
+   Steps: 1) keep your line, in his language  2) give what he really seeks  3) if it goes on: calm, no reward  4) close when he calms. */
+var INS_T = {t:L('🔁 وكان يزيد يصرّ؟','🔁 Et s’il insiste ?'), d:L('نفس الطريقة في كل موقف، 4 خطوات:','La même méthode pour chaque situation, en 4 étapes :')};
+var INSIST = {
+ child:{
+  D:[L('خلّي «لا» متاعك، أما اعطيه اختيار: «موش توّا، أما انت تختار وقتاش».','Gardez votre « non », mais donnez-lui un choix : « pas maintenant, mais c’est toi qui choisis quand ».'),
+     L('هو يحب يربح: اعطيه تحدّي صغير («قدّاش تاخو وقت باش…؟»).','Il veut gagner : proposez-lui un petit défi (« en combien de temps tu arrives à… ? »).'),
+     L('كان زاد: ما تدخلش في عراك قوّة. صوت هادي، جملة وحدة، وتبعد خطوة.','S’il continue : n’entrez pas dans un bras de fer. Voix calme, une seule phrase, et prenez un pas de recul.'),
+     L('كي يهدى: «قرّرت وحدك تهدى، هذا قوّة».','Quand il se calme : « Tu as décidé seul de te calmer, ça c’est fort ».')],
+  I:[L('خلّي «لا» متاعك، أما قولها بطريقة لعب: «موش توّا، أما انت تختار وقتاش».','Gardez votre « non », mais sous forme de jeu : « pas maintenant, mais c’est toi qui choisis quand ».'),
+     L('هو يحب الانتباه: اعطيه دور («تعاوني؟ انت المسؤول على…»).','Il cherche l’attention : donnez-lui un rôle (« tu m’aides ? c’est toi le chef de… »).'),
+     L('كان زاد: بلا خطبة وبلا جمهور. ابقى هادي، كمّل ولا اخرج دقيقة.','S’il continue : pas de sermon, pas de public. Restez calme, finissez ou sortez une minute.'),
+     L('كي يهدى، شكرو بالصوت: «برافو، هديت وحدك!»','Quand il se calme, félicitez-le à voix haute : « Bravo, tu t’es calmé tout seul ! »')],
+  S:[L('خلّي «لا» متاعك بلطف، وطمّنو: «نفهمك، وأنا هنا».','Gardez votre « non » avec douceur, et rassurez : « Je te comprends, et je suis là ».'),
+     L('هو يحب الأمان: اعطيه روتين واضح («كيما ديما، أولا… من بعد…»).','Il cherche la sécurité : donnez-lui un repère (« comme d’habitude, d’abord… puis… »).'),
+     L('كان زاد: قرّب منو، ما تعيّطش. حضن ولا يد على كتفو، والجواب ما يتبدّلش.','S’il continue : rapprochez-vous, ne criez pas. Un câlin ou une main sur l’épaule, et la réponse ne change pas.'),
+     L('كي يهدى: «شكرا اللي هديت، نحبك».','Quand il se calme : « Merci de t’être calmé, je t’aime ».')],
+  C:[L('خلّي «لا» متاعك وفسّر علاش في جملة: القاعدة واضحة.','Gardez votre « non » et expliquez pourquoi en une phrase : la règle est claire.'),
+     L('هو يحب يفهم: جاوب على «علاش» مرّة، من بعد «جاوبتك».','Il veut comprendre : répondez au « pourquoi » une fois, puis « je t’ai répondu ».'),
+     L('كان زاد: ما تبدّلش القاعدة تحت الضغط، وإلا يتعلّم إنو الإصرار يخدم.','S’il continue : ne changez pas la règle sous la pression, sinon il apprend que l’insistance paie.'),
+     L('كي يهدى: «فهمت القاعدة، برافو».','Quand il se calme : « Tu as compris la règle, bravo ».')]
+ },
+ spouse:{
+  D:[L('عاود موقفك في جملة قصيرة، بلا تبرير طويل.','Redites votre position en une phrase courte, sans longue justification.'),
+     L('اعطيه زوز اختيارات باش يحس إنو هو اللي قرّر.','Proposez deux options pour qu’il sente que c’est lui qui décide.'),
+     L('كان سخنت: «نكمّلو بعد ساعة». ما تربحش الحجّة على حساب العلاقة.','Si ça chauffe : « On reprend dans une heure ». Ne gagnez pas la dispute au prix de la relation.'),
+     L('كي ترجعو: إبدا بالحل، موش باللوم.','Quand vous reprenez : commencez par la solution, pas par le reproche.')],
+  I:[L('عاود موقفك بلطف وبابتسامة، موش ببرودة.','Redites votre position avec chaleur et un sourire, pas avec froideur.'),
+     L('اعطيه الحاجة اللي يلوّج عليها: انتباه، وقت مع بعض، كلمة طيّبة.','Donnez-lui ce qu’il cherche vraiment : de l’attention, du temps ensemble, un mot gentil.'),
+     L('كان زاد: ما تحكيش قدّام الناس، خلّيوها لبعدين.','S’il continue : pas devant les autres, gardez-le pour plus tard.'),
+     L('كي يهدى: قول بالكلمة إنك فرحان اللي حكيتو.','Quand il se calme : dites à voix haute que vous êtes content d’en avoir parlé.')],
+  S:[L('عاود موقفك بهدوء، وقلّو إنو العلاقة موش في خطر.','Redites votre position calmement, et dites que la relation n’est pas en danger.'),
+     L('اسألو: «شنوّة يقلقك بالحق؟» واستنّى الجواب.','Demandez : « Qu’est-ce qui t’inquiète vraiment ? » et attendez la réponse.'),
+     L('كان سكت ولا تقلّق: ما تضغطش. اعطيه وقت ورجع للموضوع غدوة.','S’il se tait ou se ferme : ne pressez pas. Laissez du temps et revenez-y demain.'),
+     L('كي ترجعو: شكرو اللي قال اللي في قلبو.','Quand vous reprenez : remerciez-le d’avoir dit ce qu’il ressentait.')],
+  C:[L('عاود موقفك مع سبب واضح ووقائع.','Redites votre position avec une raison claire et des faits.'),
+     L('اعطيه الوقت باش يخمّم ويثبّت.','Laissez-lui le temps de réfléchir et de vérifier.'),
+     L('كان ولّى نقد: ما تدافعش على روحك. «عندك حق في النقطة هاذي، والباقي؟»','Si ça tourne à la critique : ne vous défendez pas. « Tu as raison sur ce point, et le reste ? »'),
+     L('كي توصلو لاتفاق: اكتبوه ولا قولوه بالضبط.','Quand vous êtes d’accord : écrivez-le ou formulez-le précisément.')]
+ },
+ team:{
+  D:[L('عاود الطلب في جملة، مع الهدف والوقت.','Redites la demande en une phrase, avec l’objectif et le délai.'),
+     L('اعطيه حرّية في الطريقة: «النتيجة هاذي، والطريقة عليك».','Donnez-lui de la liberté sur la méthode : « le résultat c’est ça, la façon c’est toi ».'),
+     L('كان زاد: في مكتب مسكّر، موش قدّام الفريق. الحدّ واضح وهادي.','S’il continue : en tête-à-tête, pas devant l’équipe. La limite est claire et calme.'),
+     L('كي يتبع: اعترف بالنتيجة متاعو بسرعة.','Quand il suit : reconnaissez vite son résultat.')],
+  I:[L('عاود الطلب بطاقة إيجابية، واحكي على أثرو على الفريق.','Redites la demande avec énergie, en parlant de l’effet sur l’équipe.'),
+     L('اعطيه دور ظاهر ولا اعتراف قدّام الناس.','Donnez-lui un rôle visible ou une reconnaissance devant les autres.'),
+     L('كان زاد: اكتبلو الاتفاق باش ما يتنساش، بلا ما تحرجو.','S’il continue : mettez l’accord par écrit pour qu’il ne s’oublie pas, sans l’humilier.'),
+     L('كي يتبع: شكرو قدّام الفريق.','Quand il suit : remerciez-le devant l’équipe.')],
+  S:[L('عاود الطلب بهدوء، وطمّنو على بلاصتو.','Redites la demande calmement, et rassurez-le sur sa place.'),
+     L('فسّر الخطوات والوقت، وعاونو في البداية.','Expliquez les étapes et le délai, et accompagnez-le au début.'),
+     L('كان سكت: اسألو بالمباشر في السر: «شنوّة يعطّلك؟»','S’il se tait : demandez-lui directement, en privé : « Qu’est-ce qui te bloque ? »'),
+     L('كي يتبع: قلّو إنك تثق فيه.','Quand il suit : dites-lui que vous lui faites confiance.')],
+  C:[L('عاود الطلب مع المعايير بالضبط.','Redites la demande avec les critères exacts.'),
+     L('جاوب على أسئلتو مرّة، واعطيه مرجع مكتوب.','Répondez à ses questions une fois, et donnez une référence écrite.'),
+     L('كان يعطّل باش يكمّل الكمال: حدّد «يكفي هكا» ووقت التسليم.','S’il bloque par perfectionnisme : fixez le « c’est suffisant » et la date de remise.'),
+     L('كي يتبع: اعترف بجودة الخدمة بالتفصيل.','Quand il suit : reconnaissez la qualité de son travail, en détail.')]
+ },
+ boss:{
+  D:[L('عاود اقتراحك في جملة: النتيجة والكلفة.','Redites votre proposition en une phrase : résultat et coût.'),
+     L('اعطيه القرار: «تختار الأول ولا الثاني؟»','Laissez-lui la décision : « Vous préférez la première ou la seconde ? »'),
+     L('كان رفض: ما تصادمش. «باهي، شنوّة يلزم باش تقبلها؟»','S’il refuse : pas d’affrontement. « D’accord, qu’est-ce qu’il faudrait pour que ce soit oui ? »'),
+     L('رجع بعد بالأرقام، في وقت ماهوش مضغوط فيه.','Revenez plus tard avec des chiffres, à un moment où il n’est pas sous pression.')],
+  I:[L('عاود اقتراحك بحماس، واحكي على صورة الفريق.','Redites votre proposition avec enthousiasme, en parlant de l’image de l’équipe.'),
+     L('اعطيه الفضل: «فكرتك اللي قلتها المرّة اللي فاتت…»','Laissez-lui le mérite : « Votre idée de la dernière fois… »'),
+     L('كان نسى ولا بدّل: ابعثلو ميساج قصير يلخّص الاتفاق.','S’il oublie ou change d’avis : envoyez un message court qui résume l’accord.'),
+     L('شكرو كي يدعمك قدّام الناس.','Remerciez-le quand il vous soutient devant les autres.')],
+  S:[L('عاود اقتراحك بهدوء، وبيّن إنو الخطر صغير.','Redites votre proposition calmement, en montrant que le risque est faible.'),
+     L('اقترح تجربة صغيرة قبل التبديل الكبير.','Proposez un petit essai avant le grand changement.'),
+     L('كان تردّد: ما تضغطش. «نرجعلك الأسبوع الجاي».','S’il hésite : ne pressez pas. « Je reviens vers vous la semaine prochaine ».'),
+     L('كي يقبل: طمّنو بالمتابعة.','Quand il accepte : rassurez-le par un suivi régulier.')],
+  C:[L('عاود اقتراحك بورقة: أرقام، مصادر، مخاطر.','Redites votre proposition avec une page : chiffres, sources, risques.'),
+     L('جاوب على كل سؤال بدقّة، وقول «نثبّت» كي ما تعرفش.','Répondez précisément à chaque question, et dites « je vérifie » quand vous ne savez pas.'),
+     L('كان رفض: اسأل على المعيار اللي ناقص، موش على الرأي.','S’il refuse : demandez quel critère manque, pas son opinion.'),
+     L('رجع بالمعلومة الناقصة بالضبط.','Revenez avec exactement l’information manquante.')]
+ },
+ friend:{
+  D:[L('قول موقفك بوضوح في جملة.','Dites votre position clairement en une phrase.'),
+     L('اقترح حل ثاني يربح فيه.','Proposez une autre solution où il gagne aussi.'),
+     L('كان زاد: «نحكيو فيها بعد»، وما تدخلش في التحدّي.','S’il continue : « On en reparle plus tard », sans entrer dans le défi.'),
+     L('كي يهدى: ارجعو عادي، بلا حساب.','Quand il se calme : redevenez normaux, sans rancune.')],
+  I:[L('قول موقفك بضحكة، موش ببرودة.','Dites votre position avec le sourire, pas froidement.'),
+     L('اقترح حاجة أخرى تعملوها مع بعض.','Proposez autre chose à faire ensemble.'),
+     L('كان زاد: ما تحكيش قدّام الجماعة، خلّيها بيناتكم.','S’il continue : pas devant le groupe, gardez-le entre vous.'),
+     L('كي يهدى: قلّو إنك تحب صحبتو.','Quand il se calme : dites-lui que vous tenez à son amitié.')],
+  S:[L('قول موقفك بلطف، وطمّنو على الصحبة.','Dites votre position avec douceur, et rassurez-le sur l’amitié.'),
+     L('اسألو شنوّة يحتاج بالحق.','Demandez-lui ce dont il a vraiment besoin.'),
+     L('كان سكت: ما تخلّيش السكوت يطوّل، ابعثلو غدوة.','S’il se tait : ne laissez pas le silence durer, écrivez-lui le lendemain.'),
+     L('كي ترجعو: شكرو على صراحتو.','Quand vous reprenez : remerciez-le pour sa franchise.')],
+  C:[L('قول موقفك مع السبب.','Dites votre position avec la raison.'),
+     L('اعطيه وقت باش يخمّم.','Laissez-lui le temps de réfléchir.'),
+     L('كان ناقش برشا: «فهمت وجهة نظرك، وأنا نشوفها هكا».','S’il argumente beaucoup : « Je comprends ton point de vue, moi je le vois ainsi ».'),
+     L('كي تتفقو: قولو الاتفاق بوضوح.','Quand vous êtes d’accord : formulez l’accord clairement.')]
+ }
+};
+function insistBox(rel,k){ var r=INSIST[rel]||INSIST.friend, st=r&&r[k]; if(!st) return '';
+  return '<details class="ins"><summary>'+t(INS_T.t)+'</summary><p class="small muted">'+t(INS_T.d)+'</p><ol>'+st.map(function(x){ return '<li>'+esc(t(x))+'</li>'; }).join('')+'</ol></details>'; }
