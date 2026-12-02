@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="شفرة الناس">
 <title>شفرة الناس</title>
 <link rel="stylesheet" href="poppins.css">
-<link rel="stylesheet" href="fonts.css?v=512">
+<link rel="stylesheet" href="fonts.css?v=513">
 <style>
 /* شفرة الناس 2 — three doors. Charte: navy + gold, KacstOne + Poppins. DISC colours only for profiles. */
 :root{
@@ -409,6 +409,19 @@ body::after{width:65vmax;height:65vmax;bottom:-25vmax;inset-inline-end:-25vmax;b
 .stp{display:flex;gap:14px;align-items:center;background:var(--paper);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
 .stp .n{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-family:Poppins,sans-serif;font-weight:700;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#13213a;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.lrn-hero h2{margin:4px 0}.lbar{display:block;height:8px;border-radius:8px;background:var(--chip);overflow:hidden;margin:8px 0 4px}.lrn-hero .lbar{background:rgba(255,255,255,.18)}.lbar i{display:block;height:100%;background:var(--gold);border-radius:8px;transition:width .4s}
+.lmod,.lhome{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--paper);border-radius:18px;padding:14px;box-shadow:var(--shadow);color:var(--ink)}
+.lmod .ln,.lhome .emo{font-size:22px;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--chip);flex:none}
+.lmod .tx,.lhome .tx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.lmod small,.lhome small{color:var(--ink-soft);font-size:13px}
+.lmod>svg,.lhome .arr svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2}.lhome .arr{display:flex}.lhome{background:linear-gradient(135deg,#f6d77a,#c9972f);color:#2a1d05;padding:18px 14px;box-shadow:0 10px 24px rgba(201,151,47,.35)}.lhome .emo{background:rgba(255,255,255,.35)}.lhome small{color:#4a3510}.lhome .lbar{background:rgba(255,255,255,.4)}.lhome .lbar i{background:#2a1d05}
+.lmod.locked{opacity:.55}.lmod.done .ln{background:var(--s-soft)}
+.lq{display:flex;flex-direction:column;gap:8px;padding:6px 0}.lopts{display:flex;flex-direction:column;gap:6px}
+.lopt{text-align:start;padding:11px 14px;border-radius:12px;background:var(--chip);color:var(--ink);font-weight:600;border:2px solid transparent}
+.lopt.on{border-color:var(--gold)}.lopt.ok{background:var(--s-soft);border-color:transparent}.lopt.ko{background:var(--d-soft);border-color:transparent}
+.lgood{color:var(--ink)}.lbad{color:var(--ink-soft)}.lsteps{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chipb{padding:8px 12px;border-radius:999px;background:var(--chip);color:var(--ink);font-weight:600;font-size:14px}
+.lbadge{text-align:center;align-items:center}.lbadge .big{font-size:56px}
+#encq{width:100%}
 </style>
 
 <header class="top" id="top"></header>
@@ -416,22 +429,24 @@ body::after{width:65vmax;height:65vmax;bottom:-25vmax;inset-inline-end:-25vmax;b
 <div id="sheet"></div>
 <div id="toast"></div>
 
-<script src="bank.js?v=512"></script>
-<script src="content.js?v=512"></script>
-<script src="bank2.js?v=512"></script>
-<script src="content2.js?v=512"></script>
-<script src="content3.js?v=512"></script>
-<script src="content5.js?v=512"></script>
-<script src="content6.js?v=512"></script>
-<script src="content7.js?v=512"></script>
-<script src="content8.js?v=512"></script>
-<script src="why1.js?v=512"></script>
-<script src="why2.js?v=512"></script>
-<script src="why3.js?v=512"></script>
-<script src="why4.js?v=512"></script>
-<script src="content9.js?v=512"></script>
-<script src="content10.js?v=512"></script>
-<script src="tools6.js?v=512"></script>
+<script src="bank.js?v=513"></script>
+<script src="content.js?v=513"></script>
+<script src="bank2.js?v=513"></script>
+<script src="content2.js?v=513"></script>
+<script src="content3.js?v=513"></script>
+<script src="content5.js?v=513"></script>
+<script src="content6.js?v=513"></script>
+<script src="content7.js?v=513"></script>
+<script src="content8.js?v=513"></script>
+<script src="why1.js?v=513"></script>
+<script src="why2.js?v=513"></script>
+<script src="why3.js?v=513"></script>
+<script src="why4.js?v=513"></script>
+<script src="content9.js?v=513"></script>
+<script src="content10.js?v=513"></script>
+<script src="tools6.js?v=513"></script>
+<script src="content11.js?v=513"></script>
+<script src="content12.js?v=513"></script>
 <script>
 /* ================= STRINGS ================= */
 var U5 = {
@@ -648,7 +663,8 @@ function scrHome(){
    '<div class="q-title">'+u('ex_t')+' <span class="live">●</span></div><div class="exrow" id="exrow">'+cards+cards+'</div>'+
    (me?'<button class="btn block gold redo-home" data-act="startme">↻ '+u('redo')+'</button>':'')+
    '<div class="q-title">'+u('with_who')+'</div>'+
-   door('couple',['spouse'],'💞')+door('child',['child'],'🧸')+door('work',['team','boss'],'🧭')+'<p class="foot">'+u('disclaimer')+'</p></div>';
+   door('couple',['spouse'],'💞')+door('child',['child'],'🧸')+door('work',['team','boss'],'🧭')+
+   '<button class="lhome" data-act="learn"><span class="emo">📒</span><span class="tx"><b>'+lu('title')+'</b><small>'+lu('sub')+'</small><span class="lbar"><i style="width:'+Math.round(learnCount()/LEARN.length*100)+'%"></i></span></span><span class="arr">'+svg('arr','flipx')+'</span></button>'+'<p class="foot">'+u('disclaimer')+'</p></div>';
 }
 function scrDoor(c){
   var rel=c.rel, ps=S.people.filter(function(p){ return p.rel===rel; });
@@ -759,11 +775,12 @@ function scrMore(){
    row('📳',u('set_hap'),u('set_hap_s'),'<span class="sw'+(S.haptic?' on':'')+'"></span>','thap')+
    '</div><div class="card" style="gap:0">'+
    row('🔑',u('set_code'),'','','codefor','')+
+   row('📒',lu('row'),lu('row_s'),svg('arr','flipx'),'learn','')+
    row('🔎',t6('read_row'),t6('read_sub'),svg('arr','flipx'),'go','read')+
    row('📲',u('set_install'),u('set_install_s'),'','')+
    '</div><div class="card" style="gap:0">'+
    (S.confirmDel?'<div class="mrow"><span class="em">🗑️</span><span class="tx"><b>'+u('del_sure')+'</b></span><button class="btn sm" style="background:var(--d)" data-act="delyes">'+u('set_del')+'</button><button class="btn sm ghost" data-act="delno">'+u('back')+'</button></div>':row('🗑️',u('set_del'),u('set_del_s'),'','delask'))+
-   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.12 · 2026-12-02</span></p></div>';
+   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.13 · 2026-12-02</span></p></div>';
 }
 /* invitee */
 function scrInv(){ var I=S.inv, f=esc(I.from||u('person'));
@@ -789,7 +806,7 @@ function sheetHtml(){ var sh=S.sheet; if(!sh) return '';
 
 /* ================= RENDER ================= */
 function title(c){ switch(c.s){ case 'door': return REL5[c.rel].door==='work'?u('door_work'):u('door_'+REL5[c.rel].door); case 'add': return u('add_person'); case 'me': case 'reveal': return u('me'); case 'more': return u('more'); case 'ex': return u('ex_t');
-  case 'guide': var p=personById(c.id); return p?esc(p.n):''; case 'quiz': return S.q&&S.q.kind==='obs'?esc(S.q.ctx.person.n):S.q&&S.q.kind==='work'?t6('work_q'):u('me'); case 'read': return t6('read_row'); default: return ''; } }
+  case 'guide': var p=personById(c.id); return p?esc(p.n):''; case 'quiz': return S.q&&S.q.kind==='obs'?esc(S.q.ctx.person.n):S.q&&S.q.kind==='work'?t6('work_q'):u('me'); case 'read': return t6('read_row'); case 'learn': case 'lmod': case 'fiche': return learnTitle(c); default: return ''; } }
 function header(){ var c=cur(), locked=!S.unlocked && !S.inv;
   if(locked && c.s!=='invres') return '<div class="ttl">'+logo(28)+'<span>'+u('brand')+'</span></div><div class="lang2"><button class="'+(S.lang==='ar'?'on':'')+'" data-act="lang" data-v="ar">ع</button><button class="'+(S.lang==='fr'?'on':'')+'" data-act="lang" data-v="fr">FR</button></div>';
   var root=S.stack.length<=1 && c.s!=='quiz';
@@ -807,7 +824,7 @@ function render(){
   else if(!S.unlocked && S.inv) v= c.s==='quiz'?scrQuiz(): c.s==='invres'?scrInvRes(): scrInv();
   else if(!S.onboarded && c.s==='home') v=scrOnb();
   else switch(c.s){ case 'door': v=scrDoor(c); break; case 'add': v=scrAdd(c); break; case 'quiz': v=scrQuiz(); break; case 'reveal': v=scrReveal(c); break;
-    case 'me': v=scrMe(); break; case 'read': v=scrRead(); break; case 'guide': v=scrGuide(c); break; case 'picktype': v=scrPickType(c); break; case 'more': v=scrMore(); break; case 'ex': v=scrEx(c); break;
+    case 'me': v=scrMe(); break; case 'read': v=scrRead(); break; case 'learn': v=scrLearn(c); break; case 'lmod': v=scrMod(c); break; case 'fiche': v=scrFiche(c); break; case 'guide': v=scrGuide(c); break; case 'picktype': v=scrPickType(c); break; case 'more': v=scrMore(); break; case 'ex': v=scrEx(c); break;
     case 'inv': v=scrInv(); break; case 'invres': v=scrInvRes(); break; default: v=scrHome(); }
   document.getElementById('top').innerHTML=header();
   var m=document.getElementById('scr'); m.classList.remove('fwd','back'); void m.offsetWidth; m.classList.add(S.dir); m.innerHTML=v;
@@ -913,6 +930,8 @@ document.addEventListener('click',function(e){
     case 'lock': S.unlocked=false; store.set('unlocked',false); S.stack=[{s:'home'}]; break;
     case 'onbgo': S.onboarded=true; store.set('onboarded',true); if(!S.me){ startQuiz('me',{next:null}); return; } break;
     case 'go': go(v); return;
+    case 'learn': go('learn',{tab:'path'}); return;
+    case 'ltab': case 'lnone': case 'lmod': case 'fiche': case 'lans': case 'lcheck': case 'lretry': case 'lfin': case 'lwa': if(learnAct(act,v,c)==='nav') return; break;
     case 'startwork': startQuiz('work',{}); return;
     case 'startme': startQuiz('me',{next:c.s==='guide'?{s:'guide',id:c.id}:null}); return;
     case 'revealgo': { var nx=c.next; if(nx){ S.stack.pop(); S.stack.push(nx); S.dir='fwd'; render(); window.scrollTo(0,0); } else home(); return; }
