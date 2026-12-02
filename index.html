@@ -245,6 +245,19 @@ p{margin:0}
 .sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);align-self:center}
 @keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
+.exrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 14px;scrollbar-width:none}
+.exrow::-webkit-scrollbar{display:none}
+.exc{flex:0 0 78%;max-width:300px;scroll-snap-align:start;text-align:start;background:var(--paper);border-radius:20px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:8px;border:0;color:var(--ink);transition:transform .15s}
+.exc:active{transform:scale(.97)}
+.exc .tg{font-size:12px;font-weight:700;color:var(--ink-soft);display:flex;align-items:center;gap:6px}
+.exc b{font-size:16px;line-height:1.4}
+.exc small{color:var(--ink-soft);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.exc .more{margin-top:auto;font-size:13px;font-weight:700;color:var(--gold)}
+.exl{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--paper);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;border:0;color:var(--ink)}
+.exl .tx{flex:1}.exl b{display:block;font-size:15px}.exl small{color:var(--ink-soft);font-size:13px}
+.exl svg{width:18px;height:18px;fill:none;stroke:var(--ink-soft);stroke-width:2}
+.exsetup{background:var(--paper);border-radius:22px;box-shadow:var(--shadow);padding:18px}
+.exsetup h1{font-size:22px;margin:6px 0 8px}
 .mini4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mini4 button{display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;background:var(--ts);font-weight:700;border:2px solid transparent;transition:transform .15s}
 .mini4 button:active{transform:scale(.96)}
@@ -274,6 +287,7 @@ p{margin:0}
 <script src="content2.js"></script>
 <script src="content3.js"></script>
 <script src="content5.js"></script>
+<script src="content6.js"></script>
 <script>
 /* ================= STRINGS ================= */
 var U5 = {
@@ -328,6 +342,7 @@ var U5 = {
   have_code:L('عندي كود الدخول','J’ai un code d’accès'),
   imp_t:L('جاتك نتيجة 🎉','Un résultat est arrivé 🎉'), imp_who:L('شكون هو؟','Qui est-ce ?'), imp_bad:L('الكود هذا موش صحيح.','Ce code n’est pas valide.'),
   imp_code:L('كود النتيجة','Code résultat'), imp_check:L('شوف','Voir'), imp_done:L('تزاد ✓','Ajouté ✓'), filled:L('الدليل متاع %n تعبّى ✓','Le guide de %n est prêt ✓'),
+  ex_t:L('أمثلة من حياتنا','Exemples de notre quotidien'), ex_d:L('مواقف نعيشوها كل نهار، وكيفاش تتصرف حسب الشخصية.','Des situations de tous les jours, et comment réagir selon la personnalité.'), ex_see:L('شوف كيفاش ←','Voir comment →'), ex_which:L('الشخص اللي قدامك، كيفاش هو؟','La personne en face, elle est comment ?'), ex_with:L('مع %s','Avec %s'), ex_cta:L('تحب تعرف شخصيتو بالضبط؟ زيدو في دقيقة.','Vous voulez connaître sa personnalité exacte ? Ajoutez-la en une minute.'),
   set_lang:L('اللغة','Langue'), set_theme:L('الشكل','Apparence'), light:L('فاتح','Clair'), dark:L('داكن','Sombre'),
   set_sound:L('الصوت','Son'), set_sound_s:L('صوت خفيف كي تضغط','Petit son au toucher'), set_hap:L('الاهتزاز','Vibration'), set_hap_s:L('التليفون يهتز شوية كي تضغط (أندرويد)','Légère vibration au toucher (Android)'),
   set_code:L('زيد شخص بكود','Ajouter avec un code'), set_tools:L('الأدوات الكاملة','La boîte à outils complète'), set_tools_s:L('كل المواقف، الكويز، خريطة الفريق، تست الخدمة','Toutes les situations, quiz, carte d’équipe, test travail'),
@@ -399,7 +414,8 @@ function talk5(rel,k){ var x=TALK[rel]&&TALK[rel][k]; if(x) return {talk:x.talk,
 function ph5(rel,k){ return (PH[rel]&&PH[rel][k]) || TYPE_PHRASES[k]; }
 function open5(rel,me,k){ return (OPEN[rel]&&OPEN[rel][k]) || (me?FLEX[me][k].open:TYPE_PHRASES[k][0]); }
 function mpPh5(rel,id,p){ var m=MPS.filter(function(x){return x.id===id})[0]; return (MPP[rel]&&MPP[rel][id]&&MPP[rel][id][p]) || m[p].phrases.slice(0,2); }
-function scen5(rel){
+function scen5(rel){ return exList(rel).concat(scen5old(rel)).slice(0,14); }
+function scen5old(rel){
   if(rel==='boss') return SCEN_BOSS;
   if(rel==='team') return SCEN.filter(function(s){ return TEAM_SCEN_FR.indexOf(s.t.fr)>=0; });
   return SCEN.filter(function(s){ return s.ctx==='family' && s.rel===rel; });
@@ -469,14 +485,15 @@ function scrHome(){
   else top='<div class="cta"><h2>'+u('cta_t')+'</h2><p>'+u('cta_d')+'</p><button class="btn" data-act="startme">'+u('cta_btn')+'</button></div>';
   function door(key,rels,emo){ return '<button class="door d-'+key+'" data-act="door" data-v="'+key+'"><span class="emo">'+emo+'</span><span class="tx"><b>'+u('door_'+key)+'</b><small>'+u('door_'+key+'_s')+'</small>'+dots(rels)+'</span><span class="arr">'+svg('arr','flipx')+'</span></button>'; }
   return '<div class="stack fade-up"><div class="hello"><span class="eyebrow">'+u('hello')+'</span></div>'+top+'<div class="q-title">'+u('with_who')+'</div>'+
-   door('couple',['spouse'],'💞')+door('child',['child'],'🧸')+door('work',['team','boss'],'🧭')+'<p class="foot">'+u('disclaimer')+'</p></div>';
+   door('couple',['spouse'],'💞')+door('child',['child'],'🧸')+door('work',['team','boss'],'🧭')+'<div class="q-title">'+u('ex_t')+'</div><p class="small muted" style="margin-top:-6px">'+u('ex_d')+'</p><div class="exrow">'+exHome().map(function(a){ return exCard(a[0],a[1]); }).join('')+'</div><p class="foot">'+u('disclaimer')+'</p></div>';
 }
 function scrDoor(c){
   var rel=c.rel, ps=S.people.filter(function(p){ return p.rel===rel; });
   var seg=REL5[rel].door==='work'?'<div class="seg">'+['team','boss'].map(function(r){ return '<button class="'+(r===rel?'on':'')+'" data-act="workrel" data-v="'+r+'">'+relName(r)+'</button>'; }).join('')+'</div>':'';
   var body=ps.length? ps.map(function(p){ return '<button class="person'+(p.t?' t-'+p.t:'')+'" data-act="guide" data-v="'+p.id+'"><span class="shape'+(p.t?'':' wait')+'">'+(p.t?ico(p.t):'<span>⏳</span>')+'</span><span style="flex:1"><span class="nm">'+esc(p.n)+'</span><br><span class="small muted">'+(p.t?tn(p.t)+(KEYS5.some(function(id){return p.mp&&(p.mp[id]==='a'||p.mp[id]==='b')})?' · 🔑':''):u('waiting'))+'</span></span>'+svg('arr','flipx')+'</button>'; }).join('')
    : '<div class="empty"><span class="big">'+REL5[rel].icon+'</span><h2>'+u('empty_t')+'</h2><p class="muted">'+u('empty_d')+'</p></div>';
-  return '<div class="stack fade-up">'+seg+body+'<button class="btn block'+(ps.length?' ghost':' gold')+'" data-act="add" data-v="'+rel+'">＋ '+u(ps.length?'add_person':'add_first')+'</button></div>';
+  var exs=exList(rel).map(function(x,i){ return '<button class="exl" data-act="ex" data-v="'+rel+':'+i+'"><span class="tx"><b>'+esc(t(x.t))+'</b><small>'+esc(t(x.s))+'</small></span>'+svg('arr','flipx')+'</button>'; }).join('');
+  return '<div class="stack fade-up">'+seg+body+'<button class="btn block'+(ps.length?' ghost':' gold')+'" data-act="add" data-v="'+rel+'">＋ '+u(ps.length?'add_person':'add_first')+'</button><div class="q-title">'+u('ex_t')+'</div>'+exs+'</div>';
 }
 function scrAdd(c){
   var rel=c.rel, link=REL5[rel].link;
@@ -513,6 +530,20 @@ function keyEditor(mp,act){ return KEYS5.map(function(id){ var v=mp[id]||'u';
   return '<div class="kseg"><span class="small"><b>'+u('k_'+id)+'</b></span><div class="seg">'+[['a',u('k_'+id+'_a')],['mix',u('k_mix')],['b',u('k_'+id+'_b')],['u',u('k_u')]].map(function(o){ return '<button class="'+(v===o[0]?'on':'')+'" data-act="'+act+'" data-v="'+id+':'+o[0]+'">'+esc(o[1])+'</button>'; }).join('')+'</div></div>'; }).join(''); }
 function mini4(act,sel){ return '<div class="mini4">'+['D','I','S','C'].map(function(k){ return '<button class="t-'+k+(sel===k?' on':'')+'" data-act="'+act+'" data-v="'+k+'">'+ico(k)+tn(k)+'</button>'; }).join('')+'</div>'; }
 function scrPickType(c){ var p=personById(c.id); return '<div class="stack fade-up"><div class="card"><p>'+u('pick_type')+'</p>'+mini4('setptype',p&&p.t)+'</div></div>'; }
+function exList(rel){ return SCEN_TN.filter(function(x){ return x.rel===rel; }); }
+function exHome(){ var day=Math.floor(Date.now()/864e5), out=[];
+  [['spouse',2],['child',2],['team',1],['boss',1]].forEach(function(a){ var L0=exList(a[0]); for(var j=0;j<a[1];j++) out.push([a[0],(day*3+j*5)%L0.length]); });
+  return out; }
+function exCard(rel,i){ var x=exList(rel)[i]; return '<button class="exc" data-act="ex" data-v="'+rel+':'+i+'"><span class="tg">'+REL5[rel].icon+' '+relName(rel)+'</span><b>'+esc(t(x.t))+'</b><small>'+esc(t(x.s))+'</small><span class="more">'+u('ex_see')+'</span></button>'; }
+function scrEx(c){ var x=exList(c.rel)[c.i]; if(!x) return scrHome();
+  var ps=S.people.filter(function(p){ return p.rel===c.rel && p.t; });
+  var k=c.k || (ps[0]&&ps[0].t) || 'D';
+  var who= ps.length? '<div class="row" style="flex-wrap:wrap;gap:8px">'+ps.map(function(p){ return '<button class="pill t-'+p.t+(c.k===p.t||(!c.k&&p===ps[0])?' on':'')+'" data-act="exk" data-v="'+p.t+'" style="border:2px solid '+(p.t===k?'var(--t)':'transparent')+';background:var(--ts);padding:6px 12px;border-radius:999px;font-weight:700">'+ico(p.t)+' '+esc(p.n)+'</button>'; }).join('')+'</div>' : '';
+  return '<div class="stack fade-up"><div class="exsetup"><span class="eyebrow">'+REL5[c.rel].icon+' '+relName(c.rel)+'</span><h1>'+esc(t(x.t))+'</h1><p class="muted">'+esc(t(x.s))+'</p></div>'+
+   '<div class="q-title">'+u('ex_which')+'</div>'+who+mini4('exk',k)+
+   '<div class="card t-'+k+'">'+secH('🎯',u('ex_with').replace('%s',tn(k)))+'<p class="do">'+esc(t(x[k][0]))+'</p>'+sayBox(x[k][1])+'</div>'+
+   '<div class="card">'+secH('⛔',u('g_avoid'))+'<p>'+esc(t(x.no))+'</p></div>'+
+   (ps.length?'':'<div class="note">'+u('ex_cta')+'</div><button class="btn block gold" data-act="add" data-v="'+c.rel+'">＋ '+u('add_first')+'</button>')+'</div>'; }
 function scrGuide(c){
   var p=personById(c.id); if(!p) return scrHome();
   if(!p.t){ return '<div class="stack fade-up"><div class="card center"><span style="font-size:52px">⏳</span><h2>'+esc(p.n)+'</h2><p class="muted">'+u('inv_sent')+'</p></div>'+
@@ -549,7 +580,7 @@ function scrMore(){
    row('📲',u('set_install'),u('set_install_s'),'','')+
    '</div><div class="card" style="gap:0">'+
    (S.confirmDel?'<div class="mrow"><span class="em">🗑️</span><span class="tx"><b>'+u('del_sure')+'</b></span><button class="btn sm" style="background:var(--d)" data-act="delyes">'+u('set_del')+'</button><button class="btn sm ghost" data-act="delno">'+u('back')+'</button></div>':row('🗑️',u('set_del'),u('set_del_s'),'','delask'))+
-   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'</p></div>';
+   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.1 · 2026-12-02</span></p></div>';
 }
 /* invitee */
 function scrInv(){ var I=S.inv, f=esc(I.from||u('person'));
@@ -572,7 +603,7 @@ function sheetHtml(){ var sh=S.sheet; if(!sh) return '';
   return '<div class="scrim" data-act="closesheet"></div><div class="sheet" role="dialog"><span class="grab"></span>'+inner+'</div>'; }
 
 /* ================= RENDER ================= */
-function title(c){ switch(c.s){ case 'door': return REL5[c.rel].door==='work'?u('door_work'):u('door_'+REL5[c.rel].door); case 'add': return u('add_person'); case 'me': case 'reveal': return u('me'); case 'more': return u('more');
+function title(c){ switch(c.s){ case 'door': return REL5[c.rel].door==='work'?u('door_work'):u('door_'+REL5[c.rel].door); case 'add': return u('add_person'); case 'me': case 'reveal': return u('me'); case 'more': return u('more'); case 'ex': return u('ex_t');
   case 'guide': var p=personById(c.id); return p?esc(p.n):''; case 'quiz': return S.q&&S.q.kind==='obs'?esc(S.q.ctx.person.n):u('me'); default: return ''; } }
 function header(){ var c=cur(), locked=!S.unlocked && !S.inv;
   if(locked && c.s!=='invres') return '<div class="ttl"><span class="logo"><i></i><i></i><i></i><i></i></span><span>'+u('brand')+'</span></div><div class="lang2"><button class="'+(S.lang==='ar'?'on':'')+'" data-act="lang" data-v="ar">ع</button><button class="'+(S.lang==='fr'?'on':'')+'" data-act="lang" data-v="fr">FR</button></div>';
@@ -591,7 +622,7 @@ function render(){
   else if(!S.unlocked && S.inv) v= c.s==='quiz'?scrQuiz(): c.s==='invres'?scrInvRes(): scrInv();
   else if(!S.onboarded && c.s==='home') v=scrOnb();
   else switch(c.s){ case 'door': v=scrDoor(c); break; case 'add': v=scrAdd(c); break; case 'quiz': v=scrQuiz(); break; case 'reveal': v=scrReveal(c); break;
-    case 'me': v=scrMe(); break; case 'guide': v=scrGuide(c); break; case 'picktype': v=scrPickType(c); break; case 'more': v=scrMore(); break;
+    case 'me': v=scrMe(); break; case 'guide': v=scrGuide(c); break; case 'picktype': v=scrPickType(c); break; case 'more': v=scrMore(); break; case 'ex': v=scrEx(c); break;
     case 'inv': v=scrInv(); break; case 'invres': v=scrInvRes(); break; default: v=scrHome(); }
   document.getElementById('top').innerHTML=header();
   var m=document.getElementById('scr'); m.classList.remove('fwd','back'); void m.offsetWidth; m.classList.add(S.dir); m.innerHTML=v;
@@ -646,6 +677,8 @@ document.addEventListener('click',function(e){
       var ip={id:rid(),n:nm,rel:sh2.rel,t:sh2.r.t,mp:sh2.r.mp,src:'test'}; S.people.push(ip); save(); fb('ok'); S.sheet=null; S.stack=[{s:'home'},{s:'door',rel:ip.rel},{s:'guide',id:ip.id}]; S.dir='fwd'; render(); toast(u('imp_done')); return; }
     case 'closesheet': S.sheet=null; break;
     case 'guide': go('guide',{id:v}); return;
+    case 'ex': { var ev=v.split(':'); go('ex',{rel:ev[0],i:+ev[1]}); return; }
+    case 'exk': c.k=v; fb('sel'); break;
     case 'resend': wa(inviteText(personById(v))); return;
     case 'obsfor': { var po=personById(v); startQuiz('obs',{rel:po.rel,person:po}); return; }
     case 'setptype': { var pt=personById(c.id); pt.t=v; save(); fb('ok'); replace('guide',{id:pt.id}); return; }
@@ -677,5 +710,12 @@ document.addEventListener('keydown',function(e){ if(e.key==='Enter' && e.target.
 })();
 render();
 </script>
-    <script>if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }</script>
+<script>/* updates: check for a new version on every open/return, and reload once when it takes over */
+if('serviceWorker' in navigator){ var _had=!!navigator.serviceWorker.controller, _rl=false;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){ if(_had && !_rl && !(window.S&&S.q)){ _rl=true; location.reload(); } });
+  window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){
+    function chk(){ reg.update().catch(function(){}); }
+    document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') chk(); });
+    window.addEventListener('focus',chk); setInterval(chk,15*60*1000);
+  }).catch(function(){}); }); }</script>
     

@@ -1172,5 +1172,12 @@ document.addEventListener('click',function(e){
   try{ history.replaceState(null,'',location.href.split('#')[0]); }catch(e){} })();
 render();
 </script>
-    <script>if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }</script>
+<script>/* updates: check for a new version on every open/return, and reload once when it takes over */
+if('serviceWorker' in navigator){ var _had=!!navigator.serviceWorker.controller, _rl=false;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){ if(_had && !_rl && !(window.S&&S.q)){ _rl=true; location.reload(); } });
+  window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){
+    function chk(){ reg.update().catch(function(){}); }
+    document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') chk(); });
+    window.addEventListener('focus',chk); setInterval(chk,15*60*1000);
+  }).catch(function(){}); }); }</script>
     
