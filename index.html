@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="شفرة الناس">
 <title>شفرة الناس</title>
 <link rel="stylesheet" href="poppins.css">
-<link rel="stylesheet" href="fonts.css?v=55">
+<link rel="stylesheet" href="fonts.css?v=56">
 <style>
 /* شفرة الناس 2 — three doors. Charte: navy + gold, KacstOne + Poppins. DISC colours only for profiles. */
 :root{
@@ -385,19 +385,19 @@ body::after{width:65vmax;height:65vmax;bottom:-25vmax;inset-inline-end:-25vmax;b
 <div id="sheet"></div>
 <div id="toast"></div>
 
-<script src="bank.js?v=55"></script>
-<script src="content.js?v=55"></script>
-<script src="bank2.js?v=55"></script>
-<script src="content2.js?v=55"></script>
-<script src="content3.js?v=55"></script>
-<script src="content5.js?v=55"></script>
-<script src="content6.js?v=55"></script>
-<script src="content7.js?v=55"></script>
-<script src="content8.js?v=55"></script>
-<script src="why1.js?v=55"></script>
-<script src="why2.js?v=55"></script>
-<script src="why3.js?v=55"></script>
-<script src="why4.js?v=55"></script>
+<script src="bank.js?v=56"></script>
+<script src="content.js?v=56"></script>
+<script src="bank2.js?v=56"></script>
+<script src="content2.js?v=56"></script>
+<script src="content3.js?v=56"></script>
+<script src="content5.js?v=56"></script>
+<script src="content6.js?v=56"></script>
+<script src="content7.js?v=56"></script>
+<script src="content8.js?v=56"></script>
+<script src="why1.js?v=56"></script>
+<script src="why2.js?v=56"></script>
+<script src="why3.js?v=56"></script>
+<script src="why4.js?v=56"></script>
 <script>
 /* ================= STRINGS ================= */
 var U5 = {
@@ -550,8 +550,16 @@ function decCode(str){ var x=String(str||'').toLowerCase().replace(/[^a-z0-9]/g,
 function baseUrl(){ var ok=/^https?:$/.test(location.protocol) && !/claude|anthropic/.test(location.hostname); return ok ? location.href.split('#')[0] : 'https://unbound-2026.github.io/chifra/'; }
 
 /* ================= QUIZ ENGINE ================= */
-function buildMe(){ var d=shuffle(ME_DISC).map(function(q){ return {type:'pick', q:q.q, o:shuffle(q.o), hint:'me_hint'}; });
-  var k=shuffle(ME_KEYS).map(function(x){ return {type:'ab', id:x[0], q:x[1][0], a:x[1][1], b:x[1][2]}; });
+/* each new take draws a fresh combination: questions not seen in earlier takes come first (pool: 51 DISC, 18 key items) */
+function pickFresh(pool,n,seen){ var a=shuffle(pool.filter(function(q){ return seen.indexOf(q.q.fr)<0; })), b=shuffle(pool.filter(function(q){ return seen.indexOf(q.q.fr)>=0; })); return a.concat(b).slice(0,n); }
+function buildMe(){ var seen=store.get('seenq')||[];
+  var g=pickFresh(ME_DISC,9,seen), f=pickFresh(DISC_CTX.family,2,seen), pe=pickFresh(DISC_CTX.personal,2,seen), pr=pickFresh(DISC_CTX.pro,2,seen);
+  var keys=[]; ['dir','scope','ref'].forEach(function(id){ pickFresh(MP_BANK[id].map(function(x){ return {q:x[0], x:x}; }),2,seen).forEach(function(o){ keys.push([id,o.x]); }); });
+  var all=g.concat(f,pe,pr), used=all.map(function(q){ return q.q.fr; }).concat(keys.map(function(x){ return x[1][0].fr; }));
+  var pool=ME_DISC.length+DISC_CTX.family.length+DISC_CTX.personal.length+DISC_CTX.pro.length+18;
+  seen=seen.concat(used); if(seen.length>=pool-6) seen=used; store.set('seenq',seen);
+  var d=shuffle(all).map(function(q){ return {type:'pick', q:q.q, o:shuffle(q.o), hint:'me_hint'}; });
+  var k=shuffle(keys).map(function(x){ return {type:'ab', id:x[0], q:x[1][0], a:x[1][1], b:x[1][2]}; });
   var out=[]; d.forEach(function(q,i){ out.push(q); if(i%3===2 && k.length) out.push(k.shift()); }); return out.concat(k); }
 function buildObs(rel){ var src=rel==='child'?OBS_CHILD:OBS_ADULT; return src.map(function(q){ return {type:'pick', k:q.k, q:q.q, o:q.o.concat([['x',U5.dk]]), hint:'obs_hint'}; }); }
 function startQuiz(kind,ctx){ S.q={kind:kind, ctx:ctx||{}, items:kind==='obs'?buildObs(ctx.rel):buildMe(), i:0, ans:[], lock:false}; go('quiz'); }
@@ -709,7 +717,7 @@ function scrMore(){
    row('📲',u('set_install'),u('set_install_s'),'','')+
    '</div><div class="card" style="gap:0">'+
    (S.confirmDel?'<div class="mrow"><span class="em">🗑️</span><span class="tx"><b>'+u('del_sure')+'</b></span><button class="btn sm" style="background:var(--d)" data-act="delyes">'+u('set_del')+'</button><button class="btn sm ghost" data-act="delno">'+u('back')+'</button></div>':row('🗑️',u('set_del'),u('set_del_s'),'','delask'))+
-   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.5 · 2026-12-02</span></p></div>';
+   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.6 · 2026-12-02</span></p></div>';
 }
 /* invitee */
 function scrInv(){ var I=S.inv, f=esc(I.from||u('person'));
