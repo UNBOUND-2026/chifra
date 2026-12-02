@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="شفرة الناس">
 <title>شفرة الناس</title>
 <link rel="stylesheet" href="poppins.css">
-<link rel="stylesheet" href="fonts.css?v=511">
+<link rel="stylesheet" href="fonts.css?v=512">
 <style>
 /* شفرة الناس 2 — three doors. Charte: navy + gold, KacstOne + Poppins. DISC colours only for profiles. */
 :root{
@@ -247,6 +247,11 @@ p{margin:0}
 .bonif{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:var(--paper);border:1px solid var(--line);border-inline-start:5px solid var(--tc,var(--gold));animation:up .4s both}
 .bonif .bi{font-size:24px;line-height:1}.bonif b{display:block;margin-bottom:2px}.bonif p{margin:0}
 .bonif.t-D{--tc:#D7262E}.bonif.t-I{--tc:#F2B300}.bonif.t-S{--tc:#1C9A57}.bonif.t-C{--tc:#1D6AD6}
+.gapbox{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:var(--chip)}.gapbox.g-gap_hi{background:var(--d-soft)}.gapbox.g-gap_lo{background:var(--s-soft)}
+.tmap{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mq{background:var(--ts,var(--chip));border-radius:16px;padding:10px;min-height:86px;display:flex;flex-direction:column;gap:6px}
+.mq .mh{display:flex;align-items:center;gap:6px;font-size:13px}.mq .mh svg{width:16px;height:16px}
+.mcs{display:flex;flex-wrap:wrap;gap:5px}.mchip{background:var(--paper);border-radius:99px;padding:2px 9px;font-size:12.5px;font-weight:700}.mchip.me{background:var(--gold);color:var(--paper)}
 .sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);align-self:center}
 @keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -411,21 +416,22 @@ body::after{width:65vmax;height:65vmax;bottom:-25vmax;inset-inline-end:-25vmax;b
 <div id="sheet"></div>
 <div id="toast"></div>
 
-<script src="bank.js?v=511"></script>
-<script src="content.js?v=511"></script>
-<script src="bank2.js?v=511"></script>
-<script src="content2.js?v=511"></script>
-<script src="content3.js?v=511"></script>
-<script src="content5.js?v=511"></script>
-<script src="content6.js?v=511"></script>
-<script src="content7.js?v=511"></script>
-<script src="content8.js?v=511"></script>
-<script src="why1.js?v=511"></script>
-<script src="why2.js?v=511"></script>
-<script src="why3.js?v=511"></script>
-<script src="why4.js?v=511"></script>
-<script src="content9.js?v=511"></script>
-<script src="content10.js?v=511"></script>
+<script src="bank.js?v=512"></script>
+<script src="content.js?v=512"></script>
+<script src="bank2.js?v=512"></script>
+<script src="content2.js?v=512"></script>
+<script src="content3.js?v=512"></script>
+<script src="content5.js?v=512"></script>
+<script src="content6.js?v=512"></script>
+<script src="content7.js?v=512"></script>
+<script src="content8.js?v=512"></script>
+<script src="why1.js?v=512"></script>
+<script src="why2.js?v=512"></script>
+<script src="why3.js?v=512"></script>
+<script src="why4.js?v=512"></script>
+<script src="content9.js?v=512"></script>
+<script src="content10.js?v=512"></script>
+<script src="tools6.js?v=512"></script>
 <script>
 /* ================= STRINGS ================= */
 var U5 = {
@@ -502,7 +508,7 @@ var store={ get:function(k,d){ try{ var v=localStorage.getItem('sn5_'+k); return
   set:function(k,v){ try{ localStorage.setItem('sn5_'+k,JSON.stringify(v)); }catch(e){} },
   raw:function(k){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } } };
 var S={ lang:store.get('lang',store.raw('sn3_lang')||'ar'), unlocked:store.get('unlocked',!!store.raw('sn3_unlocked')), onboarded:store.get('onboarded',false),
-  me:store.get('me',null), people:store.get('people',[]), sound:store.get('sound',true), haptic:store.get('haptic',true), theme:store.get('theme',null),
+  me:store.get('me',null), work:store.get('work',null), people:store.get('people',[]), sound:store.get('sound',true), haptic:store.get('haptic',true), theme:store.get('theme',null),
   stack:[{s:'home'}], dir:'fwd', q:null, sheet:null, inv:null, pendingCode:null, confirmDel:false };
 (function migrate(){ if(S.me) return; var r=store.raw('sn3_results'); var n=r&&r['adult-nat']; if(!n) return;
   var mp={}; KEYS5.forEach(function(id){ var x=n.mp&&n.mp[id]; var p=x&&(typeof x==='string'?x:x.p); if(p) mp[id]=p; });
@@ -591,7 +597,7 @@ function buildMe(){ var seen=store.get('seenq')||[], last=store.get('lastq')||[]
   var k=shuffle(keys).map(function(x){ return {type:'ab', id:x[0], q:x[1][0], a:x[1][1], b:x[1][2]}; });
   var out=[]; d.forEach(function(q,i){ out.push(q); if(i%3===2 && k.length) out.push(k.shift()); }); return out.concat(k); }
 function buildObs(rel){ var src=rel==='child'?OBS_CHILD:OBS_ADULT; return src.map(function(q){ return {type:'pick', k:q.k, q:q.q, o:q.o.concat([['x',U5.dk]]), hint:'obs_hint'}; }); }
-function startQuiz(kind,ctx){ S.q={kind:kind, ctx:ctx||{}, items:kind==='obs'?buildObs(ctx.rel):buildMe(), i:0, ans:[], lock:false}; go('quiz'); }
+function startQuiz(kind,ctx){ S.q={kind:kind, ctx:ctx||{}, items:kind==='obs'?buildObs(ctx.rel):kind==='work'?buildWork():buildMe(), i:0, ans:[], lock:false}; go('quiz'); }
 function scoreMe(Q){ var c={D:0,I:0,S:0,C:0}, n=0, mk={};
   Q.items.forEach(function(it,i){ var a=Q.ans[i]; if(it.type==='pick'){ c[a]++; n++; } else { mk[it.id]=(mk[it.id]||0)+(+a); } });
   var order=['D','I','S','C'].sort(function(x,y){ return c[y]-c[x] || (Math.random()-.5); });
@@ -611,6 +617,7 @@ function finishQuiz(){ var Q=S.q; S.q=null;
     p.mp=r.mp; p.src='obs'; delete p.pending; if(r.t){ p.t=r.t; upsert(p); save(); fb('ok'); S.stack.pop(); replace('guide',{id:p.id}); }
     else { upsert(p); save(); S.stack.pop(); replace('picktype',{id:p.id}); }
     return; }
+  if(Q.kind==='work'){ var wr=scoreMe(Q); S.work={t:wr.t,pct:wr.pct,date:wr.date}; store.set('work',S.work); fb('ok'); S.stack.pop(); replace('me'); return; }
   S.me=scoreMe(Q); save(); fb('ok'); S.stack.pop();
   if(Q.kind==='inv') replace('invres'); else replace('reveal',{next:Q.ctx.next||null});
 }
@@ -649,7 +656,7 @@ function scrDoor(c){
   var body=ps.length? ps.map(function(p){ return '<button class="person'+(p.t?' t-'+p.t:'')+'" data-act="guide" data-v="'+p.id+'"><span class="shape'+(p.t?'':' wait')+'">'+(p.t?ico(p.t):'<span>⏳</span>')+'</span><span style="flex:1"><span class="nm">'+esc(p.n)+'</span><br><span class="small muted">'+(p.t?tn(p.t)+(KEYS5.some(function(id){return p.mp&&(p.mp[id]==='a'||p.mp[id]==='b')})?' · 🔑':''):u('waiting'))+'</span></span>'+svg('arr','flipx')+'</button>'; }).join('')
    : '<div class="empty"><span class="big">'+REL5[rel].icon+'</span><h2>'+u('empty_t')+'</h2><p class="muted">'+u('empty_d')+'</p></div>';
   var exs=exList(rel).map(function(x,i){ return '<button class="exl" data-act="ex" data-v="'+rel+':'+i+'"><span class="tx"><b>'+esc(t(x.t))+'</b><small>'+esc(t(x.s))+'</small></span>'+svg('arr','flipx')+'</button>'; }).join('');
-  return '<div class="stack fade-up">'+seg+body+'<button class="btn block'+(ps.length?' ghost':' gold')+'" data-act="add" data-v="'+rel+'">＋ '+u(ps.length?'add_person':'add_first')+'</button><div class="q-title">'+u('ex_t')+'</div>'+exs+'</div>';
+  return '<div class="stack fade-up">'+seg+body+'<button class="btn block'+(ps.length?' ghost':' gold')+'" data-act="add" data-v="'+rel+'">＋ '+u(ps.length?'add_person':'add_first')+'</button>'+(REL5[rel].door==='work'?teamMap():'')+'<div class="q-title">'+u('ex_t')+'</div>'+exs+'</div>';
 }
 function scrAdd(c){
   var rel=c.rel, link=REL5[rel].link;
@@ -677,7 +684,7 @@ function scrReveal(c){ var me=S.me, T=TYPES[me.t];
   return '<div class="stack fade-up">'+meHero(me,true)+'<div class="card t-'+me.t+'">'+secH('💪',u('strengths'))+list(T.strengths.slice(0,3))+secH('👀',u('watch'))+list(T.blind.slice(0,2),'no')+'</div>'+
    '<button class="btn block gold" data-act="revealgo">'+u('go_on')+'</button></div>'; }
 function scrMe(){ var me=S.me; if(!me) return scrHome(); var T=TYPES[me.t], code=encCode(me);
-  return '<div class="stack fade-up">'+meHero(me,false)+'<div class="card">'+bars(me.pct||{})+'</div>'+
+  return '<div class="stack fade-up">'+meHero(me,false)+'<div class="card">'+bars(me.pct||{})+'</div>'+workCard(me)+
    '<div class="card t-'+me.t+'">'+secH('💪',u('strengths'))+list(T.strengths)+secH('👀',u('watch'))+list(T.blind,'no')+'</div>'+
    nfMe(me.t)+
    '<div class="card">'+secH('🔑',u('my_keys'))+meKeys(me.mp)+'</div>'+
@@ -752,11 +759,11 @@ function scrMore(){
    row('📳',u('set_hap'),u('set_hap_s'),'<span class="sw'+(S.haptic?' on':'')+'"></span>','thap')+
    '</div><div class="card" style="gap:0">'+
    row('🔑',u('set_code'),'','','codefor','')+
-   row('🧰',u('set_tools'),u('set_tools_s'),svg('arr','flipx'),'tools')+
+   row('🔎',t6('read_row'),t6('read_sub'),svg('arr','flipx'),'go','read')+
    row('📲',u('set_install'),u('set_install_s'),'','')+
    '</div><div class="card" style="gap:0">'+
    (S.confirmDel?'<div class="mrow"><span class="em">🗑️</span><span class="tx"><b>'+u('del_sure')+'</b></span><button class="btn sm" style="background:var(--d)" data-act="delyes">'+u('set_del')+'</button><button class="btn sm ghost" data-act="delno">'+u('back')+'</button></div>':row('🗑️',u('set_del'),u('set_del_s'),'','delask'))+
-   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.11 · 2026-12-02</span></p></div>';
+   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.12 · 2026-12-02</span></p></div>';
 }
 /* invitee */
 function scrInv(){ var I=S.inv, f=esc(I.from||u('person'));
@@ -782,7 +789,7 @@ function sheetHtml(){ var sh=S.sheet; if(!sh) return '';
 
 /* ================= RENDER ================= */
 function title(c){ switch(c.s){ case 'door': return REL5[c.rel].door==='work'?u('door_work'):u('door_'+REL5[c.rel].door); case 'add': return u('add_person'); case 'me': case 'reveal': return u('me'); case 'more': return u('more'); case 'ex': return u('ex_t');
-  case 'guide': var p=personById(c.id); return p?esc(p.n):''; case 'quiz': return S.q&&S.q.kind==='obs'?esc(S.q.ctx.person.n):u('me'); default: return ''; } }
+  case 'guide': var p=personById(c.id); return p?esc(p.n):''; case 'quiz': return S.q&&S.q.kind==='obs'?esc(S.q.ctx.person.n):S.q&&S.q.kind==='work'?t6('work_q'):u('me'); case 'read': return t6('read_row'); default: return ''; } }
 function header(){ var c=cur(), locked=!S.unlocked && !S.inv;
   if(locked && c.s!=='invres') return '<div class="ttl">'+logo(28)+'<span>'+u('brand')+'</span></div><div class="lang2"><button class="'+(S.lang==='ar'?'on':'')+'" data-act="lang" data-v="ar">ع</button><button class="'+(S.lang==='fr'?'on':'')+'" data-act="lang" data-v="fr">FR</button></div>';
   var root=S.stack.length<=1 && c.s!=='quiz';
@@ -800,7 +807,7 @@ function render(){
   else if(!S.unlocked && S.inv) v= c.s==='quiz'?scrQuiz(): c.s==='invres'?scrInvRes(): scrInv();
   else if(!S.onboarded && c.s==='home') v=scrOnb();
   else switch(c.s){ case 'door': v=scrDoor(c); break; case 'add': v=scrAdd(c); break; case 'quiz': v=scrQuiz(); break; case 'reveal': v=scrReveal(c); break;
-    case 'me': v=scrMe(); break; case 'guide': v=scrGuide(c); break; case 'picktype': v=scrPickType(c); break; case 'more': v=scrMore(); break; case 'ex': v=scrEx(c); break;
+    case 'me': v=scrMe(); break; case 'read': v=scrRead(); break; case 'guide': v=scrGuide(c); break; case 'picktype': v=scrPickType(c); break; case 'more': v=scrMore(); break; case 'ex': v=scrEx(c); break;
     case 'inv': v=scrInv(); break; case 'invres': v=scrInvRes(); break; default: v=scrHome(); }
   document.getElementById('top').innerHTML=header();
   var m=document.getElementById('scr'); m.classList.remove('fwd','back'); void m.offsetWidth; m.classList.add(S.dir); m.innerHTML=v;
@@ -906,6 +913,7 @@ document.addEventListener('click',function(e){
     case 'lock': S.unlocked=false; store.set('unlocked',false); S.stack=[{s:'home'}]; break;
     case 'onbgo': S.onboarded=true; store.set('onboarded',true); if(!S.me){ startQuiz('me',{next:null}); return; } break;
     case 'go': go(v); return;
+    case 'startwork': startQuiz('work',{}); return;
     case 'startme': startQuiz('me',{next:c.s==='guide'?{s:'guide',id:c.id}:null}); return;
     case 'revealgo': { var nx=c.next; if(nx){ S.stack.pop(); S.stack.push(nx); S.dir='fwd'; render(); window.scrollTo(0,0); } else home(); return; }
     case 'door': go('door',{rel:v==='couple'?'spouse':v==='child'?'child':openWorkRel()}); return;
