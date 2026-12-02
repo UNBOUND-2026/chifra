@@ -1,4 +1,4 @@
-/* v5.16 «S'il insiste : fermeté» : the same 4 steps for every situation, adapted to relation × profile.
+/* v5.17 «S'il insiste : fermeté» : the same 4 steps for every situation, adapted to relation × profile.
    1) Position: said once, clear, non-negotiable  2) Consequence: announced calmly, concrete
    3) Apply: if he goes on, apply it at once, no anger, no renegotiation  4) After: the rule stays, recognise when he respects it. */
 var INS_T = {t:L('🛑 وكان يصرّ؟ الحزم','🛑 S’il insiste : fermeté'), d:L('موقف واضح، نتيجة معلنة، وتطبيق بلا تراجع. الطريقة تتبدّل حسب الشخصية، الحزم لا.','Une position claire, une conséquence annoncée, appliquée sans reculer. La forme change selon le profil, la fermeté non.')};
@@ -95,5 +95,20 @@ var INSIST = {
      L('من بعد: الموقف يبقى، والصحبة زادة.','Après : la position reste, l’amitié aussi.')]
  }
 };
-function insistBox(rel,k){ var r=INSIST[rel]||INSIST.friend, st=r&&r[k]; if(!st) return '';
-  return '<details class="ins"><summary>'+t(INS_T.t)+'</summary><p class="small muted">'+t(INS_T.d)+'</p><ol>'+st.map(function(x,i){ return '<li><b>'+t(INS_LBL[i])+' :</b> '+esc(t(x))+'</li>'; }).join('')+'</ol></details>'; }
+
+/* v5.17: firmness tuned to the person's keys (meta-programmes). how = how to frame it, say = example. */
+var INS_MP_T = {t:L('🔑 الحزم بمفاتيحو','🔑 La fermeté avec ses clés'), none:L('زيد مفاتيحو (هدف/هروب، صورة/تفاصيل، رأيو/رأي الناس) في صفحتو باش الحزم يتأقلم معاه.','Ajoutez ses clés (but/problème, global/détail, avis interne/externe) dans sa fiche pour adapter la fermeté.')};
+var INS_MP = {
+ dir:{a:{how:L('قول النتيجة كحاجة يخسرها من هدفو، والوقوف كربح.','Présentez la conséquence comme un but qu’il perd, et l’arrêt comme un gain.'), say:L('كان توقف توّا، تربح [كذا]. كان تزيد، تخسرو.','Si tu arrêtes maintenant, tu gardes [ceci]. Si tu continues, tu le perds.')},
+      b:{how:L('قول النتيجة كمشكل باش يصير، يتفاداه كان يوقف.','Présentez la conséquence comme un problème qui va arriver, qu’il évite en s’arrêtant.'), say:L('كان تزيد، باش يصير [مشكل]. وقّف توّا وما يصير شي.','Si tu continues, [problème] va arriver. Arrête maintenant et il n’arrivera rien.')}},
+ scope:{a:{how:L('جملة وحدة، القاعدة العامة. بلا تفاصيل يتلهّى بيها.','Une seule phrase, le principe général. Pas de détails où il se perd.'), say:L('هنا ما نعيّطوش. نقطة.','Ici, on ne crie pas. Point.')},
+        b:{how:L('شروط بالضبط: شنوّة، وقتاش، شنوّة يصير. ما تخلّيش بلاصة للتأويل.','Des conditions précises : quoi, quand, et ce qui se passe. Aucune place à l’interprétation.'), say:L('كان [كذا] ما يتعملش قبل [وقت]، [النتيجة].','Si [ceci] n’est pas fait avant [heure], alors [conséquence].')}},
+ ref:{a:{how:L('ما تجيبش رأي الناس، يزيد يقاوم. خلّيه يحكم هو، والحدّ يبقى متاعك.','N’invoquez pas l’avis des autres, il résisterait plus. Laissez-le juger lui-même, la limite reste la vôtre.'), say:L('إنت تعرف إنو هذا موش صحيح. شنوّة تختار: توقف ولا [النتيجة]؟','Tu sais que ce n’est pas correct. Tu choisis : tu arrêtes, ou [conséquence] ?')},
+      b:{how:L('ارتكز على مرجع من برّا: قاعدة الدار، الخدمة، شخص يحترمو.','Appuyez-vous sur une référence extérieure : la règle de la maison, du travail, une personne qu’il respecte.'), say:L('القاعدة في دارنا [ولا في الخدمة] هي هاذي، للكل.','La règle chez nous [ou au travail] est celle-ci, pour tout le monde.')}}
+};
+function insMpBox(mp){ var ids=['dir','scope','ref'].filter(function(id){ return mp&&(mp[id]==='a'||mp[id]==='b'); });
+  if(!ids.length) return '<p class="small muted">🔑 '+t(INS_MP_T.none)+'</p>';
+  return '<div class="insmp"><b>'+t(INS_MP_T.t)+'</b>'+ids.map(function(id){ var x=INS_MP[id][mp[id]];
+    return '<div class="im"><span class="k">'+keyName(id,mp[id])+'</span><span>'+esc(t(x.how))+'</span>'+sayBox(x.say)+'</div>'; }).join('')+'</div>'; }
+function insistBox(rel,k,mp){ var r=INSIST[rel]||INSIST.friend, st=r&&r[k]; if(!st) return '';
+  return '<details class="ins"><summary>'+t(INS_T.t)+'</summary><p class="small muted">'+t(INS_T.d)+'</p><ol>'+st.map(function(x,i){ return '<li><b>'+t(INS_LBL[i])+' :</b> '+esc(t(x))+'</li>'; }).join('')+'</ol>'+(mp!==undefined?insMpBox(mp):'')+'</details>'; }
