@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="شفرة الناس">
 <title>شفرة الناس</title>
 <link rel="stylesheet" href="poppins.css">
-<link rel="stylesheet" href="fonts.css?v=520">
+<link rel="stylesheet" href="fonts.css?v=521">
 <style>
 /* شفرة الناس 2 — three doors. Charte: navy + gold, KacstOne + Poppins. DISC colours only for profiles. */
 :root{
@@ -469,7 +469,7 @@ body::after{width:65vmax;height:65vmax;bottom:-25vmax;inset-inline-end:-25vmax;b
 :root[data-theme="terra"] .toast{background:#1f3a68;color:#fff}
 :root[data-theme="terra"] .card,:root[data-theme="terra"] .person,:root[data-theme="terra"] .mecard,:root[data-theme="terra"] .exc{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 :root[data-theme="terra"] .cta{background:linear-gradient(135deg,#d9643f 0%,#a8553f 35%,#2d4c84 75%,#1f3a68 100%);color:#fff}
-:root[data-theme="terra"] .door{--dg1:#e8794f;--dg2:#b84a2a}:root[data-theme="terra"] .door:nth-child(2){--dg1:#f0a35e;--dg2:#c96a2f}:root[data-theme="terra"] .door:nth-child(3){--dg1:#3d5f9c;--dg2:#1f3a68}
+
 /* coach */
 .coach{display:flex;align-items:flex-end;gap:10px}
 .coach-av{width:64px;height:64px;border-radius:50%;flex:none}
@@ -478,6 +478,34 @@ body::after{width:65vmax;height:65vmax;bottom:-25vmax;inset-inline-end:-25vmax;b
 .coachpick{align-items:center;text-align:center}.cprow{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:6px}
 .cprow button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;border-radius:18px;background:var(--chip);font-weight:700;color:var(--ink)}
 .cprow .avbox{width:96px;height:96px;border-radius:50%}
+/* ===== v5.20 3D avatars (images) ===== */
+.av3{display:block;position:relative;width:100%;height:100%}
+.av3 img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block;transform-origin:50% 100%;animation:avpop .65s cubic-bezier(.2,1.5,.4,1) both,avbreathe 3.6s ease-in-out .8s infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18));-webkit-user-select:none;user-select:none;pointer-events:none}
+.av3 .avhand{position:absolute;top:2%;inset-inline-end:2%;font-size:clamp(12px,28%,30px);line-height:1;transform-origin:70% 90%;opacity:0;animation:avhi 1.4s ease-in-out .45s 1 both;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.av3.tap img{animation:avjump3 .6s cubic-bezier(.2,1.4,.4,1) both}
+.av3.tap .avhand{animation:avhi 1.2s ease-in-out both}
+@keyframes avbreathe{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.025) rotate(-1deg)}}
+@keyframes avjump3{0%{transform:none}35%{transform:translateY(-10%) scale(1.06) rotate(-4deg)}65%{transform:translateY(0) scale(.98) rotate(3deg)}100%{transform:none}}
+@keyframes avhi{0%{opacity:0;transform:scale(.4) rotate(0)}15%{opacity:1;transform:scale(1) rotate(-20deg)}30%{transform:rotate(18deg)}45%{transform:rotate(-20deg)}60%{transform:rotate(18deg)}80%{opacity:1;transform:rotate(0)}100%{opacity:0;transform:scale(.8)}}
+.avbox{background:radial-gradient(circle at 50% 35%,#fff 0%,var(--ts) 70%)!important;box-shadow:inset 0 -6px 12px rgba(0,0,0,.08),inset 0 2px 0 rgba(255,255,255,.7)}
+.dotav{width:34px;height:34px;padding:0;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fff,var(--ts))}
+.dotav .avhand{display:none}
+@media (prefers-reduced-motion:reduce){.av3 img,.av3 .avhand{animation:none!important;opacity:1}}
+/* ===== v5.20 3D depth on the whole UI ===== */
+.card,.person,.mecard,.exc,.lmod,.lhome,.cbub,.duo,.mrow{box-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 -2px 0 rgba(0,0,0,.04) inset,0 2px 4px rgba(20,30,60,.06),0 10px 24px -6px rgba(20,30,60,.16),0 24px 48px -18px rgba(20,30,60,.22)}
+.mrow{box-shadow:none}
+.door{box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -6px 14px rgba(0,0,0,.12) inset,0 14px 28px -10px rgba(0,0,0,.35),0 30px 50px -24px rgba(0,0,0,.35)!important;position:relative;overflow:hidden}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 40%);pointer-events:none;border-radius:inherit}
+.btn{box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -3px 0 rgba(0,0,0,.15) inset,0 8px 18px -6px rgba(0,0,0,.35)}
+.btn:active,.door:active,.person:active,.mecard:active,.lhome:active,.lmod:active,.exc:active{transform:translateY(2px) scale(.975)!important;transition:transform .08s}
+.tilt{transition:transform .25s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;will-change:transform}
+.door .emo,.lhome .emo,.lmod .ln,.sec-h .em{filter:drop-shadow(0 4px 4px rgba(0,0,0,.22));transform:translateZ(20px)}
+/* ===== v5.20 terracotta home fixes ===== */
+:root[data-theme="terra"] .d-couple{--dg1:#ef8a5e;--dg2:#c4512f}
+:root[data-theme="terra"] .d-child{--dg1:#f2a65a;--dg2:#9c4a6a;color:#fff}:root[data-theme="terra"] .d-child small{color:rgba(255,255,255,.88)}:root[data-theme="terra"] .d-child .arr{color:#fff}
+:root[data-theme="terra"] .d-work{--dg1:#4a6fb0;--dg2:#1f3a68}
+:root[data-theme="terra"] .foot{background:rgba(255,250,246,.82);color:#2b3858;border-radius:14px;padding:10px 14px;backdrop-filter:blur(6px)}
+.lang2{display:none!important}
 </style>
 
 <header class="top" id="top"></header>
@@ -485,26 +513,27 @@ body::after{width:65vmax;height:65vmax;bottom:-25vmax;inset-inline-end:-25vmax;b
 <div id="sheet"></div>
 <div id="toast"></div>
 
-<script src="bank.js?v=520"></script>
-<script src="content.js?v=520"></script>
-<script src="bank2.js?v=520"></script>
-<script src="content2.js?v=520"></script>
-<script src="content3.js?v=520"></script>
-<script src="content5.js?v=520"></script>
-<script src="content6.js?v=520"></script>
-<script src="content7.js?v=520"></script>
-<script src="content8.js?v=520"></script>
-<script src="why1.js?v=520"></script>
-<script src="why2.js?v=520"></script>
-<script src="why3.js?v=520"></script>
-<script src="why4.js?v=520"></script>
-<script src="content9.js?v=520"></script>
-<script src="content10.js?v=520"></script>
-<script src="tools6.js?v=520"></script>
-<script src="content11.js?v=520"></script>
-<script src="content12.js?v=520"></script>
-<script src="content13.js?v=520"></script>
-<script src="content14.js?v=520"></script>
+<script src="bank.js?v=521"></script>
+<script src="content.js?v=521"></script>
+<script src="bank2.js?v=521"></script>
+<script src="content2.js?v=521"></script>
+<script src="content3.js?v=521"></script>
+<script src="content5.js?v=521"></script>
+<script src="content6.js?v=521"></script>
+<script src="content7.js?v=521"></script>
+<script src="content8.js?v=521"></script>
+<script src="why1.js?v=521"></script>
+<script src="why2.js?v=521"></script>
+<script src="why3.js?v=521"></script>
+<script src="why4.js?v=521"></script>
+<script src="content9.js?v=521"></script>
+<script src="content10.js?v=521"></script>
+<script src="tools6.js?v=521"></script>
+<script src="content11.js?v=521"></script>
+<script src="content12.js?v=521"></script>
+<script src="content13.js?v=521"></script>
+<script src="avatars.js?v=521"></script>
+<script src="content14.js?v=521"></script>
 <script>
 /* ================= STRINGS ================= */
 var U5 = {
@@ -580,7 +609,7 @@ function rid(){ return Math.random().toString(36).slice(2,7); }
 var store={ get:function(k,d){ try{ var v=localStorage.getItem('sn5_'+k); return v?JSON.parse(v):d; }catch(e){ return d; } },
   set:function(k,v){ try{ localStorage.setItem('sn5_'+k,JSON.stringify(v)); }catch(e){} },
   raw:function(k){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } } };
-var S={ lang:store.get('lang',store.raw('sn3_lang')||'ar'), unlocked:store.get('unlocked',!!store.raw('sn3_unlocked')), onboarded:store.get('onboarded',false),
+var S={ lang:'fr', unlocked:store.get('unlocked',!!store.raw('sn3_unlocked')), onboarded:store.get('onboarded',false),
   me:store.get('me',null), work:store.get('work',null), people:store.get('people',[]), sound:store.get('sound',true), haptic:store.get('haptic',true), theme:(function(th){ return (!th||th==='red'||th==='yellow')?'terra':th; })(store.get('theme',null)), sex:store.get('sex',null),
   stack:[{s:'home'}], dir:'fwd', q:null, sheet:null, inv:null, pendingCode:null, confirmDel:false };
 (function migrate(){ if(S.me) return; var r=store.raw('sn3_results'); var n=r&&r['adult-nat']; if(!n) return;
@@ -713,7 +742,7 @@ function scrOnb(){
    '</div><button class="btn block gold" data-act="onbgo">'+u('onb_go')+'</button></div>';
 }
 function dots(rels){ var ps=S.people.filter(function(p){ return rels.indexOf(p.rel)>=0; }).slice(0,5);
-  return ps.length?'<div class="ppl">'+ps.map(function(p){ return p.t?'<span class="dot t-'+p.t+'">'+esc((p.n||'?').charAt(0))+'</span>':'<span class="dot wait">⏳</span>'; }).join('')+'</div>':''; }
+  return ps.length?'<div class="ppl">'+ps.map(function(p){ return p.t?'<span class="dot dotav t-'+p.t+'">'+pAv(p)+'</span>':'<span class="dot wait">⏳</span>'; }).join('')+'</div>':''; }
 function scrHome(){
   var me=S.me, top;
   if(me){ var T=TYPES[me.t]; top='<button class="mecard t-'+me.t+'" data-act="go" data-v="me"><span class="shape avbox">'+myAv()+'</span><span><span class="small muted">'+u('your_code')+'</span><br><b style="font-size:18px">'+tn(me.t)+'</b>'+(me.s?' <span class="small muted">+ '+tn(me.s)+'</span>':'')+'</span><span class="go">'+svg('arr','flipx')+'</span></button>'; }
@@ -829,7 +858,6 @@ function scrMore(){
   return '<div class="stack fade-up"><div class="card" style="gap:0">'+
    (S.me?row('<span class="avbox" style="display:block;width:36px;height:36px;border-radius:12px">'+myAv()+'</span>',u('me'),tn(S.me.t),'','go','me'):row('🪞',u('me'),u('cta_btn'),'','startme',''))+
    '<div class="throw"><b>🧑 '+t(CO.sex)+'</b>'+sexSeg('setsex',S.sex)+'</div>'+
-   '<div class="mrow"><span class="em">🌐</span><span class="tx"><b>'+u('set_lang')+'</b></span><span class="lang2"><button class="'+(S.lang==='ar'?'on':'')+'" data-act="lang" data-v="ar">ع</button><button class="'+(S.lang==='fr'?'on':'')+'" data-act="lang" data-v="fr">FR</button></span></div>'+
    '<div class="throw"><div class="row" style="gap:10px"><span class="em" style="font-size:20px">🎨</span><b>'+u('set_theme')+'</b></div><div class="thgrid">'+
      [['light',u('light'),'linear-gradient(135deg,#fff4e8 50%,#c9972f 50%)'],['dark',u('dark'),'linear-gradient(135deg,#0c1424 50%,#e2b453 50%)'],['terra',u('th_ter'),'linear-gradient(135deg,#e8794f 0%,#f3c3a6 45%,#3a5a94 60%,#1f3a68 100%)'],['brown',u('th_brn'),'linear-gradient(135deg,#7a3f17 50%,#ffb547 50%)']].map(function(o){ return '<button class="thb'+(effTheme()===o[0]?' on':'')+'" data-act="theme" data-v="'+o[0]+'"><span class="sw" style="background:'+o[2]+'"></span>'+o[1]+'</button>'; }).join('')+
    '</div></div>'+
@@ -842,7 +870,7 @@ function scrMore(){
    row('📲',u('set_install'),u('set_install_s'),'','')+
    '</div><div class="card" style="gap:0">'+
    (S.confirmDel?'<div class="mrow"><span class="em">🗑️</span><span class="tx"><b>'+u('del_sure')+'</b></span><button class="btn sm" style="background:var(--d)" data-act="delyes">'+u('set_del')+'</button><button class="btn sm ghost" data-act="delno">'+u('back')+'</button></div>':row('🗑️',u('set_del'),u('set_del_s'),'','delask'))+
-   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.19 · 2026-12-02</span></p></div>';
+   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.20 · 2026-12-02</span></p></div>';
 }
 /* invitee */
 function scrInv(){ var I=S.inv, f=esc(I.from||u('person'));

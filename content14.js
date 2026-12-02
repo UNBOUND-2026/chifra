@@ -5,7 +5,7 @@ var AV_CLOTH = {D:'#c0392b', I:'#f2b300', S:'#1c9a57', C:'#1d6ad6'};
 var AV_HI = {D:L('أهلا! 👊','Salut ! 👊'), I:L('عسلامة!! 🎉','Coucou !! 🎉'), S:L('مرحبا بيك 🌿','Bienvenue 🌿'), C:L('صباح الخير 👓','Bonjour 👓')};
 var AV_DEFG = {D:'m', I:'f', S:'m', C:'f'};
 function avG(k,g){ return g==='m'||g==='f'?g:AV_DEFG[k]||'m'; }
-function avatar(k,g){
+function avatarSvg(k,g){
   g=avG(k,g); var sk=AV_SKIN[k]||'#e8b48a', cl=AV_CLOTH[k]||'#888', dk='#2b1d14', br2='#4a2a17', o='', v=k+g;
   /* long hair behind the body (women) */
   if(v==='Df') o+='<path d="M30 50 Q28 20 60 18 Q92 20 90 50 L92 80 Q76 86 60 84 Q44 86 28 80Z" fill="#1f1410"/>';
@@ -50,6 +50,9 @@ function avatar(k,g){
   o+='<g class="avarm"><path d="M92 104 Q106 92 106 72" fill="none" stroke="'+cl+'" stroke-width="11" stroke-linecap="round"/><circle cx="106" cy="66" r="7.5" fill="'+sk+'"/><path d="M101 60 L100 55 M105 58 L105 52 M109 59 L110 54" stroke="'+sk+'" stroke-width="3.2" stroke-linecap="round"/></g>';
   return '<span class="av av-'+k+'" data-k="'+k+'"><svg viewBox="0 0 120 124" aria-hidden="true">'+o+'</svg></span>';
 }
+function avatar(k,g){ g=avG(k,g); var src=(typeof AVIMG!=='undefined')&&AVIMG[k+g];
+  if(!src) return avatarSvg(k,g);
+  return '<span class="av av3 av-'+k+'" data-k="'+k+'"><img src="'+src+'" alt="" draggable="false"><span class="avhand">👋</span></span>'; }
 function myAv(){ return S.me?avatar(S.me.t,S.sex):''; }
 function pAv(p){ return avatar(p.t,p.g); }
 /* coach: your own avatar speaks to you */
@@ -86,3 +89,13 @@ document.addEventListener('pointerdown',function(e){ var a=e.target.closest&&e.t
   var b=document.createElement('span'); b.className='avbub'; b.textContent=t(AV_HI[a.dataset.k]||AV_HI.D); a.appendChild(b);
   setTimeout(function(){ if(b.parentNode) b.remove(); },1600);
 },{passive:true});
+/* v5.20: 3D tilt that follows the finger on cards and doors */
+(function(){ var SEL='.door,.person,.mecard,.lhome,.lmod,.duo,.exc', cur=null;
+  function reset(){ if(cur){ cur.style.transform=''; cur=null; } }
+  document.addEventListener('pointerdown',function(e){ var el=e.target.closest&&e.target.closest(SEL); if(!el) return; cur=el; el.classList.add('tilt'); move(e); },{passive:true});
+  function move(e){ if(!cur) return; var r=cur.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    if(x<-.6||x>.6||y<-.6||y>.6){ reset(); return; }
+    cur.style.transform='perspective(700px) rotateX('+(-y*8).toFixed(2)+'deg) rotateY('+(x*10).toFixed(2)+'deg) scale(.985)'; }
+  document.addEventListener('pointermove',move,{passive:true});
+  ['pointerup','pointercancel','scroll'].forEach(function(ev){ document.addEventListener(ev,reset,{passive:true,capture:true}); });
+})();
