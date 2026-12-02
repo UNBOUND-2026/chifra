@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="شفرة الناس">
 <title>شفرة الناس</title>
 <link rel="stylesheet" href="poppins.css">
-<link rel="stylesheet" href="fonts.css?v=510">
+<link rel="stylesheet" href="fonts.css?v=511">
 <style>
 /* شفرة الناس 2 — three doors. Charte: navy + gold, KacstOne + Poppins. DISC colours only for profiles. */
 :root{
@@ -411,20 +411,21 @@ body::after{width:65vmax;height:65vmax;bottom:-25vmax;inset-inline-end:-25vmax;b
 <div id="sheet"></div>
 <div id="toast"></div>
 
-<script src="bank.js?v=510"></script>
-<script src="content.js?v=510"></script>
-<script src="bank2.js?v=510"></script>
-<script src="content2.js?v=510"></script>
-<script src="content3.js?v=510"></script>
-<script src="content5.js?v=510"></script>
-<script src="content6.js?v=510"></script>
-<script src="content7.js?v=510"></script>
-<script src="content8.js?v=510"></script>
-<script src="why1.js?v=510"></script>
-<script src="why2.js?v=510"></script>
-<script src="why3.js?v=510"></script>
-<script src="why4.js?v=510"></script>
-<script src="content9.js?v=510"></script>
+<script src="bank.js?v=511"></script>
+<script src="content.js?v=511"></script>
+<script src="bank2.js?v=511"></script>
+<script src="content2.js?v=511"></script>
+<script src="content3.js?v=511"></script>
+<script src="content5.js?v=511"></script>
+<script src="content6.js?v=511"></script>
+<script src="content7.js?v=511"></script>
+<script src="content8.js?v=511"></script>
+<script src="why1.js?v=511"></script>
+<script src="why2.js?v=511"></script>
+<script src="why3.js?v=511"></script>
+<script src="why4.js?v=511"></script>
+<script src="content9.js?v=511"></script>
+<script src="content10.js?v=511"></script>
 <script>
 /* ================= STRINGS ================= */
 var U5 = {
@@ -707,9 +708,12 @@ function scrEx(c){ var x=exList(c.rel)[c.i]; if(!x) return scrHome();
    '<div class="card">'+secH('⛔',u('g_avoid'))+'<p>'+esc(t(x.no))+'</p></div>'+
    (ps.length||c.rel==='friend'?'':'<div class="note">'+u('ex_cta')+'</div><button class="btn block gold" data-act="add" data-v="'+c.rel+'">＋ '+u('add_first')+'</button>')+'</div>'; }
 function bonifBtn(p){ if(!window.BONIF||!BONIF[p.rel]) return ''; return '<button class="btn block gold bonif-btn" data-act="bonif" data-v="'+p.id+'">'+esc(t(BONIF_LBL[p.rel]).replace('%n',p.n))+'</button>'; }
-function bonifSheet(id){ var p=personById(id); if(!p) return ''; var tips=BONIF[p.rel][p.t], me=S.me&&S.me.t;
-  return '<h2>'+esc(t(BONIF_LBL[p.rel]).replace('%n',p.n))+'</h2><p class="small muted">'+tn(p.t)+'</p>'+
-   tips.map(function(x,i){ return '<div class="bonif t-'+p.t+'" style="animation-delay:'+(i*70)+'ms"><span class="bi">'+BONIF_ICON[i]+'</span><div><b>'+esc(t(BONIF_SLOT[i]))+'</b><p>'+esc(t(x))+'</p></div></div>'; }).join('')+
+function bonifSheet(id,tab){ var p=personById(id); if(!p) return ''; var me=S.me&&S.me.t, prob=tab===1&&window.PROB;
+  var tips=prob?PROB[p.rel][p.t]:BONIF[p.rel][p.t], slots=prob?PROB_SLOT:BONIF_SLOT, icons=prob?PROB_ICON:BONIF_ICON;
+  var tabs=window.PROB?'<div class="seg">'+PROB_TAB.map(function(x,i){ return '<button class="'+((tab||0)===i?'on':'')+'" data-act="boniftab" data-v="'+i+'">'+esc(t(x))+'</button>'; }).join('')+'</div>':'';
+  return '<h2>'+esc(t(BONIF_LBL[p.rel]).replace('%n',p.n))+'</h2>'+tabs+'<p class="small muted">'+esc(p.n)+' · '+tn(p.t)+'</p>'+
+   (prob?'<div class="note">'+esc(t(PROB_NOTE[p.rel]))+'</div>':'')+
+   tips.map(function(x,i){ return '<div class="bonif t-'+p.t+'" style="animation-delay:'+(i*70)+'ms"><span class="bi">'+icons[i]+'</span><div><b>'+(prob?(i+1)+'. ':'')+esc(t(slots[i]))+'</b><p>'+esc(t(x))+'</p></div></div>'; }).join('')+
    (me?'<div class="bonif t-'+me+'"><span class="bi">🪞</span><div><b>'+u('g_you').replace('%s',tn(me))+'</b><p>'+esc(t(FLEX[me][p.t].adapt))+'</p></div></div>':'')+
    '<button class="btn block ghost" data-act="closesheet">'+t(L('سكّر','Fermer'))+'</button>'; }
 function scrGuide(c){
@@ -752,7 +756,7 @@ function scrMore(){
    row('📲',u('set_install'),u('set_install_s'),'','')+
    '</div><div class="card" style="gap:0">'+
    (S.confirmDel?'<div class="mrow"><span class="em">🗑️</span><span class="tx"><b>'+u('del_sure')+'</b></span><button class="btn sm" style="background:var(--d)" data-act="delyes">'+u('set_del')+'</button><button class="btn sm ghost" data-act="delno">'+u('back')+'</button></div>':row('🗑️',u('set_del'),u('set_del_s'),'','delask'))+
-   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.10 · 2026-12-02</span></p></div>';
+   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.11 · 2026-12-02</span></p></div>';
 }
 /* invitee */
 function scrInv(){ var I=S.inv, f=esc(I.from||u('person'));
@@ -773,7 +777,7 @@ function sheetHtml(){ var sh=S.sheet; if(!sh) return '';
     '<div class="seg" style="grid-auto-flow:row;grid-template-columns:1fr 1fr">'+['spouse','team','boss','child'].map(function(rr){ return '<button class="'+(sh.rel===rr?'on':'')+'" data-act="imprel" data-v="'+rr+'">'+REL5[rr].icon+' '+relName(rr)+'</button>'; }).join('')+'</div><button class="btn block gold" data-act="impsave">'+u('save')+'</button>'; }
   if(sh.k==='edit'){ var p=personById(sh.id); inner='<h2>'+esc(p.n)+'</h2><div class="field"><label for="en">'+u('name_q')+'</label><input id="en" maxlength="30" value="'+esc(p.n)+'"></div><h3>'+u('type')+'</h3>'+mini4('etype',p.t)+'<h3>'+u('keys')+'</h3>'+keyEditor(p.mp||{},'ekey')+'<button class="btn block" data-act="esave">'+u('save')+'</button>'; }
   if(sh.k==='persona'){ inner=personaSheet(sh.t,sh.i); }
-  if(sh.k==='bonif'){ inner=bonifSheet(sh.id); }
+  if(sh.k==='bonif'){ inner=bonifSheet(sh.id,sh.tab); }
   return '<div class="scrim" data-act="closesheet"></div><div class="sheet" role="dialog"><span class="grab"></span>'+inner+'</div>'; }
 
 /* ================= RENDER ================= */
@@ -920,7 +924,8 @@ document.addEventListener('click',function(e){
     case 'impsave': { var sh2=S.sheet, nm=(document.getElementById('impn').value||sh2.nm||'').trim()||t(REL5[sh2.rel].name);
       var ip={id:rid(),n:nm,rel:sh2.rel,t:sh2.r.t,mp:sh2.r.mp,src:'test'}; S.people.push(ip); save(); fb('ok'); S.sheet=null; S.stack=[{s:'home'},{s:'door',rel:ip.rel},{s:'guide',id:ip.id}]; S.dir='fwd'; render(); toast(u('imp_done')); return; }
     case 'closesheet': S.sheet=null; break;
-    case 'bonif': S.sheet={k:'bonif',id:v}; fb('sel'); break;
+    case 'bonif': S.sheet={k:'bonif',id:v,tab:0}; fb('sel'); break;
+    case 'boniftab': if(S.sheet) S.sheet.tab=+v; fb('sel'); break;
     case 'persona': { var pv=v.split(':'); S.sheet={k:'persona',t:pv[0],i:+pv[1]}; fb('sel'); break; }
     case 'guide': go('guide',{id:v}); return;
     case 'ex': { var ev=v.split(':'); go('ex',{rel:ev[0],i:+ev[1]}); return; }
