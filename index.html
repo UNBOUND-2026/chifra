@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="شفرة الناس">
 <title>شفرة الناس</title>
 <link rel="stylesheet" href="poppins.css">
-<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="fonts.css?v=54">
 <style>
 /* شفرة الناس 2 — three doors. Charte: navy + gold, KacstOne + Poppins. DISC colours only for profiles. */
 :root{
@@ -232,6 +232,7 @@ p{margin:0}
 .mrow .em{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--chip);font-size:19px;flex:none}
 .mrow .tx{flex:1;display:flex;flex-direction:column}
 .mrow small{color:var(--ink-soft);font-size:13.5px}
+.mrow>svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--ink-soft);stroke-width:2.2}
 .sw{width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .2s}
 .sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:inset-inline-start .2s}
 .sw.on{background:var(--s)} .sw.on::after{inset-inline-start:23px}
@@ -245,11 +246,11 @@ p{margin:0}
 .sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);align-self:center}
 @keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-.exrow{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:6px 16px 16px;scrollbar-width:none;direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent)}
+.exrow{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;margin:0 -16px;padding:6px 16px 18px;scrollbar-width:none;direction:ltr;position:relative;z-index:0;isolation:isolate;contain:paint;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .exc.r-friend{--rc:#14b37d;--rc2:#7ed957}.exc.r-spouse{--rc:#ff4f8b;--rc2:#ff9a62}.exc.r-child{--rc:#ff9f1c;--rc2:#ffd23f}.exc.r-team{--rc:#2f7bff;--rc2:#2ad0c4}.exc.r-boss{--rc:#7b4dff;--rc2:#c86bff}
-.exc{position:relative;overflow:hidden;border-top:0}
+.exc{position:relative;overflow:hidden;border-top:0;transform:translateZ(0);backface-visibility:hidden}
 .exc::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--rc),var(--rc2))}
-.exc .tge{width:30px;height:30px;border-radius:10px;display:inline-grid;place-items:center;background:linear-gradient(135deg,var(--rc),var(--rc2));font-size:16px;animation:float 3.5s ease-in-out infinite}
+.exc .tge{width:30px;height:30px;border-radius:10px;display:inline-grid;place-items:center;background:linear-gradient(135deg,var(--rc),var(--rc2));font-size:16px}
 .exc .tg{color:var(--rc)}
 .live{color:#ff3b5c;font-size:12px;vertical-align:middle;animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
@@ -295,6 +296,61 @@ body::after{width:65vmax;height:65vmax;bottom:-25vmax;inset-inline-end:-25vmax;b
 .person{transition:transform .15s}.person:active{transform:scale(.97)}
 .q-title{position:relative}
 .exrow::-webkit-scrollbar{display:none}
+.redo-home{position:relative;z-index:1;margin-top:2px}
+/* ===== Netflix rows (personas) ===== */
+.nf{display:flex;flex-direction:column;gap:8px}
+.nf-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px}
+.nf-h .ic{width:22px;height:22px;display:inline-grid;color:var(--t)}
+.nf-h .ic svg{width:100%;height:100%;fill:currentColor}
+.nfrow{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;margin:0 -16px;padding:4px 16px 14px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;position:relative;isolation:isolate;contain:paint}
+.nfrow::-webkit-scrollbar{display:none}
+.pst{flex:0 0 122px;height:184px;border-radius:10px;position:relative;overflow:hidden;scroll-snap-align:start;color:#fff;text-align:start;padding:0;border:0;background:#111;box-shadow:0 8px 20px -8px rgba(0,0,0,.55);transition:transform .2s;transform:translateZ(0)}
+.pst:active{transform:scale(.95)}
+.pst .bg{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 25%,var(--t) 0%,color-mix(in srgb,var(--t) 55%,#000) 55%,#050505 100%)}
+.pst .em{position:absolute;top:30px;left:0;right:0;text-align:center;font-size:58px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.pst .lg{position:absolute;top:8px;inset-inline-start:8px;width:20px;height:20px;border-radius:6px;background:rgba(0,0,0,.35);display:grid;place-items:center}
+.pst .lg svg{width:13px;height:13px;fill:#fff}
+.pst .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 9px 9px;background:linear-gradient(transparent,rgba(0,0,0,.92));display:flex;flex-direction:column;gap:2px}
+.pst .cap b{font-size:13.5px;line-height:1.3}
+.pst .cap small{font-size:11px;opacity:.75;line-height:1.3}
+.t-I .pst .bg,.pst.t-I .bg{background:radial-gradient(120% 80% at 50% 25%,#f7c234 0%,#8a6400 55%,#050505 100%)}
+.nf-note{font-size:12.5px;color:var(--ink-soft);margin-top:-6px}
+.why{display:flex;flex-direction:column;gap:4px;border-radius:16px;padding:12px 14px;background:color-mix(in srgb,var(--t,var(--gold)) 10%,var(--paper));border:1.5px dashed color-mix(in srgb,var(--t,var(--gold)) 45%,transparent);font-size:14.5px;line-height:1.6}
+.why b{font-size:13.5px;color:var(--t,var(--gold))}
+.pshead{border-radius:22px;padding:22px 18px;color:#fff;position:relative;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,var(--t),color-mix(in srgb,var(--t) 45%,#000) 70%,#050505);display:flex;gap:14px;align-items:center}
+.pshead.t-I{background:radial-gradient(120% 90% at 30% 20%,#f7c234,#8a6400 70%,#050505)}
+.pshead .em{font-size:52px;line-height:1}
+.pshead h2{margin:0;font-size:21px;color:#fff}
+.pshead .tg{font-size:13px;opacity:.85;font-weight:700}
+.psq{font-size:17px;font-weight:700;line-height:1.6;border-inline-start:4px solid var(--t);padding-inline-start:12px}
+/* ===== theme picker ===== */
+.throw{display:flex;flex-direction:column;gap:10px;padding:12px 0}
+.thgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.thb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border-radius:14px;background:var(--chip);font-size:12px;font-weight:700;color:var(--ink-soft);border:2px solid transparent;line-height:1.25;text-align:center}
+.thb.on{border-color:var(--gold);color:var(--ink)}
+.thb .sw{width:34px;height:34px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+/* ===== Noir & Rouge / Noir & Jaune ===== */
+:root[data-theme="red"],:root[data-theme="yellow"]{
+  --ink:#f4f4f4; --ink-soft:#a3a3a3; --paper:#161616; --page:#070707; --line:#2c2c2c; --chip:#222222; --navy:#000;
+  --d-soft:#3b1719; --i-soft:#3a2e0b; --s-soft:#0f3322; --c-soft:#102a4d;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 12px 30px rgba(0,0,0,.55); --shadow-lg:0 2px 4px rgba(0,0,0,.6),0 22px 50px rgba(0,0,0,.7); color-scheme:dark;}
+:root[data-theme="red"]{--gold:#E50914;--gold-2:#ff3b45;--gold-soft:#2a0a0c}
+:root[data-theme="yellow"]{--gold:#F5C518;--gold-2:#ffd94a;--gold-soft:#2a2306}
+:root[data-theme="red"] .btn{background:var(--gold);color:#fff;box-shadow:0 6px 18px rgba(229,9,20,.35)}
+:root[data-theme="yellow"] .btn{background:var(--gold);color:#111;box-shadow:0 6px 18px rgba(245,197,24,.3)}
+:root[data-theme="red"] .btn.gold,:root[data-theme="red"] .cta .btn{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#fff}
+:root[data-theme="yellow"] .btn.gold,:root[data-theme="yellow"] .cta .btn{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#111}
+:root[data-theme="red"] .btn.ghost,:root[data-theme="yellow"] .btn.ghost{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+:root[data-theme="red"] .toast{background:var(--gold);color:#fff}
+:root[data-theme="yellow"] .toast{background:var(--gold);color:#111}
+:root[data-theme="red"] body::before{background:radial-gradient(circle,#e50914 0%,#5a0005 45%,transparent 70%);opacity:.35}
+:root[data-theme="red"] body::after{background:radial-gradient(circle,#8a0a12 0%,#2a0004 45%,transparent 70%);opacity:.3}
+:root[data-theme="yellow"] body::before{background:radial-gradient(circle,#f5c518 0%,#5c4600 45%,transparent 70%);opacity:.28}
+:root[data-theme="yellow"] body::after{background:radial-gradient(circle,#b38a00 0%,#2a2000 45%,transparent 70%);opacity:.25}
+:root[data-theme="red"] .d-couple,:root[data-theme="yellow"] .d-couple{--dc-soft:#3a1a28}
+:root[data-theme="red"] .d-child,:root[data-theme="yellow"] .d-child{--dc-soft:#3a2a12}
+:root[data-theme="red"] .d-work,:root[data-theme="yellow"] .d-work{--dc-soft:#102a4d}
+
 .exc{flex:0 0 78%;max-width:300px;scroll-snap-align:start;text-align:start;background:var(--paper);border-radius:20px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:8px;border:0;color:var(--ink);transition:transform .15s}
 .exc:active{transform:scale(.97)}
 .exc .tg{font-size:12px;font-weight:700;color:var(--ink-soft);display:flex;align-items:center;gap:6px}
@@ -329,15 +385,19 @@ body::after{width:65vmax;height:65vmax;bottom:-25vmax;inset-inline-end:-25vmax;b
 <div id="sheet"></div>
 <div id="toast"></div>
 
-<script src="bank.js"></script>
-<script src="content.js"></script>
-<script src="bank2.js"></script>
-<script src="content2.js"></script>
-<script src="content3.js"></script>
-<script src="content5.js"></script>
-<script src="content6.js"></script>
-<script src="content7.js"></script>
-<script src="content8.js"></script>
+<script src="bank.js?v=54"></script>
+<script src="content.js?v=54"></script>
+<script src="bank2.js?v=54"></script>
+<script src="content2.js?v=54"></script>
+<script src="content3.js?v=54"></script>
+<script src="content5.js?v=54"></script>
+<script src="content6.js?v=54"></script>
+<script src="content7.js?v=54"></script>
+<script src="content8.js?v=54"></script>
+<script src="why1.js?v=54"></script>
+<script src="why2.js?v=54"></script>
+<script src="why3.js?v=54"></script>
+<script src="why4.js?v=54"></script>
 <script>
 /* ================= STRINGS ================= */
 var U5 = {
@@ -542,6 +602,7 @@ function scrHome(){
   var cards=exHome().map(function(a){ return exCard(a[0],a[1]); }).join('');
   return '<div class="stack fade-up"><div class="hello"><span class="eyebrow">'+u('hello')+'</span></div>'+top+
    '<div class="q-title">'+u('ex_t')+' <span class="live">●</span></div><div class="exrow" id="exrow">'+cards+cards+'</div>'+
+   (me?'<button class="btn block ghost redo-home" data-act="startme">↻ '+u('redo')+'</button>':'')+
    '<div class="q-title">'+u('with_who')+'</div>'+
    door('couple',['spouse'],'💞')+door('child',['child'],'🧸')+door('work',['team','boss'],'🧭')+'<p class="foot">'+u('disclaimer')+'</p></div>';
 }
@@ -581,6 +642,7 @@ function scrReveal(c){ var me=S.me, T=TYPES[me.t];
 function scrMe(){ var me=S.me; if(!me) return scrHome(); var T=TYPES[me.t], code=encCode(me);
   return '<div class="stack fade-up">'+meHero(me,false)+'<div class="card">'+bars(me.pct||{})+'</div>'+
    '<div class="card t-'+me.t+'">'+secH('💪',u('strengths'))+list(T.strengths)+secH('👀',u('watch'))+list(T.blind,'no')+'</div>'+
+   nfMe(me.t)+
    '<div class="card">'+secH('🔑',u('my_keys'))+meKeys(me.mp)+'</div>'+
    '<div class="card">'+secH('📤',u('share_code'))+'<p class="small muted">'+u('share_code_d')+'</p><div class="code">'+code+'</div><div class="row"><button class="btn wa sm" data-act="sharecode">'+u('send_wa')+'</button><button class="btn ghost sm" data-act="copy" data-v="'+code+'">'+u('copy')+'</button></div></div>'+
    '<button class="btn block ghost" data-act="startme">'+u('redo')+'</button><p class="foot">'+u('disclaimer')+'</p></div>'; }
@@ -605,7 +667,7 @@ function scrEx(c){ var x=exList(c.rel)[c.i]; if(!x) return scrHome();
   var who= ps.length? '<div class="row" style="flex-wrap:wrap;gap:8px">'+ps.map(function(p){ return '<button class="pill t-'+p.t+(c.k===p.t||(!c.k&&p===ps[0])?' on':'')+'" data-act="exk" data-v="'+p.t+'" style="border:2px solid '+(p.t===k?'var(--t)':'transparent')+';background:var(--ts);padding:6px 12px;border-radius:999px;font-weight:700">'+ico(p.t)+' '+esc(p.n)+'</button>'; }).join('')+'</div>' : '';
   return '<div class="stack fade-up"><div class="exsetup"><span class="eyebrow">'+REL5[c.rel].icon+' '+relName(c.rel)+'</span><h1>'+esc(t(x.t))+'</h1><p class="muted">'+esc(t(x.s))+'</p></div>'+
    '<div class="q-title">'+u('ex_which')+'</div>'+who+mini4('exk',k)+
-   '<div class="card t-'+k+'">'+secH('🎯',u('ex_with').replace('%s',tn(k)))+'<p class="do">'+esc(t(x[k][0]))+'</p>'+sayBox(x[k][1])+'</div>'+
+   '<div class="card t-'+k+'">'+secH('🎯',u('ex_with').replace('%s',tn(k)))+'<p class="do">'+esc(t(x[k][0]))+'</p>'+sayBox(x[k][1])+whyBox(x,k)+'</div>'+
    '<div class="card">'+secH('⛔',u('g_avoid'))+'<p>'+esc(t(x.no))+'</p></div>'+
    (ps.length||c.rel==='friend'?'':'<div class="note">'+u('ex_cta')+'</div><button class="btn block gold" data-act="add" data-v="'+c.rel+'">＋ '+u('add_first')+'</button>')+'</div>'; }
 function scrGuide(c){
@@ -619,10 +681,11 @@ function scrGuide(c){
   var keys= set.length? set.map(function(id){ var pole=p.mp[id]; return '<div class="key"><span class="k">'+u('k_'+id)+'</span><b>'+keyName(id,pole)+'</b>'+sayBox(mpPh5(rel,id,pole)[0])+'</div>'; }).join('')
     : '<p class="small muted">'+u('g_keys_none')+'</p><button class="btn sm ghost" data-act="editp" data-v="'+p.id+'">🔑 '+u('keys')+'</button>';
   var sc=scs.map(function(s,j){ var extra=''; if(set.length){ var id=set[j%set.length], ph=mpPh5(rel,id,p.mp[id]); extra='<p class="small muted">🔑 '+keyName(id,p.mp[id])+'</p>'+sayBox(ph[j%ph.length]); }
-    return '<details class="sc t-'+k+'"><summary><span class="tx"><b>'+esc(t(s.t))+'</b><small>'+esc(t(s.s))+'</small></span><span class="pl">+</span></summary><div class="body"><p class="do">'+esc(t(s[k][0]))+'</p>'+sayBox(s[k][1])+extra+'<p class="warn"><b>⛔</b> '+esc(t(s.no))+'</p></div></details>'; }).join('');
+    return '<details class="sc t-'+k+'"><summary><span class="tx"><b>'+esc(t(s.t))+'</b><small>'+esc(t(s.s))+'</small></span><span class="pl">+</span></summary><div class="body"><p class="do">'+esc(t(s[k][0]))+'</p>'+sayBox(s[k][1])+whyBox(s,k)+extra+'<p class="warn"><b>⛔</b> '+esc(t(s.no))+'</p></div></details>'; }).join('');
   return '<div class="stack fade-up">'+hero+
    '<div class="card t-'+k+'">'+secH('✅',u('g_do'))+list(tk.talk.slice(0,3))+'</div>'+
    '<div class="card">'+secH('⛔',u('g_avoid'))+list(tk.avoid.slice(0,2),'no')+'</div>'+
+   nfRow(k,u('nf_p').replace('%n',esc(p.n)))+'<p class="nf-note">'+u('nf_note')+'</p>'+
    '<div class="card">'+secH('💬',u('g_open'))+sayBox(open5(rel,me,k))+'</div>'+
    (me?'<div class="card t-'+me+'">'+secH('🪞',u('g_you').replace('%s',tn(me)))+'<p>'+esc(t(FLEX[me][k].adapt))+'</p><p class="small muted">'+esc(t(FLEX[me][k].clash))+'</p></div>':'<div class="note">'+u('g_noyou')+' <button class="link" data-act="startme">'+u('cta_btn')+'</button></div>')+
    '<div class="card">'+secH('🔑',u('g_keys'))+keys+'</div>'+
@@ -635,7 +698,9 @@ function scrMore(){
   function row(em,title,sub,right,act,v){ return '<button class="mrow" '+(act?'data-act="'+act+'"':'')+(v?' data-v="'+v+'"':'')+'><span class="em">'+em+'</span><span class="tx"><b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+(right||'')+'</button>'; }
   return '<div class="stack fade-up"><div class="card" style="gap:0">'+
    '<div class="mrow"><span class="em">🌐</span><span class="tx"><b>'+u('set_lang')+'</b></span><span class="lang2"><button class="'+(S.lang==='ar'?'on':'')+'" data-act="lang" data-v="ar">ع</button><button class="'+(S.lang==='fr'?'on':'')+'" data-act="lang" data-v="fr">FR</button></span></div>'+
-   '<div class="mrow"><span class="em">🎨</span><span class="tx"><b>'+u('set_theme')+'</b></span><span class="lang2"><button class="'+(effTheme()!=='dark'?'on':'')+'" data-act="theme" data-v="light">'+u('light')+'</button><button class="'+(effTheme()==='dark'?'on':'')+'" data-act="theme" data-v="dark">'+u('dark')+'</button></span></div>'+
+   '<div class="throw"><div class="row" style="gap:10px"><span class="em" style="font-size:20px">🎨</span><b>'+u('set_theme')+'</b></div><div class="thgrid">'+
+     [['light',u('light'),'linear-gradient(135deg,#fff4e8 50%,#c9972f 50%)'],['dark',u('dark'),'linear-gradient(135deg,#0c1424 50%,#e2b453 50%)'],['red',u('th_red'),'linear-gradient(135deg,#070707 50%,#E50914 50%)'],['yellow',u('th_yel'),'linear-gradient(135deg,#070707 50%,#F5C518 50%)']].map(function(o){ return '<button class="thb'+(effTheme()===o[0]?' on':'')+'" data-act="theme" data-v="'+o[0]+'"><span class="sw" style="background:'+o[2]+'"></span>'+o[1]+'</button>'; }).join('')+
+   '</div></div>'+
    row('🔊',u('set_sound'),u('set_sound_s'),'<span class="sw'+(S.sound?' on':'')+'"></span>','tsound')+
    row('📳',u('set_hap'),u('set_hap_s'),'<span class="sw'+(S.haptic?' on':'')+'"></span>','thap')+
    '</div><div class="card" style="gap:0">'+
@@ -644,7 +709,7 @@ function scrMore(){
    row('📲',u('set_install'),u('set_install_s'),'','')+
    '</div><div class="card" style="gap:0">'+
    (S.confirmDel?'<div class="mrow"><span class="em">🗑️</span><span class="tx"><b>'+u('del_sure')+'</b></span><button class="btn sm" style="background:var(--d)" data-act="delyes">'+u('set_del')+'</button><button class="btn sm ghost" data-act="delno">'+u('back')+'</button></div>':row('🗑️',u('set_del'),u('set_del_s'),'','delask'))+
-   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.3 · 2026-12-02</span></p></div>';
+   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.4 · 2026-12-02</span></p></div>';
 }
 /* invitee */
 function scrInv(){ var I=S.inv, f=esc(I.from||u('person'));
@@ -664,6 +729,7 @@ function sheetHtml(){ var sh=S.sheet; if(!sh) return '';
   if(sh.k==='imp'){ var r=sh.r; inner='<h2>'+u('imp_t')+'</h2><div class="row">'+tag5(r.t)+(r.s?tag5(r.s):'')+'</div><div class="field"><label for="impn">'+u('name_q')+'</label><input id="impn" maxlength="30" placeholder="'+esc(u('name_ph'))+'"></div><h3>'+u('imp_who')+'</h3>'+
     '<div class="seg" style="grid-auto-flow:row;grid-template-columns:1fr 1fr">'+['spouse','team','boss','child'].map(function(rr){ return '<button class="'+(sh.rel===rr?'on':'')+'" data-act="imprel" data-v="'+rr+'">'+REL5[rr].icon+' '+relName(rr)+'</button>'; }).join('')+'</div><button class="btn block gold" data-act="impsave">'+u('save')+'</button>'; }
   if(sh.k==='edit'){ var p=personById(sh.id); inner='<h2>'+esc(p.n)+'</h2><div class="field"><label for="en">'+u('name_q')+'</label><input id="en" maxlength="30" value="'+esc(p.n)+'"></div><h3>'+u('type')+'</h3>'+mini4('etype',p.t)+'<h3>'+u('keys')+'</h3>'+keyEditor(p.mp||{},'ekey')+'<button class="btn block" data-act="esave">'+u('save')+'</button>'; }
+  if(sh.k==='persona'){ inner=personaSheet(sh.t,sh.i); }
   return '<div class="scrim" data-act="closesheet"></div><div class="sheet" role="dialog"><span class="grab"></span>'+inner+'</div>'; }
 
 /* ================= RENDER ================= */
@@ -703,6 +769,65 @@ function startMarquee(){ cancelAnimationFrame(MQ.raf); var el=document.getElemen
     if(!reduce && Date.now()>MQ.hold && !document.hidden){ var half=el.scrollWidth/2; pos+=dt*0.035; if(pos>=half) pos-=half; el.scrollLeft=pos; } else pos=el.scrollLeft;
     MQ.raf=requestAnimationFrame(step); }
   MQ.raf=requestAnimationFrame(step); }
+
+
+function whyBox(x,k){ var w=x&&x.why&&x.why[k]; return w?'<div class="why"><b>💡 '+u('why_t')+'</b><span>'+esc(t(w))+'</span></div>':''; }
+/* ================= PERSONAS (Netflix rows) ================= */
+Object.assign(U5,{
+  nf_me:L('🎬 ناس عندهم نفس الشفرة متاعك','🎬 Ils ont votre code'),
+  nf_p:L('🎬 ناس عندهم نفس شفرة %n','🎬 Ils ont le même code que %n'),
+  nf_others:L('🍿 اكتشف الشفرات الأخرى','🍿 Découvrez les autres codes'),
+  nf_note:L('شخصيات نموذجية من مهن مختلفة، موش أشخاص حقيقيين.','Personnages types de différents métiers, pas des personnes réelles.'),
+  nf_how:L('كيفاش يتصرّف في خدمتو','Comment il agit dans son métier'),
+  nf_code:L('الشفرة','Code'),
+  why_t:L('علاش تنجح الجملة هاذي؟','Pourquoi ça marche ?'),
+  th_red:L('أسود وأحمر','Noir & Rouge'), th_yel:L('أسود وأصفر','Noir & Jaune')
+});
+var PERSO={
+ D:[
+  ['⚽',L('كابتن الفريق','Capitaine d’équipe'),L('نلعبو باش نربحو، موش باش نشاركو.','On joue pour gagner, pas pour participer.'),L('ياخو القرار في الملعب، يفيّق الفريق كي يطيح المستوى، وما يحبش الشرح الطويل.','Il prend les décisions sur le terrain, secoue l’équipe quand le niveau baisse et n’aime pas les longues explications.'),L('رياضة','Sport')],
+  ['💼',L('مدير تجاري','Directeur commercial'),L('الشيفر نعملوه الجمعة هاذي.','Le chiffre, on le fait cette semaine.'),L('يحط أهداف عالية، يقطع بالزربة، ويحب النتائج بالأرقام.','Il fixe des objectifs élevés, tranche vite et veut des résultats chiffrés.'),L('بيزنس','Business')],
+  ['🩺',L('جرّاح في الاستعجالي','Chirurgien urgentiste'),L('ما فماش وقت للنقاش، نتحركو.','Pas le temps de débattre, on agit.'),L('يحافظ على برودة أعصابو تحت الضغط ويعطي أوامر واضحة وقصيرة.','Il garde son sang-froid sous pression et donne des ordres clairs et courts.'),L('صحة','Santé')],
+  ['🏗️',L('شاف شانطي','Chef de chantier'),L('البلانينغ مقدّس.','Le planning, c’est sacré.'),L('ينظّم الفرق، يحلّ المشاكل في بلاصتها، ويطلب احترام الوقت.','Il organise les équipes, règle les imprévus sur-le-champ et exige la ponctualité.'),L('ميدان','Terrain')],
+  ['🚀',L('صاحب مشروع','Entrepreneur'),L('كان حتى حد ما عملها، نعملها أنا.','Si personne ne le fait, je le fais.'),L('يخاطر، يبدا بالزربة، ويتعلّم وهو ماشي.','Il prend des risques, lance vite et apprend en avançant.'),L('مشاريع','Entrepreneuriat')],
+  ['🎖️',L('ضابط','Officier'),L('المهمة قبل كل شي.','La mission d’abord.'),L('يقود بسلطة، ويقدّر الانضباط والنجاعة.','Il commande avec autorité et valorise la discipline et l’efficacité.'),L('قيادة','Commandement')]
+ ],
+ I:[
+  ['🎤',L('منشّط راديو','Animateur radio'),L('يزّي، نعملو الجو!','Allez, on met l’ambiance !'),L('يلفت الانتباه، يرتجل، ويخلق علاقة مع الجمهور في لحظة.','Il capte l’attention, improvise et crée du lien avec le public en un instant.'),L('ميديا','Médias')],
+  ['🛍️',L('كومارسيال ميداني','Commercial terrain'),L('ما نبيعش منتوج، نبني علاقة.','Je ne vends pas un produit, je crée une relation.'),L('يحل الأبواب بابتسامة، يقنع بالحماس، ويحب يقابل ناس جدد كل نهار.','Il ouvre les portes avec le sourire, convainc par l’enthousiasme et adore rencontrer du monde.'),L('بيزنس','Business')],
+  ['🎭',L('ممثّل','Comédien'),L('الركح هو داري.','La scène, c’est ma maison.'),L('يعبّر على مشاعرو، يحب التصفيق، ويكره الروتين.','Il exprime ses émotions, adore les applaudissements et déteste la routine.'),L('فن','Art')],
+  ['📱',L('صانع محتوى','Créateur de contenu'),L('نشاركو ونلهمو!','On partage, on inspire !'),L('عندو برشا أفكار وشبكة كبيرة، ويحتاج الجديد ديما.','Plein d’idées et un grand réseau, il a toujours besoin de nouveauté.'),L('ديجيتال','Digital')],
+  ['🧑‍🏫',L('مكوّن','Formateur'),L('التعلّم لازمو يكون متعة.','Apprendre, ça doit être un plaisir.'),L('يحيي الحصص بالحكايات والضحك، ويخلّي الناس يشاركو.','Il rend les séances vivantes avec des histoires et de l’humour, et fait participer tout le monde.'),L('تعليم','Éducation')],
+  ['🎉',L('منظّم حفلات','Organisateur d’événements'),L('كل ما نكثرو، كل ما نفرحو!','Plus on est nombreux, plus on s’amuse !'),L('يجمع الناس ويحفّزهم، أما ساعات ينسى التفاصيل.','Il fédère et motive les gens, mais oublie parfois les détails.'),L('حفلات','Événementiel')]
+ ],
+ S:[
+  ['👩‍⚕️',L('فرملية','Infirmière'),L('خوذ وقتك، أنا هنا.','Prends ton temps, je suis là.'),L('تسمع، تطمّن، وتبقى وفية لفريقها ولمرضاها.','Elle écoute, rassure et reste fidèle à son équipe et à ses patients.'),L('صحة','Santé')],
+  ['🧸',L('معلّمة روضة','Institutrice maternelle'),L('بالشوية، نوصلو مع بعضنا.','Doucement, on y arrive ensemble.'),L('صبورة، تحب النظام والعادات، وتخلق جو آمن للصغار.','Patiente, elle aime les routines et crée un climat rassurant pour les petits.'),L('تعليم','Éducation')],
+  ['🥅',L('حارس مرمى','Gardien de but'),L('نشد الدفاع، مهما صار.','Je tiens la défense, quoi qu’il arrive.'),L('يتعوّل عليه، ثابت وهادي تحت الضغط، ركيزة ساكتة للفريق.','Fiable, constant et calme sous pression : le pilier discret de l’équipe.'),L('رياضة','Sport')],
+  ['🤝',L('مسؤول موارد بشرية','Responsable RH'),L('كل واحد يستاهل اللي يتسمع.','Chacun mérite d’être écouté.'),L('يهدّي المشاكل، يقلّب على التفاهم، وما يحبش التغيير المفاجئ.','Il apaise les conflits, cherche l’harmonie et n’aime pas les changements brusques.'),L('بيزنس','Business')],
+  ['🌾',L('فلاح','Agriculteur'),L('كل شي في وقتو.','Chaque chose en son temps.'),L('صبور ومنتظم، متعلّق بعاداتو وبأرضو.','Patient et régulier, attaché à ses habitudes et à sa terre.'),L('فلاحة','Agriculture')],
+  ['🙋',L('متطوّع في جمعية','Bénévole associatif'),L('نعاون بيدي.','Je donne un coup de main.'),L('يعاون بلا ما يستنّى مقابل، وفي، ويخدم في الظل.','Il aide sans rien attendre en retour, loyal, il travaille dans l’ombre.'),L('جمعيات','Associatif')]
+ ],
+ C:[
+  ['🔬',L('باحث','Chercheur'),L('المعطيات قبل، والرأي بعد.','Les données d’abord, l’avis ensuite.'),L('يتثبّت في كل شي، يسال برشا، ويكره التقريب.','Il vérifie tout, pose beaucoup de questions et déteste l’approximation.'),L('علوم','Sciences')],
+  ['📊',L('محاسب','Comptable'),L('رقم غالط، وكل شي يطيح.','Un chiffre faux, et tout s’écroule.'),L('دقيق ومنظّم، يخدم بالقواعد، وما يحبش الفوضى.','Précis et organisé, il suit les règles et n’aime pas le désordre.'),L('مالية','Finance')],
+  ['✈️',L('طيّار','Pilote de ligne'),L('الشيك ليست، بلا استثناء.','La checklist, sans exception.'),L('يتبّع الإجراءات حرف بحرف، ويحسب حساب المخاطر قبل ما تصير.','Il suit les procédures à la lettre et anticipe les risques.'),L('طيران','Aviation')],
+  ['💻',L('مطوّر برمجيات','Développeur'),L('تخدم؟ لازمها تخدم باهي.','Ça marche ? Il faut que ça marche bien.'),L('منطقي ومنهجي، يفضّل يكتب على اللي يقعد في الاجتماعات.','Logique et méthodique, il préfère écrire plutôt qu’enchaîner les réunions.'),L('تكنولوجيا','Tech')],
+  ['⚖️',L('محامي','Avocat'),L('كل كلمة تتحسب.','Chaque mot compte.'),L('يحضّر ملفاتو بالتفصيل، ويدافع بالحجج والأدلة.','Il prépare ses dossiers dans le détail et argumente avec des preuves.'),L('قانون','Droit')],
+  ['♟️',L('لاعب شطرنج','Joueur d’échecs'),L('نخمّم ثلاثة حركات للقدّام.','Je pense trois coups à l’avance.'),L('يحلّل، يحافظ على هدوءو، وياخو وقتو قبل ما يقرّر.','Il analyse, garde son calme et prend son temps avant de décider.'),L('ذكاء','Stratégie')]
+ ]
+};
+function posterHtml(k,i){ var x=PERSO[k][i];
+  return '<button class="pst t-'+k+'" data-act="persona" data-v="'+k+':'+i+'" dir="'+(S.lang==='fr'?'ltr':'rtl')+'"><span class="bg"></span><span class="lg">'+ico(k)+'</span><span class="em">'+x[0]+'</span><span class="cap"><b>'+esc(t(x[1]))+'</b><small>'+esc(t(x[4]))+'</small></span></button>'; }
+function nfRow(k,title){ return '<div class="nf t-'+k+'"><div class="nf-h"><span>'+title+'</span></div><div class="nfrow" dir="'+(S.lang==='fr'?'ltr':'rtl')+'">'+PERSO[k].map(function(_,i){ return posterHtml(k,i); }).join('')+'</div></div>'; }
+function nfRowTyped(k){ return '<div class="nf t-'+k+'"><div class="nf-h"><span class="ic">'+ico(k)+'</span><span>'+tn(k)+'</span></div><div class="nfrow" dir="'+(S.lang==='fr'?'ltr':'rtl')+'">'+PERSO[k].map(function(_,i){ return posterHtml(k,i); }).join('')+'</div></div>'; }
+function nfMe(k){ return nfRow(k,u('nf_me'))+'<p class="nf-note">'+u('nf_note')+'</p>'+
+  '<h2 style="margin-top:8px">'+u('nf_others')+'</h2>'+['D','I','S','C'].filter(function(x){ return x!==k; }).map(nfRowTyped).join(''); }
+function personaSheet(k,i){ var x=PERSO[k][i];
+  return '<div class="pshead t-'+k+'"><span class="em">'+x[0]+'</span><div><span class="tg">'+esc(t(x[4]))+' · '+tn(k)+'</span><h2>'+esc(t(x[1]))+'</h2></div></div>'+
+   '<p class="psq t-'+k+'">«'+esc(t(x[2]))+'»</p>'+
+   '<div class="card t-'+k+'" style="box-shadow:none;background:var(--chip)">'+secH('🎯',u('nf_how'))+'<p>'+esc(t(x[3]))+'</p></div>'+
+   '<p class="nf-note" style="margin:0">'+u('nf_note')+'</p>'; }
 
 /* ================= ACTIONS ================= */
 function openWorkRel(){ return S.people.some(function(p){return p.rel==='boss'}) && !S.people.some(function(p){return p.rel==='team'}) ? 'boss' : 'team'; }
@@ -751,6 +876,7 @@ document.addEventListener('click',function(e){
     case 'impsave': { var sh2=S.sheet, nm=(document.getElementById('impn').value||sh2.nm||'').trim()||t(REL5[sh2.rel].name);
       var ip={id:rid(),n:nm,rel:sh2.rel,t:sh2.r.t,mp:sh2.r.mp,src:'test'}; S.people.push(ip); save(); fb('ok'); S.sheet=null; S.stack=[{s:'home'},{s:'door',rel:ip.rel},{s:'guide',id:ip.id}]; S.dir='fwd'; render(); toast(u('imp_done')); return; }
     case 'closesheet': S.sheet=null; break;
+    case 'persona': { var pv=v.split(':'); S.sheet={k:'persona',t:pv[0],i:+pv[1]}; fb('sel'); break; }
     case 'guide': go('guide',{id:v}); return;
     case 'ex': { var ev=v.split(':'); go('ex',{rel:ev[0],i:+ev[1]}); return; }
     case 'exk': c.k=v; fb('sel'); break;
