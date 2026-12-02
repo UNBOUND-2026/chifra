@@ -200,9 +200,9 @@ function learnCount(){ var d=learnSt().done; return LEARN.filter(function(m){ re
 function lu(k){ return t(LEARN_UI[k]); }
 
 function scrLearn(c){
-  var tab=c.tab||'path', h='<div class="stack fade-up"><div class="cta lrn-hero"><h2>📒 '+lu('title')+'</h2><p>'+lu('sub')+'</p>'+
+  var tab=c.tab||'path', h='<div class="stack fade-up"><div class="cta lrn-hero">'+(S.me?'<span class="lrn-av avbox t-'+S.me.t+'">'+myAv()+'</span>':'')+'<h2>📒 '+lu('title')+'</h2><p>'+lu('sub')+'</p>'+
     '<div class="lbar"><i style="width:'+Math.round(learnCount()/LEARN.length*100)+'%"></i></div><span class="small" dir="ltr">'+learnCount()+' / '+LEARN.length+'</span></div>'+
-    '<div class="seg"><button class="'+(tab==='path'?'on':'')+'" data-act="ltab" data-v="path">🧭 '+lu('path')+'</button><button class="'+(tab==='enc'?'on':'')+'" data-act="ltab" data-v="enc">📚 '+lu('enc')+'</button></div>';
+    (tab==='path'?coachLearn():'')+'<div class="seg"><button class="'+(tab==='path'?'on':'')+'" data-act="ltab" data-v="path">🧭 '+lu('path')+'</button><button class="'+(tab==='enc'?'on':'')+'" data-act="ltab" data-v="enc">📚 '+lu('enc')+'</button></div>';
   if(tab==='path'){
     var d=learnSt().done;
     h+=LEARN.map(function(m,i){ var open=modOpen(i), done=d[m.id]!==undefined;

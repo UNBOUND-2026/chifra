@@ -69,6 +69,6 @@ function scrRead(){
   return '<div class="stack fade-up"><div class="card">'+secH('⚡',t6('read_q1'))+'<p>'+t6('read_fast')+'</p><p>'+t6('read_slow')+'</p></div>'+
    '<div class="card">'+secH('🎯',t6('read_q2'))+'<p>'+t6('read_task')+'</p><p>'+t6('read_ppl')+'</p></div>'+
    '<div class="note">'+t6('read_mix')+'</div>'+
-   ['D','I','S','C'].map(function(k){ return '<div class="card t-'+k+'"><div class="sec-h"><span class="em">'+ico(k)+'</span>'+tn(k)+'</div><p class="small muted">'+t6('read_sig')+'</p>'+list(CUES[k])+'</div>'; }).join('')+
+   ['D','I','S','C'].map(function(k){ return '<div class="card t-'+k+'"><div class="sec-h"><span class="em avbox" style="width:52px;height:52px;border-radius:16px">'+avatar(k)+'</span>'+tn(k)+'</div><p class="small muted">'+t6('read_sig')+'</p>'+list(CUES[k])+'</div>'; }).join('')+
    '<p class="small muted">'+t6('read_go')+'</p></div>';
 }
