@@ -104,8 +104,8 @@ function coachPool(){ var T=TYPES[S.me.t], P=[];
   T.strengths.forEach(function(x){ P.push(t(CT.str).replace('%x',esc(t(x)))); });
   T.blind.forEach(function(x){ P.push(t(CT.bl).replace('%x',esc(t(x)))); });
   (S.people||[]).forEach(function(p){ if(p.t&&FLEX[S.me.t]&&FLEX[S.me.t][p.t]) P.push(t(CT.with).replace('%n','<b>'+esc(p.n)+'</b>').replace('%x',esc(t(FLEX[S.me.t][p.t].adapt)))); });
-  TIPS.forEach(function(x){ P.push(esc(x)); });
-  ENC.forEach(function(f){ P.push('📒 <b>'+t(CT.fiche)+' : '+t(f.t)+'</b><br>'+esc(t(f.def))+' <button class="clink" data-act="fiche" data-v="'+f.id+'">'+t(CT.open)+' →</button>'); });
+  TIPS.forEach(function(x){ P.push(esc(tr(x))); });
+  ENC.forEach(function(f){ P.push('📒 <b>'+t(CT.fiche)+(S.lang==='fr'?' : ':': ')+t(f.t)+'</b><br>'+esc(t(f.def))+' <button class="clink" data-act="fiche" data-v="'+f.id+'">'+t(CT.open)+' →</button>'); });
   return P; }
 function coachHome(){ if(!S.me) return '';
   if(!S.sex) return '<div class="card coachpick t-'+S.me.t+'"><b>'+t(CO.pick)+'</b><small class="muted">'+t(CO.pick_d)+'</small><div class="cprow"><button data-act="setsex" data-v="m"><span class="avbox">'+avatar(S.me.t,'m')+'</span>'+t(CO.man)+'</button><button data-act="setsex" data-v="f"><span class="avbox">'+avatar(S.me.t,'f')+'</span>'+t(CO.woman)+'</button></div></div>';
