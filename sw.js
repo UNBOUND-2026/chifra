@@ -1,5 +1,5 @@
 /* offline cache; the version changes on every build so phones pick up updates */
-var V='shifra-43e2c81c07';
+var V='shifra-1d2533b594';
 var FILES=["./", "index.html", "classic.html", "manifest.webmanifest", "poppins.css", "bank.js", "bank2.js", "content.js", "content2.js", "content3.js", "content5.js", "content6.js", "content7.js", "content8.js", "why1.js", "why2.js", "why3.js", "why4.js", "content9.js", "content10.js", "tools6.js", "content11.js", "content12.js", "content13.js", "avatars.js", "content14.js", "content15.js", "content16.js", "fonts.css", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "fonts/poppins-400-latin-ext.woff2", "fonts/poppins-400-latin.woff2", "fonts/poppins-600-latin-ext.woff2", "fonts/poppins-600-latin.woff2", "fonts/poppins-700-latin-ext.woff2", "fonts/poppins-700-latin.woff2"];
 self.addEventListener('install',function(e){ e.waitUntil(caches.open(V).then(function(c){return c.addAll(FILES.map(function(f){ return new Request(f,{cache:'reload'}); }))}).then(function(){return self.skipWaiting()})); });
 self.addEventListener('activate',function(e){ e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==V}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()})); });
