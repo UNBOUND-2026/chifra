@@ -722,7 +722,7 @@ function decCode(str){ var x=String(str||'').toLowerCase().replace(/[^a-z0-9]/g,
   var p=x[2].toUpperCase(), sc=x[3].toUpperCase(); if(!TYPES[p] || 'atkr'.indexOf(x[1])<0) return null;
   var mp={}; MPS.forEach(function(m,i){ var ch=x[5+i]; if(KEYS5.indexOf(m.id)<0) return; if(ch==='a'||ch==='b') mp[m.id]=ch; else if(ch==='m') mp[m.id]='mix'; });
   return {t:p, s:TYPES[sc]?sc:null, mp:mp}; }
-function baseUrl(){ var ok=/^https?:$/.test(location.protocol) && !/claude|anthropic/.test(location.hostname); return ok ? location.href.split('#')[0] : 'https://unbound-2026.github.io/chifra/'; }
+function baseUrl(){ var ok=/^https?:$/.test(location.protocol) && !/claude|anthropic/.test(location.hostname); return ok ? location.href.split('#')[0] : 'https://codehumain.pages.dev/'; }
 
 /* ================= QUIZ ENGINE ================= */
 /* each new take: zero question in common with the previous take; among the rest, never-seen questions first (pool: 51 DISC, 18 key items) */
