@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="شفرة الناس">
+<meta name="apple-mobile-web-app-title" content="Code Humain">
 <title>شفرة الناس</title>
 <link rel="stylesheet" href="poppins.css">
 <link rel="stylesheet" href="fonts.css?v=524">
@@ -564,11 +564,12 @@ body::after{width:65vmax;height:65vmax;bottom:-25vmax;inset-inline-end:-25vmax;b
 <script src="content14.js?v=524"></script>
 <script src="content15.js?v=524"></script>
 <script src="content16.js?v=524"></script>
+<script src="install.js?v=525"></script>
 <script>
 /* ================= STRINGS ================= */
 var U5 = {
   brand:L('شفرة الناس','Code Humain'), back:L('رجوع','Retour'), more:L('المزيد','Plus'), me:L('شفرتي','Mon code'),
-  gate_t:L('مرحبا بيك','Bienvenue'), gate_d:L('التطبيق هذا للمشاركين في الورشة. اكتب الكود اللي عطاهولك المكوّن.','Saisissez le code reçu sur WhatsApp après votre achat, ou celui de votre formateur.'), gate_free:L('ما عندكش كود؟ اعمل التست المجاني','Pas encore de code ? Faites le test gratuit →'),
+  gate_t:L('مرحبا بيك','Bienvenue'), gate_d:L('التطبيق هذا للمشاركين في الورشة. اكتب الكود اللي عطاهولك المكوّن.','Saisissez le code reçu sur WhatsApp après votre achat, ou celui de votre formateur.'), gate_inst:L('حطها على التليفون','📲 Installer l’app sur mon téléphone'), gate_free:L('ما عندكش كود؟ اعمل التست المجاني','Pas encore de code ? Faites le test gratuit →'),
   gate_ph:L('الكود','Code'), gate_go:L('ادخل','Entrer'), gate_err:L('الكود موش صحيح.','Code incorrect.'),
   onb_t:L('افهمو باش تتفاهمو','Comprendre pour mieux s’entendre'), onb_d:L('في 5 دقايق تاخذ شنوة تقول وكيفاش تقولها، للشخص اللي يهمك.','En 5 minutes, sachez quoi dire et comment, à la personne qui compte.'),
   onb1:L('اعرف شفرتك','Découvrez votre code'), onb1s:L('15 سؤال بضغطة وحدة · 4 دقايق','15 questions, un tap chacune · 4 min'),
@@ -769,7 +770,7 @@ function effTheme(){ if(S.theme) return S.theme; try{ return matchMedia('(prefer
 function scrGate(){
   return '<div class="gate fade-up"><div style="display:grid;place-items:center">'+logo(64)+'</div><h1>'+u('gate_t')+'</h1><p class="muted">'+u('gate_d')+'</p>'+
    '<div class="field"><input id="gcode" placeholder="'+esc(u('gate_ph'))+'" autocomplete="off" style="text-align:center;text-transform:uppercase;font-family:Poppins,sans-serif;letter-spacing:2px"></div><div class="err" id="gerr"></div>'+
-   '<button class="btn block" data-act="unlock">'+u('gate_go')+'</button><a class="btn block ghost" href="test/" style="text-decoration:none">'+u('gate_free')+'</a><p class="foot">'+u('disclaimer')+'</p></div>';
+   '<button class="btn block" data-act="unlock">'+u('gate_go')+'</button>'+(window.chIsStandalone&&chIsStandalone()?'':'<button class="btn block ghost" data-act="install">'+u('gate_inst')+'</button>')+'<a class="btn block ghost" href="test/" style="text-decoration:none">'+u('gate_free')+'</a><p class="foot">'+u('disclaimer')+'</p></div>';
 }
 function scrOnb(){
   return '<div class="stack fade-up" style="padding-top:10px"><div class="cta"><h1>'+u('onb_t')+'</h1><p>'+u('onb_d')+'</p></div><div class="steps">'+
@@ -903,10 +904,10 @@ function scrMore(){
    row('🔑',u('set_code'),'','','codefor','')+
    row('📒',lu('row'),lu('row_s'),svg('arr','flipx'),'learn','')+
    row('🔎',t6('read_row'),t6('read_sub'),svg('arr','flipx'),'go','read')+
-   row('📲',u('set_install'),u('set_install_s'),'','')+
+   row('📲',u('set_install'),u('set_install_s'),'','install')+
    '</div><div class="card" style="gap:0">'+
    (S.confirmDel?'<div class="mrow"><span class="em">🗑️</span><span class="tx"><b>'+u('del_sure')+'</b></span><button class="btn sm" style="background:var(--d)" data-act="delyes">'+u('set_del')+'</button><button class="btn sm ghost" data-act="delno">'+u('back')+'</button></div>':row('🗑️',u('set_del'),u('set_del_s'),'','delask'))+
-   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.24 · 2026-12-05</span></p></div>';
+   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.25 · 2026-12-05</span></p></div>';
 }
 /* invitee */
 function scrInv(){ var I=S.inv, f=esc(I.from||u('person'));
@@ -1056,6 +1057,7 @@ document.addEventListener('click',function(e){
         if(S.pendingCode){ var pc=S.pendingCode; S.pendingCode=null; render(); processCode(pc); return; } }
       else { document.getElementById('gerr').textContent=u('gate_err'); if(navigator.vibrate&&S.haptic) try{navigator.vibrate([30,40,30])}catch(x){} return; } break; }
     case 'tounlock': S.inv=null; S.stack=[{s:'home'}]; break;
+    case 'install': if(window.chInstall) chInstall(S.lang); return;
     case 'lock': S.unlocked=false; store.set('unlocked',false); S.stack=[{s:'home'}]; break;
     case 'onbgo': S.onboarded=true; store.set('onboarded',true); if(!S.me){ startQuiz('me',{next:null}); return; } break;
     case 'go': go(v); return;
