@@ -655,7 +655,7 @@ function save(){ store.set('me',S.me); store.set('people',S.people); }
 function cur(){ return S.stack[S.stack.length-1]; }
 function go(s,p){ var o=p||{}; o.s=s; S.stack.push(o); S.dir='fwd'; S.sheet=null; render(); window.scrollTo(0,0); }
 function replace(s,p){ var o=p||{}; o.s=s; S.stack[S.stack.length-1]=o; S.dir='fwd'; render(); window.scrollTo(0,0); }
-function back(){ if(S.q && S.q.i>0 && cur().s==='quiz'){ S.q.i--; S.q.ans.length=S.q.i; S.dir='back'; render(); return; }
+function back(){ if(S.q && S.q.i>(S.q.pre||0) && cur().s==='quiz'){ S.q.i--; S.q.ans.length=S.q.i; S.dir='back'; render(); return; }
   if(S.stack.length>1) S.stack.pop(); else S.stack=[{s:'home'}]; S.dir='back'; S.sheet=null; render(); window.scrollTo(0,0); }
 function home(){ S.stack=[{s:'home'}]; S.dir='back'; render(); window.scrollTo(0,0); }
 
@@ -737,8 +737,30 @@ function buildMe(){ var seen=store.get('seenq')||[], last=store.get('lastq')||[]
   var d=shuffle(all).map(function(q){ return {type:'pick', q:q.q, o:shuffle(q.o), hint:'me_hint'}; });
   var k=shuffle(keys).map(function(x){ return {type:'ab', id:x[0], q:x[1][0], a:x[1][1], b:x[1][2]}; });
   var out=[]; d.forEach(function(q,i){ out.push(q); if(i%3===2 && k.length) out.push(k.shift()); }); return out.concat(k); }
+/* v5.26: the free test (test/, same site) leaves its 12 answers in localStorage (ch_t_ans, ch_t_ansq). On the first "me" test they are kept,
+   and only the context items (3 family, 3 personal, 2 work) + the 6 key items are asked. */
+var PRE_U={ done:L('','✅ Tes %n réponses du test gratuit sont déjà enregistrées.'), rest:L('','Encore %m questions : %d pour préciser ton profil (famille, amis, travail), puis %k pour tes 3 clés cachées.') };
+function preAnswers(){ if(S.me || store.get('pre_used',false)) return null;
+  try{ var a=JSON.parse(localStorage.getItem('ch_t_ans')||'null'), qs=JSON.parse(localStorage.getItem('ch_t_ansq')||'null'); }catch(e){ return null; }
+  if(!a || !a.length) return null; var out=[];
+  a.forEach(function(k,i){ if('DISC'.indexOf(k)<0||k.length!==1) return; var item=null;
+    if(qs&&qs[i]) item=DISC_GEN.filter(function(q){ return q.q.fr===qs[i]; })[0]; else item=DISC_GEN[i];
+    if(item) out.push({it:{type:'pick', q:item.q, o:item.o, hint:'me_hint', pre:true}, k:k}); });
+  return out.length>=8?out:null; }
+function buildMePre(pre){ var seen=store.get('seenq')||[], last=store.get('lastq')||[];
+  var f=pickFresh(DISC_CTX.family,3,seen,last), pe=pickFresh(DISC_CTX.personal,3,seen,last), pr=pickFresh(DISC_CTX.pro,2,seen,last);
+  var keys=[]; ['dir','scope','ref'].forEach(function(id){ pickFresh(MP_BANK[id].map(function(x){ return {q:x[0], x:x}; }),2,seen,last).forEach(function(o){ keys.push([id,o.x]); }); });
+  var all=f.concat(pe,pr), used=pre.map(function(p){ return p.it.q.fr; }).concat(all.map(function(q){ return q.q.fr; }), keys.map(function(x){ return x[1][0].fr; }));
+  store.set('seenq',seen.concat(used)); store.set('lastq',used);
+  var d=shuffle(all).map(function(q){ return {type:'pick', q:q.q, o:shuffle(q.o), hint:'me_hint'}; });
+  var k=shuffle(keys).map(function(x){ return {type:'ab', id:x[0], q:x[1][0], a:x[1][1], b:x[1][2]}; });
+  var out=[]; d.forEach(function(q,i){ out.push(q); if(i%2===1 && k.length) out.push(k.shift()); }); return {items:out.concat(k), nd:d.length, nk:keys.length}; }
 function buildObs(rel){ var src=rel==='child'?OBS_CHILD:OBS_ADULT; return src.map(function(q){ return {type:'pick', k:q.k, q:q.q, o:q.o.concat([['x',U5.dk]]), hint:'obs_hint'}; }); }
-function startQuiz(kind,ctx){ S.q={kind:kind, ctx:ctx||{}, items:kind==='obs'?buildObs(ctx.rel):kind==='work'?buildWork():buildMe(), i:0, ans:[], lock:false}; go('quiz'); }
+function startQuiz(kind,ctx){ var pre=kind==='me'?preAnswers():null;
+  if(pre){ var m=buildMePre(pre); S.q={kind:kind, ctx:ctx||{}, items:pre.map(function(p){ return p.it; }).concat(m.items), i:pre.length, pre:pre.length, nd:m.nd, nk:m.nk, ans:pre.map(function(p){ return p.k; }), lock:false};
+    try{ var g=JSON.parse(localStorage.getItem('ch_t_g')||'null'); if(!S.sex&&(g==='m'||g==='f')){ S.sex=g; store.set('sex',g); } }catch(e){}
+    go('quiz'); return; }
+  S.q={kind:kind, ctx:ctx||{}, items:kind==='obs'?buildObs(ctx.rel):kind==='work'?buildWork():buildMe(), i:0, ans:[], lock:false}; go('quiz'); }
 function scoreMe(Q){ var c={D:0,I:0,S:0,C:0}, n=0, mk={};
   Q.items.forEach(function(it,i){ var a=Q.ans[i]; if(it.type==='pick'){ c[a]++; n++; } else { mk[it.id]=(mk[it.id]||0)+(+a); } });
   var order=['D','I','S','C'].sort(function(x,y){ return c[y]-c[x] || (Math.random()-.5); });
@@ -759,7 +781,7 @@ function finishQuiz(){ var Q=S.q; S.q=null;
     else { upsert(p); save(); S.stack.pop(); replace('picktype',{id:p.id}); }
     return; }
   if(Q.kind==='work'){ var wr=scoreMe(Q); S.work={t:wr.t,pct:wr.pct,date:wr.date}; store.set('work',S.work); fb('ok'); S.stack.pop(); replace('me'); return; }
-  S.me=scoreMe(Q); save(); fb('ok'); S.stack.pop();
+  S.me=scoreMe(Q); if(Q.pre) store.set('pre_used',true); save(); fb('ok'); S.stack.pop();
   if(Q.kind==='inv') replace('invres'); else replace('reveal',{next:Q.ctx.next||null});
 }
 function upsert(p){ var i=S.people.findIndex(function(x){ return x.id===p.id; }); if(i<0) S.people.push(p); else S.people[i]=p; }
@@ -815,7 +837,8 @@ function scrQuiz(){
   } else {
     body='<div class="qtext">'+esc(t(it.q))+'</div><p class="qhint">'+u(it.hint)+'</p><div class="opts">'+it.o.map(function(o){ return '<button class="opt'+(o[0]==='x'?' x':'')+'" data-act="ans" data-v="'+o[0]+'">'+(o[0]==='x'?'':'<span class="rad"></span>')+'<span>'+esc(t(o[1]))+'</span></button>'; }).join('')+'</div>';
   }
-  return '<div class="qwrap"><div class="prog"><div class="bar"><i style="width:'+(Q.i/n*100)+'%"></i></div><span class="count">'+(Q.i+1)+' / '+n+'</span></div>'+body+'</div>';
+  var preb=(Q.pre&&Q.i===Q.pre)?'<div class="card" style="gap:4px;padding:14px 16px"><b>'+t(PRE_U.done).replace('%n',Q.pre)+'</b><span class="small muted">'+t(PRE_U.rest).replace('%m',n-Q.pre).replace('%d',Q.nd).replace('%k',Q.nk)+'</span></div>':'';
+  return '<div class="qwrap">'+preb+'<div class="prog"><div class="bar"><i style="width:'+(Q.i/n*100)+'%"></i></div><span class="count">'+(Q.i+1)+' / '+n+'</span></div>'+body+'</div>';
 }
 function burst(){ var h=''; for(var i=0;i<14;i++) h+='<i style="--a:'+(i*360/14)+'deg;animation-delay:'+(i%3*0.04)+'s"></i>'; return '<div class="burst">'+h+'</div>'; }
 function bars(pct){ return '<div class="bars">'+['D','I','S','C'].map(function(k){ return '<div class="brow t-'+k+'"><span>'+tn(k)+'</span><span class="tr"><i style="width:'+(pct[k]||0)+'%"></i></span><span class="n">'+(pct[k]||0)+'%</span></div>'; }).join('')+'</div>'; }
@@ -907,7 +930,7 @@ function scrMore(){
    row('📲',u('set_install'),u('set_install_s'),'','install')+
    '</div><div class="card" style="gap:0">'+
    (S.confirmDel?'<div class="mrow"><span class="em">🗑️</span><span class="tx"><b>'+u('del_sure')+'</b></span><button class="btn sm" style="background:var(--d)" data-act="delyes">'+u('set_del')+'</button><button class="btn sm ghost" data-act="delno">'+u('back')+'</button></div>':row('🗑️',u('set_del'),u('set_del_s'),'','delask'))+
-   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.25 · 2026-12-05</span></p></div>';
+   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.26 · 2026-12-05</span></p></div>';
 }
 /* invitee */
 function scrInv(){ var I=S.inv, f=esc(I.from||u('person'));

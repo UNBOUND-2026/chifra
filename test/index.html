@@ -179,7 +179,7 @@ var U = {
  p1:['Écris-nous sur WhatsApp : on t’envoie le moyen de paiement (D17 ou virement).','Message us on WhatsApp: we send you the payment details (D17 or bank transfer).'],
  p2:['Paie %p et envoie la capture du paiement dans la même conversation.','Pay %p and send a screenshot of the payment in the same chat.'],
  p3:['Tu reçois ton code personnel, puis tu installes l’app.','You receive your personal code, then install the app.'],
- p3b:['Le guide détecte ton téléphone et te montre où toucher.','The guide detects your phone and shows you where to tap.'], inst:['📲 Installer l’app','📲 Install the app'],
+ p3b:['Le guide détecte ton téléphone et te montre où toucher.','The guide detects your phone and shows you where to tap.'], inst:['📲 Installer l’app','📲 Install the app'], keep:['💾 Tes 12 réponses sont gardées : installe l’app sur ce même téléphone et tu n’auras que la suite du test à faire.','💾 Your 12 answers are kept: install the app on this same phone and you’ll only do the rest of the test.'],
  rib:['Virement (RIB)','Transfer (RIB)'], copy:['Copier','Copy'], copied:['Copié ✓','Copied ✓'],
  wa:['Écrire sur WhatsApp','Message on WhatsApp'],
  wa_msg:['Bonjour ! Je veux débloquer Code Humain (%p). Mon profil au test : %x. Comment je paie ?','Hello! I want to unlock Human Code (%p). My test profile: %x. How do I pay?'],
@@ -277,7 +277,7 @@ function sheetPay(){
   return '<div class="veil" data-act="close"><div class="sheet" data-stop="1"><div class="grab"></div><h2>'+u('p_h')+'</h2>'+
    '<div class="step"><span class="no">1</span><div><b>'+u('p1')+'</b><a class="btn wa" style="margin-top:8px" target="_blank" rel="noopener" href="'+wa+'">💬 '+u('wa')+'</a></div></div>'+
    '<div class="step"><span class="no">2</span><div><b>'+u('p2').replace('%p',price())+'</b></div></div>'+
-   '<div class="step"><span class="no">3</span><div><b>'+u('p3')+'</b><p class="muted small" style="margin-top:4px">'+u('p3b')+'</p><a class="btn hot" style="margin-top:8px" href="'+CFG.app+'#install">'+u('inst')+'</a><a class="btn ghost" style="margin-top:8px" href="'+CFG.app+'">'+u('have')+'</a></div></div>'+
+   '<div class="step"><span class="no">3</span><div><b>'+u('p3')+'</b><p class="muted small" style="margin-top:4px">'+u('p3b')+'</p><p class="small" style="margin-top:6px;font-weight:600">'+u('keep')+'</p><a class="btn hot" style="margin-top:8px" href="'+CFG.app+'#install">'+u('inst')+'</a><a class="btn ghost" style="margin-top:8px" href="'+CFG.app+'">'+u('have')+'</a></div></div>'+
    '<button class="btn ghost" data-act="close">'+u('close')+'</button></div></div>'; }
 
 function toast(t){ var d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.appendChild(d); setTimeout(function(){ d.remove(); },1600); }
@@ -301,7 +301,7 @@ document.addEventListener('click',function(e){
   var act=b.dataset.act;
   if(act==='start'){ S.g=b.dataset.g; ls('g',S.g); S.ans=[]; S.order=null; vib(); go('q'); }
   else if(act==='ans'){ b.classList.add('on'); vib(); S.ans.push(b.dataset.k); setTimeout(function(){
-      if(S.ans.length>=D.q.length){ ls('ans',S.ans); go('anal'); setTimeout(function(){ go('result'); },1800); } else go('q'); },180); }
+      if(S.ans.length>=D.q.length){ ls('ans',S.ans); ls('ansq',D.q.map(function(q){ return q.q[0]; })); go('anal'); setTimeout(function(){ go('result'); },1800); } else go('q'); },180); }
   else if(act==='qback'){ S.ans.pop(); go('q'); }
   else if(act==='redo'){ S.ans=[]; ls('ans',[]); S.order=null; go('intro'); }
   else if(act==='pay'){ S.sheet=true; render(); }
