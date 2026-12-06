@@ -79,8 +79,8 @@ function coachLearn(){ var n=learnCount(); return coach(n===0?t(CO.lrn0):n>=LEAR
 function sexSeg(act,val){ return '<div class="seg">'+[['m','👨 '+t(CO.man)],['f','👩 '+t(CO.woman)]].map(function(o){ return '<button class="'+(val===o[0]?'on':'')+'" data-act="'+act+'" data-v="'+o[0]+'">'+o[1]+'</button>'; }).join('')+'</div>'; }
 /* the two-colour «toi / l'autre» card */
 function duoCard(me,p){
-  function side(k,lab,cls,g){ var T=TYPES[k]; return '<div class="duo-s t-'+k+' '+cls+'"><div class="duo-av">'+avatar(k,g)+'</div><span class="duo-lab">'+lab+'</span><b class="duo-tn">'+(cls==='a'?tnMe(k):tn(k))+'</b><ul>'+T.strengths.slice(0,3).map(function(x){ return '<li>'+esc(t(x))+'</li>'; }).join('')+'</ul></div>'; }
-  return '<div class="duo">'+side(me,u('you'),'a',S.sex)+side(p.t,esc(p.n),'b',p.g)+'</div>';
+  function side(k,lab,cls,g,av){ var T=TYPES[k]; return '<div class="duo-s t-'+k+' '+cls+'"><div class="duo-av">'+(av||avatar(k,g))+'</div><span class="duo-lab">'+lab+'</span><b class="duo-tn">'+(cls==='a'?tnMe(k):tn(k))+'</b><ul>'+T.strengths.slice(0,3).map(function(x){ return '<li>'+esc(t(x))+'</li>'; }).join('')+'</ul></div>'; }
+  return '<div class="duo">'+side(me,u('you'),'a',S.sex)+side(p.t,esc(p.n),'b',p.g,pAv(p))+'</div>';
 }
 /* touch: wave + greeting bubble; never blocks the tap underneath */
 document.addEventListener('pointerdown',function(e){ var a=e.target.closest&&e.target.closest('.av'); if(!a) return;
