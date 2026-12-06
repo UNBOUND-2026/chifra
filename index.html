@@ -564,6 +564,7 @@ body::after{width:65vmax;height:65vmax;bottom:-25vmax;inset-inline-end:-25vmax;b
 <script src="content14.js?v=524"></script>
 <script src="content15.js?v=524"></script>
 <script src="content16.js?v=524"></script>
+<script src="gender.js?v=528"></script>
 <script src="install.js?v=525"></script>
 <script>
 /* ================= STRINGS ================= */
@@ -634,7 +635,7 @@ var ACCESS = ['32621250'];
 var LIC_SALT='chifra-lic-2026|', LIC_AB='23456789ABCDEFGHJKMNPQRSTUVWXYZ', REVOKED=[];
 function licCheck(body){ var h=parseInt(fnv(LIC_SALT+body),16), o=''; for(var i=0;i<3;i++){ o+=LIC_AB[h%LIC_AB.length]; h=Math.floor(h/LIC_AB.length); } return o; }
 function licOk(cv){ var m=/^CH([2-9A-HJ-NP-Z]{4})([2-9A-HJ-NP-Z]{3})$/.exec(cv); return !!(m && licCheck(m[1])===m[2] && REVOKED.indexOf(m[1])<0); }
-function t(x){ if(x && typeof x==='object' && 'ar' in x){ if(S.lang==='en'){ var f=x.fr; return (typeof EN!=='undefined'&&EN[f])||f; } return x[S.lang]; } return x==null?'':x; }
+function t(x){ if(x && typeof x==='object' && 'ar' in x){ var f=x.fr, gx=S.g&&typeof GX!=='undefined'&&GX[f]; if(S.lang==='en'){ return (gx&&gx[S.g==='f'?2:1])||(typeof EN!=='undefined'&&EN[f])||f; } if(gx&&S.g==='f'&&gx[0]) return gx[0]; return x[S.lang]; } return x==null?'':x; }
 function u(k){ return t(U5[k]); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}); }
 function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;} return a; }
@@ -825,7 +826,7 @@ function scrDoor(c){
 function scrAdd(c){
   var rel=c.rel, link=REL5[rel].link;
   return '<div class="stack fade-up"><div class="field"><label for="pname">'+u('name_q')+'</label><input id="pname" maxlength="30" placeholder="'+esc(t(REL5[rel].name))+'" value="'+esc(c.n||'')+'"></div>'+
-   '<h3 style="margin-top:6px">'+u('how_q')+'</h3>'+
+   '<h3 style="margin-top:6px">'+genQ(rel)+'</h3>'+genSeg('addg',c.g,rel)+(rel==='child'?'<h3 style="margin-top:6px">'+t(GEN_L.age_q)+'</h3>'+ageSeg('addage',c.age):'')+'<h3 style="margin-top:6px">'+u('how_q')+'</h3>'+
    '<button class="tile" data-act="m_obs"><span class="em">👀</span><span><b>'+u('m_obs')+'</b><small>'+u('m_obs_s')+'</small></span></button>'+
    (link?'<button class="tile" data-act="m_link"><span class="em">🔗</span><span><b>'+u('m_link')+'</b><small>'+u('m_link_s')+'</small></span></button>':'')+
    (link?'<button class="tile" data-act="m_code"><span class="em">🔑</span><span><b>'+u('m_code')+'</b><small>'+u('m_code_s')+'</small></span></button>':'')+'</div>';
@@ -886,7 +887,7 @@ function bonifSheet(id,tab){ var p=personById(id); if(!p) return ''; var me=S.me
   return '<h2>'+esc(t(BONIF_LBL[p.rel]).replace('%n',p.n))+'</h2>'+tabs+'<p class="small muted">'+esc(p.n)+' · '+tn(p.t)+'</p>'+
    (prob?'<div class="note">'+esc(t(PROB_NOTE[p.rel]))+'</div>':'')+
    tips.map(function(x,i){ return '<div class="bonif t-'+p.t+'" style="animation-delay:'+(i*70)+'ms"><span class="bi">'+icons[i]+'</span><div><b>'+(prob?(i+1)+'. ':'')+esc(t(slots[i]))+'</b><p>'+esc(t(x))+'</p></div></div>'; }).join('')+
-   (me?'<div class="bonif t-'+me+'"><span class="bi">🪞</span><div><b>'+u('g_you').replace('%s',tn(me))+'</b><p>'+esc(t(FLEX[me][p.t].adapt))+'</p></div></div>':'')+
+   (me?'<div class="bonif t-'+me+'"><span class="bi">🪞</span><div><b>'+u('g_you').replace('%s',tnMe(me))+'</b><p>'+esc(t(FLEX[me][p.t].adapt))+'</p></div></div>':'')+
    '<button class="btn block ghost" data-act="closesheet">'+t(L('سكّر','Fermer'))+'</button>'; }
 function scrGuide(c){
   var p=personById(c.id); if(!p) return scrHome();
@@ -894,18 +895,18 @@ function scrGuide(c){
     '<button class="btn block wa" data-act="resend" data-v="'+p.id+'">'+u('inv_resend')+'</button><button class="btn block ghost" data-act="obsfor" data-v="'+p.id+'">'+u('inv_obs')+'</button><button class="btn block ghost" data-act="codefor" data-v="'+p.id+'">'+u('m_code')+'</button>'+
     '<button class="btn block ghost" data-act="delp" data-v="'+p.id+'">'+u('del')+'</button></div>'; }
   var rel=p.rel, k=p.t, T=TYPES[k], me=S.me&&S.me.t, tk=talk5(rel,k), scs=scen5(rel), set=KEYS5.filter(function(id){ return p.mp&&(p.mp[id]==='a'||p.mp[id]==='b'); });
-  var hero='<div class="hero t-'+k+'"><span class="eyebrow">'+relName(rel)+'</span><div class="row" style="gap:14px"><span class="bigshape avbox" style="width:72px;height:72px;border-radius:22px">'+pAv(p)+'</span><div><h1 style="font-size:26px">'+esc(p.n)+'</h1><b>'+tn(k)+'</b></div></div><p>'+esc(t(T.short))+'</p>'+
+  var hero='<div class="hero t-'+k+'"><span class="eyebrow">'+relName(rel)+'</span><div class="row" style="gap:14px"><span class="bigshape avbox" style="width:72px;height:72px;border-radius:22px">'+pAv(p)+'</span><div><h1 style="font-size:26px">'+esc(p.n)+' <button class="link" data-act="editp" data-v="'+p.id+'" aria-label="'+esc(u('edit'))+'" style="font-size:16px;vertical-align:middle">✏️</button></h1><b>'+tn(k)+'</b></div></div><p>'+esc(t(T.short))+'</p>'+
     '</div>'+(me?duoCard(me,p)+coachGuide(p):'');
   var keys= set.length? set.map(function(id){ var pole=p.mp[id]; return '<div class="key"><span class="k">'+u('k_'+id)+'</span><b>'+keyName(id,pole)+'</b>'+sayBox(mpPh5(rel,id,pole)[0])+'</div>'; }).join('')
     : '<p class="small muted">'+u('g_keys_none')+'</p><button class="btn sm ghost" data-act="editp" data-v="'+p.id+'">🔑 '+u('keys')+'</button>';
   var sc=scs.map(function(s,j){ var extra=''; if(set.length){ var id=set[j%set.length], kh=KEYHINT[id]&&KEYHINT[id][p.mp[id]]; if(kh) extra='<p class="small muted">🔑 <b>'+keyName(id,p.mp[id])+'</b> : '+esc(t(kh))+'</p>'; }
     return '<details class="sc t-'+k+'"><summary><span class="tx"><b>'+esc(t(s.t))+'</b><small>'+esc(t(s.s))+'</small></span><span class="pl">+</span></summary><div class="body"><p class="do">'+esc(t(s[k][0]))+'</p>'+sayBox(s[k][1])+whyBox(s,k)+extra+insistBox(rel,k,p.mp||{},s)+'<p class="warn"><b>⛔</b> '+esc(t(s.no))+'</p></div></details>'; }).join('');
-  return '<div class="stack fade-up">'+hero+bonifBtn(p)+
+  return '<div class="stack fade-up">'+hero+(rel==='child'&&p.age==='u6'?'<div class="note">🌱 '+t(GEN_L.u6_note)+'</div>':'')+bonifBtn(p)+
    '<div class="card t-'+k+'">'+secH('✅',u('g_do'))+list(tk.talk.slice(0,3))+'</div>'+
    '<div class="card">'+secH('⛔',u('g_avoid'))+list(tk.avoid.slice(0,2),'no')+'</div>'+
    nfRow(k,u('nf_p').replace('%n',esc(p.n)))+'<p class="nf-note">'+u('nf_note')+'</p>'+
    '<div class="card">'+secH('💬',u('g_open'))+sayBox(open5(rel,me,k))+'</div>'+
-   (me?'<div class="card t-'+me+'">'+secH('🪞',u('g_you').replace('%s',tn(me)))+'<p>'+esc(t(FLEX[me][k].adapt))+'</p><p class="small muted">'+esc(t(FLEX[me][k].clash))+'</p></div>':'<div class="note">'+u('g_noyou')+' <button class="link" data-act="startme">'+u('cta_btn')+'</button></div>')+
+   (me?'<div class="card t-'+me+'">'+secH('🪞',u('g_you').replace('%s',tnMe(me)))+'<p>'+esc(t(FLEX[me][k].adapt))+'</p><p class="small muted">'+esc(t(FLEX[me][k].clash))+'</p></div>':'<div class="note">'+u('g_noyou')+' <button class="link" data-act="startme">'+u('cta_btn')+'</button></div>')+
    '<div class="card">'+secH('🔑',u('g_keys'))+keys+'</div>'+
    '<h2 style="margin-top:6px">📍 '+u('g_scen')+'</h2>'+sc+
    '<details class="sc"><summary><span class="tx"><b>💬 '+u('g_more')+'</b></span><span class="pl">+</span></summary><div class="body">'+ph5(rel,k).map(sayBox).join('')+'</div></details>'+
@@ -930,7 +931,7 @@ function scrMore(){
    row('📲',u('set_install'),u('set_install_s'),'','install')+
    '</div><div class="card" style="gap:0">'+
    (S.confirmDel?'<div class="mrow"><span class="em">🗑️</span><span class="tx"><b>'+u('del_sure')+'</b></span><button class="btn sm" style="background:var(--d)" data-act="delyes">'+u('set_del')+'</button><button class="btn sm ghost" data-act="delno">'+u('back')+'</button></div>':row('🗑️',u('set_del'),u('set_del_s'),'','delask'))+
-   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.27 · 2026-12-06</span></p></div>';
+   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.28 · 2026-12-06</span></p></div>';
 }
 /* invitee */
 function scrInv(){ var I=S.inv, f=esc(I.from||u('person'));
@@ -949,7 +950,7 @@ function sheetHtml(){ var sh=S.sheet; if(!sh) return '';
   if(sh.k==='code'){ inner='<h2>'+u('imp_code')+'</h2><div class="field"><input id="ccode" maxlength="40" autocomplete="off" style="text-transform:uppercase;font-family:Poppins,sans-serif;direction:ltr;text-align:center" value="'+esc(sh.code||'')+'"></div><div class="err">'+(sh.bad?u('imp_bad'):'')+'</div><button class="btn block" data-act="codego">'+u('imp_check')+'</button>'; }
   if(sh.k==='imp'){ var r=sh.r; inner='<h2>'+u('imp_t')+'</h2><div class="row">'+tag5(r.t)+(r.s?tag5(r.s):'')+'</div><div class="field"><label for="impn">'+u('name_q')+'</label><input id="impn" maxlength="30" placeholder="'+esc(u('name_ph'))+'"></div><h3>'+u('imp_who')+'</h3>'+
     '<div class="seg" style="grid-auto-flow:row;grid-template-columns:1fr 1fr">'+['spouse','team','boss','child'].map(function(rr){ return '<button class="'+(sh.rel===rr?'on':'')+'" data-act="imprel" data-v="'+rr+'">'+REL5[rr].icon+' '+relName(rr)+'</button>'; }).join('')+'</div><button class="btn block gold" data-act="impsave">'+u('save')+'</button>'; }
-  if(sh.k==='edit'){ var p=personById(sh.id); inner='<h2>'+esc(p.n)+'</h2><div class="field"><label for="en">'+u('name_q')+'</label><input id="en" maxlength="30" value="'+esc(p.n)+'"></div><h3>'+t(CO.sexp)+'</h3>'+sexSeg('esex',avG(p.t,p.g))+'<h3>'+u('type')+'</h3>'+mini4('etype',p.t)+'<h3>'+u('keys')+'</h3>'+keyEditor(p.mp||{},'ekey')+'<button class="btn block" data-act="esave">'+u('save')+'</button>'; }
+  if(sh.k==='edit'){ var p=personById(sh.id); inner='<h2>✏️ '+esc(p.n)+'</h2><div class="field"><label for="en">'+u('name_q')+'</label><input id="en" maxlength="30" value="'+esc(p.n)+'"></div><h3>'+genQ(p.rel)+'</h3>'+genSeg('esex',p.g,p.rel)+(p.rel==='child'?'<h3>'+t(GEN_L.age_q)+'</h3>'+ageSeg('eage',p.age):'')+'<h3>'+u('imp_who')+'</h3><div class="seg" style="grid-auto-flow:row;grid-template-columns:1fr 1fr">'+['spouse','child','team','boss','friend'].map(function(rr){ return '<button class="'+(p.rel===rr?'on':'')+'" data-act="erel" data-v="'+rr+'">'+REL5[rr].icon+' '+relName(rr)+'</button>'; }).join('')+'</div>'+'<h3>'+u('type')+'</h3>'+mini4('etype',p.t)+'<h3>'+u('keys')+'</h3>'+keyEditor(p.mp||{},'ekey')+'<button class="btn block" data-act="esave">'+u('save')+'</button>'; }
   if(sh.k==='persona'){ inner=personaSheet(sh.t,sh.i); }
   if(sh.k==='bonif'){ inner=bonifSheet(sh.id,sh.tab); }
   return '<div class="scrim" data-act="closesheet"></div><div class="sheet" role="dialog"><span class="grab"></span>'+inner+'</div>'; }
@@ -964,7 +965,7 @@ function header(){ var c=cur(), locked=!S.unlocked && !S.inv;
     : '<button class="ib" data-act="back" aria-label="'+esc(u('back'))+'">'+svg('back','flipx')+'</button><div class="ttl"><span>'+title(c)+'</span></div>';
   if(S.inv && !S.unlocked) return left+'<div class="lang2"><button class="'+(S.lang==='ar'?'on':'')+'" data-act="lang" data-v="ar">ع</button><button class="'+(S.lang==='fr'?'on':'')+'" data-act="lang" data-v="fr">FR</button></div>';
   var meb=S.me?'<button class="me-btn t-'+S.me.t+'" data-act="go" data-v="me" aria-label="'+esc(u('me'))+'">'+ico(S.me.t)+'</button>':'<button class="me-btn" data-act="startme" aria-label="'+esc(u('me'))+'" style="color:var(--ink)"><svg viewBox="0 0 24 24" style="fill:none;stroke:var(--ink);stroke-width:2">'+SV.user+'</svg></button>';
-  return left+(c.s==='quiz'?'':'<button class="ib" data-act="go" data-v="more" aria-label="'+esc(u('more'))+'"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none">'+SV.more+'</svg></button>');
+  return left+(c.s==='guide'&&personById(c.id)?'<button class="ib" data-act="editp" data-v="'+c.id+'" aria-label="'+esc(u('edit'))+'" style="font-size:18px">✏️</button>':'')+(c.s==='quiz'?'':'<button class="ib" data-act="go" data-v="more" aria-label="'+esc(u('more'))+'"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none">'+SV.more+'</svg></button>');
 }
 /* English typography: French guillemets and spaces before : ; ! ? become English style */
 function enfix(h){ return String(h).replace(/«[ \u00a0\u202f]?/g,'“').replace(/[ \u00a0\u202f]?»/g,'”').replace(/[ \u00a0\u202f]+([:;!?])(?=[\s<"“”]|$)/g,'$1'); }
@@ -972,6 +973,8 @@ function render(){
   var html=document.documentElement; html.lang=S.lang; html.dir=S.lang==='ar'?'rtl':'ltr'; if(S.theme) html.dataset.theme=S.theme; else delete html.dataset.theme; try{ var tc=document.querySelector('meta[name=theme-color]'); if(!tc){ tc=document.createElement('meta'); tc.name='theme-color'; document.head.appendChild(tc); } tc.content={terra:'#e8794f',tdark:'#0f1d38'}[effTheme()]||'#13213a'; }catch(e){}
   document.title=u('brand');
   var c=cur(), v;
+  S.g=screenG(c);
+  if(!S.unlocked || (!S.onboarded && c.s==='home')) S.g=null;
   if(!S.unlocked && !S.inv) v=scrGate();
   else if(!S.unlocked && S.inv) v= c.s==='quiz'?scrQuiz(): c.s==='invres'?scrInvRes(): scrInv();
   else if(!S.onboarded && c.s==='home') v=scrOnb();
@@ -979,9 +982,12 @@ function render(){
     case 'me': v=scrMe(); break; case 'read': v=scrRead(); break; case 'learn': v=scrLearn(c); break; case 'lmod': v=scrMod(c); break; case 'fiche': v=scrFiche(c); break; case 'guide': v=scrGuide(c); break; case 'picktype': v=scrPickType(c); break; case 'more': v=scrMore(); break; case 'ex': v=scrEx(c); break;
     case 'inv': v=scrInv(); break; case 'invres': v=scrInvRes(); break; default: v=scrHome(); }
   var fx=S.lang==='en'?enfix:function(h){ return h; };
+  S.g=null;
   document.getElementById('top').innerHTML=fx(header());
   var m=document.getElementById('scr'); m.classList.remove('fwd','back'); void m.offsetWidth; m.classList.add(S.dir); m.innerHTML=fx(v);
+  S.g=S.sheet&&S.sheet.id&&(S.sheet.k==='bonif'||S.sheet.k==='edit')?gOf(personById(S.sheet.id)):screenG(c);
   document.getElementById('sheet').innerHTML=fx(sheetHtml());
+  S.g=null;
   startMarquee();
 }
 var MQ={raf:0,hold:0};
@@ -1056,7 +1062,7 @@ function personaSheet(k,i){ var x=PERSO[k][i];
 
 /* ================= ACTIONS ================= */
 function openWorkRel(){ return S.people.some(function(p){return p.rel==='boss'}) && !S.people.some(function(p){return p.rel==='team'}) ? 'boss' : 'team'; }
-function newPerson(rel){ var n=(document.getElementById('pname').value||'').trim()||t(REL5[rel].name); return {id:rid(), n:n, rel:rel, t:null, mp:{}}; }
+function newPerson(rel){ var n=(document.getElementById('pname').value||'').trim()||t(REL5[rel].name), o={id:rid(), n:n, rel:rel, t:null, mp:{}}; var g=cur().g; if(g==='m'||g==='f') o.g=g; if(rel==='child'&&cur().age) o.age=cur().age; return o; }
 function inviteText(p){ var from=store.get('myname','')||u('person'); var link=baseUrl()+'#i='+p.id+'.'+p.rel+'.'+encodeURIComponent(from);
   return u('inv_msg').replace('%f',from).replace('%l',link); }
 function processCode(raw){ var parts=String(raw).split('.'), r=decCode(parts[0]), pid=parts[1];
@@ -1086,7 +1092,8 @@ document.addEventListener('click',function(e){
     case 'go': go(v); return;
     case 'learn': go('learn',{tab:'path'}); return;
     case 'setsex': S.sex=v; store.set('sex',v); fb('ok'); break;
-    case 'esex': { var pg=personById(S.sheet.id); if(pg){ pg.g=v; save(); } break; }
+    case 'esex': { var pg=personById(S.sheet.id); if(pg){ keepName(pg); pg.g=v; save(); } break; }
+    case 'erel': { var pr=personById(S.sheet.id); if(pr){ keepName(pr); pr.rel=v; save(); } break; }
     case 'ltab': case 'lnone': case 'lmod': case 'fiche': case 'lans': case 'lcheck': case 'lretry': case 'lfin': case 'lwa': if(learnAct(act,v,c)==='nav') return; break;
     case 'startwork': startQuiz('work',{}); return;
     case 'startme': startQuiz('me',{next:c.s==='guide'?{s:'guide',id:c.id}:null}); return;
@@ -1094,6 +1101,9 @@ document.addEventListener('click',function(e){
     case 'door': go('door',{rel:v==='couple'?'spouse':v==='child'?'child':openWorkRel()}); return;
     case 'workrel': c.rel=v; break;
     case 'add': go('add',{rel:v}); return;
+    case 'addage': { var pn2=document.getElementById('pname'); if(pn2) c.n=pn2.value; c.age=v; fb('sel'); render(); return; }
+    case 'eage': { var pa=personById(S.sheet.id); if(pa){ keepName(pa); pa.age=v; save(); } break; }
+    case 'addg': { var pn=document.getElementById('pname'); if(pn) c.n=pn.value; c.g=v; fb('sel'); render(); return; }
     case 'm_obs': { var p=newPerson(c.rel); startQuiz('obs',{rel:c.rel,person:p}); return; }
     case 'm_link': { var p2=newPerson(c.rel); p2.pending=true; S.people.push(p2); save(); wa(inviteText(p2)); S.stack.pop(); go('guide',{id:p2.id}); toast(u('inv_sent')); return; }
     case 'm_code': { var p3=newPerson(c.rel); S.sheet={k:'code',rel:c.rel,newName:p3.n}; break; }
@@ -1117,7 +1127,7 @@ document.addEventListener('click',function(e){
     case 'obsfor': { var po=personById(v); startQuiz('obs',{rel:po.rel,person:po}); return; }
     case 'setptype': { var pt=personById(c.id); pt.t=v; save(); fb('ok'); replace('guide',{id:pt.id}); return; }
     case 'editp': S.sheet={k:'edit',id:v}; break;
-    case 'etype': { var pe=personById(S.sheet.id); pe.t=v; save(); break; }
+    case 'etype': { var pe=personById(S.sheet.id); keepName(pe); pe.t=v; save(); break; }
     case 'ekey': { var kv=v.split(':'), pk=personById(S.sheet.id); pk.mp=pk.mp||{}; if(kv[1]==='u') delete pk.mp[kv[0]]; else pk.mp[kv[0]]=kv[1]; save(); break; }
     case 'esave': { var ps=personById(S.sheet.id), nn=(document.getElementById('en').value||'').trim(); if(nn) ps.n=nn; save(); S.sheet=null; fb('ok'); break; }
     case 'delp': { var pd=personById(v); if(!b.dataset.sure){ b.dataset.sure='1'; b.textContent=u('del_sure'); b.style.background='var(--d)'; b.style.color='#fff'; return; }
