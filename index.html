@@ -573,6 +573,9 @@ var U5 = {
   brand:L('شفرة الناس','Code Humain'), back:L('رجوع','Retour'), more:L('المزيد','Plus'), me:L('شفرتي','Mon code'),
   gate_t:L('مرحبا بيك','Bienvenue'), gate_d:L('التطبيق هذا للمشاركين في الورشة. اكتب الكود اللي عطاهولك المكوّن.','Saisissez le code reçu sur WhatsApp après votre achat, ou celui de votre formateur.'), gate_inst:L('حطها على التليفون','📲 Installer l’app sur mon téléphone'), gate_free:L('ما عندكش كود؟ اعمل التست المجاني','Pas encore de code ? Faites le test gratuit →'),
   gate_ph:L('الكود','Code'), gate_go:L('ادخل','Entrer'), gate_err:L('الكود موش صحيح.','Code incorrect.'),
+  lic_wait:L('جاري التفعيل…','Activation…'), lic_net:L('يلزمك الإنترنت في أول تفعيل برك. عاود كي تتكونيكتي.','Connexion internet nécessaire pour la première activation. Réessayez une fois connecté.'),
+  lic_taken:L('الكود هذا مفعّل على آباري آخر. بدّلت تليفونك؟ ابعثلنا على واتساب.','Ce code est déjà activé sur un autre appareil. Nouveau téléphone ? Écrivez-nous sur WhatsApp.'),
+  lic_blocked:L('الكود هذا تسكّر. ابعثلنا على واتساب.','Ce code a été désactivé. Écrivez-nous sur WhatsApp.'), lic_wa:L('ابعثلنا على واتساب','Nous écrire sur WhatsApp'),
   onb_t:L('افهمو باش تتفاهمو','Comprendre pour mieux s’entendre'), onb_d:L('في 5 دقايق تاخذ شنوة تقول وكيفاش تقولها، للشخص اللي يهمك.','En 5 minutes, sachez quoi dire et comment, à la personne qui compte.'),
   onb1:L('اعرف شفرتك','Découvrez votre code'), onb1s:L('15 سؤال بضغطة وحدة · 4 دقايق','15 questions, un tap chacune · 4 min'),
   onb2:L('اختار مع شكون','Choisissez avec qui'), onb2s:L('شريكك، صغيرك، فريقك ولا المسؤول متاعك','Conjoint, enfant, équipe ou responsable'),
@@ -635,6 +638,35 @@ var ACCESS = ['32621250'];
    Codes are made with Racem's private generator. To block a leaked code, add its XXXX to REVOKED and republish. */
 var LIC_SALT='chifra-lic-2026|', LIC_AB='23456789ABCDEFGHJKMNPQRSTUVWXYZ', REVOKED=[];
 function licCheck(body){ var h=parseInt(fnv(LIC_SALT+body),16), o=''; for(var i=0;i<3;i++){ o+=LIC_AB[h%LIC_AB.length]; h=Math.floor(h/LIC_AB.length); } return o; }
+/* v5.30: each CH code is bound online to the first device that activates it (Cloudflare Pages Function /api/lic + KV).
+   Internet is needed only for that first activation; then the app works offline and re-checks at most once a day when online.
+   A device = a random id kept on the phone; up to 3 browsers of the same phone (same fingerprint) share one code (Safari + home-screen app).
+   Racem frees or blocks a code from codehumain.pages.dev/admin/. CHIFRA-26 (ACCESS) is not bound. */
+var LIC_API='https://codehumain.pages.dev/api/lic', LIC_WA='21651828270';
+if(typeof EN!=='undefined'){ EN['Activation…']='Activating…'; EN['Connexion internet nécessaire pour la première activation. Réessayez une fois connecté.']='Internet is needed for the first activation. Try again once you’re online.';
+  EN['Ce code est déjà activé sur un autre appareil. Nouveau téléphone ? Écrivez-nous sur WhatsApp.']='This code is already active on another device. New phone? Message us on WhatsApp.';
+  EN['Ce code a été désactivé. Écrivez-nous sur WhatsApp.']='This code has been deactivated. Message us on WhatsApp.'; EN['Nous écrire sur WhatsApp']='Message us on WhatsApp'; }
+function licDev(){ var d=store.get('dev',''); if(!d){ var a=new Uint8Array(12); try{ crypto.getRandomValues(a); }catch(e){ for(var i=0;i<12;i++) a[i]=Math.random()*256|0; } d=Array.prototype.map.call(a,function(x){ return (x+256).toString(16).slice(1); }).join(''); store.set('dev',d); } return d; }
+function licOs(){ var ua=navigator.userAgent||'', m;
+  if((m=/(iPhone|iPad|iPod).*? OS (\d+)/.exec(ua))) return 'iOS '+m[2]+' '+m[1];
+  if(/Macintosh/.test(ua) && navigator.maxTouchPoints>1) return 'iPadOS';
+  if((m=/Android (\d+)/.exec(ua))) return 'Android '+m[1];
+  if(/Windows/.test(ua)) return 'Windows'; if(/Mac OS X/.test(ua)) return 'Mac'; if(/Linux/.test(ua)) return 'Linux'; return 'Autre'; }
+function licGpu(){ try{ var c=document.createElement('canvas'), g=c.getContext('webgl'), x=g&&g.getExtension('WEBGL_debug_renderer_info'); return x?String(g.getParameter(x.UNMASKED_RENDERER_WEBGL)).slice(0,60):''; }catch(e){ return ''; } }
+function licFp(){ var sw=screen.width||0, sh=screen.height||0, tz=''; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){}
+  return fnv([licOs(), Math.min(sw,sh)+'x'+Math.max(sw,sh), window.devicePixelRatio||1, navigator.hardwareConcurrency||0, navigator.deviceMemory||0, navigator.maxTouchPoints||0, tz, licGpu()].join('|')); }
+function licDesc(){ var ua=navigator.userAgent||'', b=/SamsungBrowser/.test(ua)?'Samsung':/FBAN|FBAV|Instagram/.test(ua)?'Facebook/Insta':/Firefox|FxiOS/.test(ua)?'Firefox':/Edg/.test(ua)?'Edge':/CriOS|Chrome/.test(ua)?'Chrome':/Safari/.test(ua)?'Safari':'?';
+  return licOs()+' · '+b+(window.chIsStandalone&&chIsStandalone()?' · app':''); }
+/* cb(r): r = 'ok' | 'taken' | 'blocked' | 'bad' | 'net' (offline, no answer) | 'err' (server not ready or broken) */
+function licAsk(code, cb){ var done=false, fin=function(r){ if(!done){ done=true; cb(r); } }, tm=setTimeout(function(){ fin('net'); },9000);
+  try{ fetch(LIC_API,{method:'POST', headers:{'content-type':'text/plain'}, body:JSON.stringify({code:code, dev:licDev(), fp:licFp(), desc:licDesc()}), cache:'no-store'})
+    .then(function(res){ return res.json().catch(function(){ return {}; }).then(function(j){ clearTimeout(tm); fin(j&&j.ok?'ok': j&&/^(taken|blocked|bad)$/.test(j.why)?j.why:'err'); }); })
+    .catch(function(){ clearTimeout(tm); fin('net'); }); }catch(e){ clearTimeout(tm); fin('net'); } }
+function licMsg(r){ return u(r==='taken'?'lic_taken':r==='blocked'?'lic_blocked':r==='net'?'lic_net':'gate_err'); }
+function licRecheck(){ var cv=store.get('lic',''); if(!S.unlocked || !/^CH/.test(cv) || !licOk(cv) || navigator.onLine===false) return;
+  if(store.get('lic_ok',0)===1 && Date.now()-store.get('lic_chk',0) < 864e5) return;
+  licAsk(cv,function(r){ if(r==='ok'){ store.set('lic_ok',1); store.set('lic_chk',Date.now()); }
+    else if(r==='taken'||r==='blocked'||r==='bad'){ S.unlocked=false; store.set('unlocked',false); store.set('lic_ok',0); try{ localStorage.removeItem('sn3_unlocked'); }catch(x){} S.licErr=r; S.stack=[{s:'home'}]; render(); } }); }
 function licOk(cv){ var m=/^CH([2-9A-HJ-NP-Z]{4})([2-9A-HJ-NP-Z]{3})$/.exec(cv); return !!(m && licCheck(m[1])===m[2] && REVOKED.indexOf(m[1])<0); }
 function t(x){ if(x && typeof x==='object' && 'ar' in x){ var f=x.fr, gx=S.g&&typeof GX!=='undefined'&&GX[f]; if(S.lang==='en'){ return (gx&&gx[S.g==='f'?2:1])||(typeof EN!=='undefined'&&EN[f])||f; } if(gx&&S.g==='f'&&gx[0]) return gx[0]; return x[S.lang]; } return x==null?'':x; }
 function u(k){ return t(U5[k]); }
@@ -791,9 +823,10 @@ function personById(id){ return S.people.filter(function(x){ return x.id===id; }
 
 /* ================= SCREENS ================= */
 function effTheme(){ if(S.theme) return S.theme; try{ return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'; }catch(e){ return 'light'; } }
+function licErrHtml(r){ return esc(licMsg(r))+(r==='taken'||r==='blocked'?'<br><a class="btn sm ghost" style="margin-top:8px;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/'+LIC_WA+'?text='+encodeURIComponent((S.lang==='en'?'Hello, my Code Humain code: ':'Bonjour, mon code Code Humain : ')+(store.get('lic','')||''))+'">'+u('lic_wa')+'</a>':''); }
 function scrGate(){
   return '<div class="gate fade-up"><div style="display:grid;place-items:center">'+logo(64)+'</div><h1>'+u('gate_t')+'</h1><p class="muted">'+u('gate_d')+'</p>'+
-   '<div class="field"><input id="gcode" placeholder="'+esc(u('gate_ph'))+'" autocomplete="off" style="text-align:center;text-transform:uppercase;font-family:Poppins,sans-serif;letter-spacing:2px"></div><div class="err" id="gerr"></div>'+
+   '<div class="field"><input id="gcode" placeholder="'+esc(u('gate_ph'))+'" autocomplete="off" style="text-align:center;text-transform:uppercase;font-family:Poppins,sans-serif;letter-spacing:2px"></div><div class="err" id="gerr">'+(S.licErr?licErrHtml(S.licErr):'')+'</div>'+
    '<button class="btn block" data-act="unlock">'+u('gate_go')+'</button>'+(window.chIsStandalone&&chIsStandalone()?'':'<button class="btn block ghost" data-act="install">'+u('gate_inst')+'</button>')+'<a class="btn block ghost" href="test/" style="text-decoration:none">'+u('gate_free')+'</a><p class="foot">'+u('disclaimer')+'</p></div>';
 }
 function scrOnb(){
@@ -932,7 +965,7 @@ function scrMore(){
    row('📲',u('set_install'),u('set_install_s'),'','install')+
    '</div><div class="card" style="gap:0">'+
    (S.confirmDel?'<div class="mrow"><span class="em">🗑️</span><span class="tx"><b>'+u('del_sure')+'</b></span><button class="btn sm" style="background:var(--d)" data-act="delyes">'+u('set_del')+'</button><button class="btn sm ghost" data-act="delno">'+u('back')+'</button></div>':row('🗑️',u('set_del'),u('set_del_s'),'','delask'))+
-   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.29 · 2026-12-06</span></p></div>';
+   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.30 · 2026-12-10</span></p></div>';
 }
 /* invitee */
 function scrInv(){ var I=S.inv, f=esc(I.from||u('person'));
@@ -1083,8 +1116,15 @@ document.addEventListener('click',function(e){
     case 'tsound': S.sound=!S.sound; store.set('sound',S.sound); if(S.sound) fb('sel'); break;
     case 'thap': S.haptic=!S.haptic; store.set('haptic',S.haptic); if(S.haptic) fb('sel'); break;
     case 'unlock': { var cv=(document.getElementById('gcode').value||'').toUpperCase().replace(/[\s\-_]/g,'');
-      if(ACCESS.indexOf(fnv(cv))>=0 || licOk(cv)){ S.unlocked=true; store.set('unlocked',true); store.set('lic',cv); try{ localStorage.setItem('sn3_unlocked','true'); }catch(x){} fb('ok');
-        if(S.pendingCode){ var pc=S.pendingCode; S.pendingCode=null; render(); processCode(pc); return; } }
+      var okIn=function(){ S.unlocked=true; S.licErr=null; store.set('unlocked',true); store.set('lic',cv); try{ localStorage.setItem('sn3_unlocked','true'); }catch(x){} fb('ok');
+        if(S.pendingCode){ var pc=S.pendingCode; S.pendingCode=null; render(); processCode(pc); return; } render(); };
+      if(ACCESS.indexOf(fnv(cv))>=0){ okIn(); return; }
+      if(licOk(cv)){ if(b.disabled) return; var bl=b.textContent; b.disabled=true; b.textContent=u('lic_wait'); document.getElementById('gerr').textContent='';
+        licAsk(cv,function(r){ b.disabled=false; b.textContent=bl;
+          if(r==='ok'){ store.set('lic_ok',1); store.set('lic_chk',Date.now()); okIn(); }
+          else if(r==='err'){ store.set('lic_ok',0); okIn(); }   /* server not ready: let them in, bind on a later open */
+          else { S.licErr=r; var ge=document.getElementById('gerr'); if(ge) ge.innerHTML=licErrHtml(r); if(navigator.vibrate&&S.haptic) try{navigator.vibrate([30,40,30])}catch(x){} } });
+        return; }
       else { document.getElementById('gerr').textContent=u('gate_err'); if(navigator.vibrate&&S.haptic) try{navigator.vibrate([30,40,30])}catch(x){} return; } break; }
     case 'tounlock': S.inv=null; S.stack=[{s:'home'}]; break;
     case 'install': if(window.chInstall) chInstall(S.lang); return;
@@ -1154,6 +1194,7 @@ document.addEventListener('keydown',function(e){ if(e.key==='Enter' && e.target.
   if(m) try{ history.replaceState(null,'',location.href.split('#')[0]); }catch(e){}
 })();
 render();
+setTimeout(licRecheck,1500); window.addEventListener('online',licRecheck);
 </script>
 <script>/* updates: check for a new version on every open/return, and reload once when it takes over */
 if('serviceWorker' in navigator){ var _had=!!navigator.serviceWorker.controller, _rl=false;
