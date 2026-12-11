@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e8794f">
+<title>Code Humain · Tarifs, conditions et contact</title>
+<meta name="description" content="Code Humain : l’app pour comprendre les gens autour de vous (DISC et méta-programmes). Tarifs, conditions de vente, confidentialité, remboursement, contact.">
+<link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="../poppins.css">
+<style>
+:root{--ink:#1b2a4a;--soft:#5b6582;--paper:rgba(255,250,246,.97);--navy:#1f3a68;--terra:#d9643f;--shadow:0 1px 2px rgba(31,58,104,.08),0 12px 30px rgba(31,58,104,.14)}
+*{box-sizing:border-box}html,body{margin:0}html{scroll-behavior:smooth}
+body{font-family:"Poppins","Segoe UI",sans-serif;font-size:15px;line-height:1.65;color:var(--ink);background:linear-gradient(160deg,#f3a07c 0%,#f6d9c8 40%,#c9d3e8 100%);min-height:100vh}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 16px;background:rgba(248,232,222,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+header b{flex:1;font-size:17px}
+.lang{display:flex;background:#fff;border-radius:12px;padding:3px}.lang button{font:inherit;border:0;background:none;padding:4px 10px;border-radius:9px;font-size:13px;font-weight:600;color:var(--soft);cursor:pointer}.lang button.on{background:var(--navy);color:#fff}
+main{max-width:720px;margin:0 auto;padding:12px 16px 50px;display:flex;flex-direction:column;gap:16px}
+nav{display:flex;flex-wrap:wrap;gap:8px}nav a{background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;text-decoration:none;color:var(--navy)}
+section{background:var(--paper);border-radius:20px;box-shadow:var(--shadow);padding:20px;scroll-margin-top:70px}
+h1{font-size:26px;line-height:1.3;margin:0 0 6px}h2{font-size:19px;margin:0 0 8px}p{margin:0 0 8px}ul{margin:4px 0 8px;padding-left:20px}li{margin:3px 0}
+.muted{color:var(--soft)}.small{font-size:13px}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.prices div{background:#fff;border-radius:14px;padding:12px}.prices b{display:block;font-size:22px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;border-radius:14px;padding:11px 16px;margin:6px 6px 0 0;background:linear-gradient(135deg,var(--terra),#f08a5d);color:#fff}.btn.g{background:#fff;color:var(--navy)}
+footer{text-align:center;font-size:12.5px;color:var(--soft)}
+@media(max-width:480px){.prices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><b>Code Humain</b><div class="lang"><button data-l="fr">FR</button><button data-l="en">EN</button></div></header>
+<main id="m"></main>
+<script>
+/* Public page asked by Dodo Payments for the merchant review: product, prices, terms, privacy, refunds, contact.
+   Edit CFG when prices change (1 Jan 2027: 39 DT) or when a support e-mail exists. */
+var CFG={ dt:'30 DT', dtNext:'39 DT', until:['31 décembre 2026','31 December 2026'], card:'12,99 $', cardEn:'$12.99', cardNext:'14,99 $', cardNextEn:'$14.99',
+  wa:'21651828270', waShow:'+216 51 828 270', email:'', updated:['11 décembre 2026','11 December 2026'] };
+var FR={
+ nav:[['#offre','L’app'],['#tarifs','Tarifs'],['#cgv','Conditions'],['#confidentialite','Confidentialité'],['#remboursement','Remboursement'],['#contact','Contact']],
+ h1:'Code Humain : comprendre les gens autour de vous',
+ intro:'Code Humain est une application web (PWA) en français, anglais et arabe tunisien. Elle aide à mieux communiquer en famille, en couple, au travail et entre amis, à partir du modèle DISC et des méta-programmes de la PNL. Tout se fait dans l’app, en autonomie : ce n’est ni une séance de coaching, ni un diagnostic psychologique.',
+ inc:['Le test complet de votre profil, renouvelé à chaque fois','Les profils de vos proches (conjoint, enfants, collègues, amis)','Plus de 140 situations réelles avec quoi dire et quoi éviter','Les « clés cachées » (méta-programmes) et 6 modules d’apprentissage','Fonctionne hors ligne une fois installée sur le téléphone'],
+ try:'Faire le test gratuit', open:'Ouvrir l’app',
+ tarifs:'Tarifs', once:'Paiement unique, accès à vie, sans abonnement.',
+ tn:'En Tunisie (D17 ou virement)', ab:'Depuis l’étranger (carte bancaire)',
+ launch:function(){ return 'Offre de lancement jusqu’au '+CFG.until[0]+', puis '+CFG.dtNext+' en Tunisie et '+CFG.cardNext+' par carte.'; },
+ cur:'Le prix par carte est en dollars US ; la page de paiement peut l’afficher dans votre monnaie (euro, etc.). Les taxes éventuelles (TVA) sont calculées par Dodo Payments selon votre pays.',
+ deliv:'Livraison : votre code personnel s’affiche à l’écran juste après le paiement par carte (ou vous est envoyé sur WhatsApp pour D17 et virement). Il s’active sur un seul téléphone.',
+ cgv:'Conditions générales de vente',
+ cgvL:['<b>Vendeur.</b> Code Humain est une activité individuelle basée en Tunisie. Les paiements par carte sont traités par <b>Dodo Payments</b>, revendeur agréé (« Merchant of Record ») : c’est Dodo Payments qui encaisse, émet le reçu et gère les taxes.',
+  '<b>Produit.</b> Un code d’accès personnel à l’application Code Humain, valable à vie pour un téléphone (jusqu’à 3 navigateurs du même téléphone). Les mises à jour de l’app sont incluses.',
+  '<b>Usage.</b> Le code est personnel. Le partager ou le revendre peut entraîner sa désactivation. Pour changer de téléphone, écrivez-nous : nous le transférons gratuitement.',
+  '<b>Nature du contenu.</b> Outil de communication et d’apprentissage. Ce n’est pas un diagnostic, un avis médical ou psychologique, ni une promesse de résultat.',
+  '<b>Disponibilité.</b> L’app est hébergée sur Cloudflare. Internet est nécessaire pour la première activation ; ensuite elle fonctionne hors ligne.',
+  '<b>Droit applicable.</b> Droit tunisien, sans préjudice des droits que vous accorde la loi de votre pays de résidence.'],
+ conf:'Politique de confidentialité',
+ confL:['<b>Vos réponses restent sur votre téléphone.</b> Les tests, profils et prénoms de vos proches sont enregistrés uniquement dans le stockage local de votre navigateur. Nous ne les recevons pas.',
+  '<b>Activation du code.</b> Pour lier le code à un seul appareil, notre serveur (Cloudflare) garde : le code, un identifiant aléatoire de l’appareil, une empreinte technique non nominative et une description courte (ex. « Android 14 · Chrome »), avec les dates d’activation.',
+  '<b>Paiement par carte.</b> Vos données de carte sont saisies chez Dodo Payments et ne nous sont jamais transmises. Nous recevons votre adresse e-mail et la référence du paiement, utilisées uniquement pour retrouver votre achat et vous aider.',
+  '<b>WhatsApp.</b> Si vous nous écrivez, votre numéro et vos messages restent dans WhatsApp.',
+  '<b>Pas de publicité ni de traceur.</b> Aucun outil de suivi publicitaire ou de mesure d’audience n’est utilisé.',
+  '<b>Vos droits.</b> Vous pouvez effacer vos données locales depuis l’app (Plus → Effacer mes données) et nous demander la suppression des données liées à votre code via le contact ci-dessous.'],
+ remb:'Politique de remboursement et d’annulation',
+ rembL:['<b>Satisfait ou remboursé 14 jours.</b> Dans les 14 jours suivant l’achat, demandez le remboursement sans avoir à vous justifier.',
+  '<b>Comment.</b> Écrivez-nous (WhatsApp ou e-mail) avec votre reçu. Les achats par carte sont remboursés via Dodo Payments sur la même carte, en général sous 5 à 10 jours ouvrés selon votre banque.',
+  '<b>Effet.</b> Le code remboursé est désactivé.',
+  '<b>Pas d’abonnement</b>, donc rien à annuler : il n’y a aucun prélèvement récurrent.'],
+ cont:'Contact et support',
+ contP:'Réponse en général sous 24 heures (lundi à samedi).',
+ upd:'Dernière mise à jour : '
+};
+var EN={
+ nav:[['#offre','The app'],['#tarifs','Pricing'],['#cgv','Terms'],['#confidentialite','Privacy'],['#remboursement','Refunds'],['#contact','Contact']],
+ h1:'Human Code: understand the people around you',
+ intro:'Human Code (Code Humain) is a web app (PWA) in French, English and Tunisian Arabic. It helps you communicate better with family, partner, colleagues and friends, based on the DISC model and NLP meta-programmes. Everything happens inside the app, on your own: it is not a coaching session and not a psychological diagnosis.',
+ inc:['The full test of your profile, new questions each time','Profiles of the people close to you (partner, children, colleagues, friends)','140+ real-life situations with what to say and what to avoid','The “hidden keys” (meta-programmes) and 6 learning modules','Works offline once installed on your phone'],
+ try:'Take the free test', open:'Open the app',
+ tarifs:'Pricing', once:'One-time payment, lifetime access, no subscription.',
+ tn:'In Tunisia (D17 or bank transfer)', ab:'From abroad (card)',
+ launch:function(){ return 'Launch offer until '+CFG.until[1]+', then '+CFG.dtNext+' in Tunisia and '+CFG.cardNextEn+' by card.'; },
+ cur:'The card price is in US dollars; the checkout page can show it in your currency (euro, etc.). Any taxes (VAT) are calculated by Dodo Payments based on your country.',
+ deliv:'Delivery: your personal code shows on screen right after a card payment (or is sent on WhatsApp for D17 and bank transfer). It activates on one phone.',
+ cgv:'Terms of sale',
+ cgvL:['<b>Seller.</b> Human Code is a sole-trader activity based in Tunisia. Card payments are processed by <b>Dodo Payments</b>, our authorised reseller (Merchant of Record): Dodo Payments collects the payment, issues the receipt and handles taxes.',
+  '<b>Product.</b> A personal access code to the Human Code app, valid for life on one phone (up to 3 browsers on the same phone). App updates are included.',
+  '<b>Use.</b> The code is personal. Sharing or reselling it may get it deactivated. Changing phones? Message us and we move it for free.',
+  '<b>Nature of the content.</b> A communication and learning tool. It is not a diagnosis, medical or psychological advice, or a promise of results.',
+  '<b>Availability.</b> The app is hosted on Cloudflare. Internet is needed for the first activation; after that it works offline.',
+  '<b>Governing law.</b> Tunisian law, without prejudice to the rights granted by the law of your country of residence.'],
+ conf:'Privacy policy',
+ confL:['<b>Your answers stay on your phone.</b> Tests, profiles and the first names of people you add are stored only in your browser’s local storage. We never receive them.',
+  '<b>Code activation.</b> To bind the code to one device, our server (Cloudflare) keeps: the code, a random device id, a non-personal technical fingerprint and a short description (e.g. “Android 14 · Chrome”), with activation dates.',
+  '<b>Card payment.</b> Your card details are entered at Dodo Payments and never reach us. We receive your e-mail address and the payment reference, used only to find your purchase and help you.',
+  '<b>WhatsApp.</b> If you message us, your number and messages stay in WhatsApp.',
+  '<b>No ads, no trackers.</b> No advertising or analytics trackers are used.',
+  '<b>Your rights.</b> You can erase your local data in the app (More → Erase my data) and ask us to delete the data tied to your code through the contact below.'],
+ remb:'Refund and cancellation policy',
+ rembL:['<b>14-day money-back guarantee.</b> Within 14 days of purchase, ask for a refund, no questions asked.',
+  '<b>How.</b> Message us (WhatsApp or e-mail) with your receipt. Card purchases are refunded through Dodo Payments to the same card, usually within 5 to 10 business days depending on your bank.',
+  '<b>Effect.</b> A refunded code is deactivated.',
+  '<b>No subscription</b>, so nothing to cancel: there are no recurring charges.'],
+ cont:'Contact and support',
+ contP:'We usually reply within 24 hours (Monday to Saturday).',
+ upd:'Last updated: '
+};
+var en=(new URLSearchParams(location.search).get('l')||'')==='en';
+function li(a){ return '<ul>'+a.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul>'; }
+function render(){ var T=en?EN:FR, i=en?1:0; document.documentElement.lang=en?'en':'fr';
+  document.querySelectorAll('[data-l]').forEach(function(b){ b.classList.toggle('on',(b.dataset.l==='en')===en); });
+  document.getElementById('m').innerHTML=
+  '<nav>'+T.nav.map(function(n){ return '<a href="'+n[0]+'">'+n[1]+'</a>'; }).join('')+'</nav>'+
+  '<section id="offre"><h1>'+T.h1+'</h1><p>'+T.intro+'</p>'+li(T.inc)+'<a class="btn" href="../test/">'+T.try+'</a><a class="btn g" href="../">'+T.open+'</a></section>'+
+  '<section id="tarifs"><h2>'+T.tarifs+'</h2><p>'+T.once+'</p><div class="prices"><div><span class="small muted">'+T.tn+'</span><b>'+CFG.dt+'</b></div><div><span class="small muted">'+T.ab+'</span><b>'+(en?CFG.cardEn:CFG.card)+'</b></div></div>'+
+   '<p class="small">'+T.launch()+'</p><p class="small muted">'+T.cur+'</p><p class="small">'+T.deliv+'</p></section>'+
+  '<section id="cgv"><h2>'+T.cgv+'</h2>'+li(T.cgvL)+'</section>'+
+  '<section id="confidentialite"><h2>'+T.conf+'</h2>'+li(T.confL)+'</section>'+
+  '<section id="remboursement"><h2>'+T.remb+'</h2>'+li(T.rembL)+'</section>'+
+  '<section id="contact"><h2>'+T.cont+'</h2><ul><li>WhatsApp : <a href="https://wa.me/'+CFG.wa+'" target="_blank" rel="noopener">'+CFG.waShow+'</a></li>'+(CFG.email?'<li>E-mail : <a href="mailto:'+CFG.email+'">'+CFG.email+'</a></li>':'')+'</ul><p class="small muted">'+T.contP+'</p></section>'+
+  '<footer>'+T.upd+CFG.updated[i]+' · Code Humain</footer>';
+  if(location.hash){ var el=document.querySelector(location.hash); if(el) el.scrollIntoView(); } }
+document.addEventListener('click',function(e){ var b=e.target.closest('[data-l]'); if(b){ en=b.dataset.l==='en'; try{ history.replaceState(null,'',location.pathname+(en?'?l=en':'')+location.hash); }catch(x){} render(); } });
+render();
+</script>
+</body>
+</html>
