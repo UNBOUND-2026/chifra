@@ -119,9 +119,9 @@ p{margin:0}
 .dot.wait{background:var(--chip);color:var(--ink-soft)}
 .door .arr{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--chip);flex:none}
 .door .arr svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5}
-.d-couple{--dc:#e0457b;--dc-soft:#fde4ee}.d-child{--dc:#f29a1f;--dc-soft:#fff0d9}.d-work{--dc:#1D6AD6;--dc-soft:#e0ecfc}
-:root[data-theme="dark"] .d-couple{--dc-soft:#3a1a28}:root[data-theme="dark"] .d-child{--dc-soft:#3a2a12}:root[data-theme="dark"] .d-work{--dc-soft:#102a4d}
-@media (prefers-color-scheme: dark){:root:not([data-theme]) .d-couple{--dc-soft:#3a1a28}:root:not([data-theme]) .d-child{--dc-soft:#3a2a12}:root:not([data-theme]) .d-work{--dc-soft:#102a4d}}
+.d-couple{--dc:#e0457b;--dc-soft:#fde4ee}.d-child{--dc:#f29a1f;--dc-soft:#fff0d9}.d-work{--dc:#1D6AD6;--dc-soft:#e0ecfc}.d-friends{--dc:#14a06f;--dc-soft:#dcf5ea}
+:root[data-theme="dark"] .d-couple{--dc-soft:#3a1a28}:root[data-theme="dark"] .d-child{--dc-soft:#3a2a12}:root[data-theme="dark"] .d-work{--dc-soft:#102a4d}:root[data-theme="dark"] .d-friends{--dc-soft:#0f3326}
+@media (prefers-color-scheme: dark){:root:not([data-theme]) .d-couple{--dc-soft:#3a1a28}:root:not([data-theme]) .d-child{--dc-soft:#3a2a12}:root:not([data-theme]) .d-work{--dc-soft:#102a4d}:root:not([data-theme]) .d-friends{--dc-soft:#0f3326}}
 .fade-up>*{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
 .fade-up>*:nth-child(2){animation-delay:.05s}.fade-up>*:nth-child(3){animation-delay:.1s}.fade-up>*:nth-child(4){animation-delay:.15s}.fade-up>*:nth-child(5){animation-delay:.2s}.fade-up>*:nth-child(6){animation-delay:.25s}.fade-up>*:nth-child(n+7){animation-delay:.3s}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -280,7 +280,7 @@ body::after{width:65vmax;height:65vmax;bottom:-25vmax;inset-inline-end:-25vmax;b
 .door small{color:rgba(255,255,255,.9)}
 .door .emo{background:rgba(255,255,255,.25);backdrop-filter:blur(4px)}
 .door .arr{background:rgba(255,255,255,.25);color:#fff}
-.d-couple{--dg1:#ff4f8b;--dg2:#ff9a62}.d-child{--dg1:#ff9f1c;--dg2:#ffcf3f}.d-work{--dg1:#2f6bff;--dg2:#22c3c0}
+.d-couple{--dg1:#ff4f8b;--dg2:#ff9a62}.d-child{--dg1:#ff9f1c;--dg2:#ffcf3f}.d-work{--dg1:#2f6bff;--dg2:#22c3c0}.d-friends{--dg1:#13a874;--dg2:#6fcf4a}
 .d-child{color:#3a2400}.d-child small{color:rgba(58,36,0,.85)}.d-child .arr{color:#3a2400}
 @keyframes gshift{0%{background-position:0% 50%}100%{background-position:100% 50%}}
 @keyframes sweep{0%,60%{inset-inline-start:-60%}100%{inset-inline-start:130%}}
@@ -381,7 +381,7 @@ body::after{width:65vmax;height:65vmax;bottom:-25vmax;inset-inline-end:-25vmax;b
 :root[data-theme="brown"] body::after{background:radial-gradient(circle,#d9773a 0%,transparent 65%);opacity:.3}
 :root[data-theme="brown"] .d-couple{--dc-soft:#6e1230}
 :root[data-theme="brown"] .d-child{--dc-soft:#6e4a10}
-:root[data-theme="brown"] .d-work{--dc-soft:#123f80}
+:root[data-theme="brown"] .d-work{--dc-soft:#123f80}:root[data-theme="brown"] .d-friends{--dc-soft:#0f4a33}
 
 .exc{flex:0 0 78%;max-width:300px;scroll-snap-align:start;text-align:start;background:var(--paper);border-radius:20px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:8px;border:0;color:var(--ink);transition:transform .15s}
 .exc:active{transform:scale(.97)}
@@ -504,7 +504,7 @@ body::after{width:65vmax;height:65vmax;bottom:-25vmax;inset-inline-end:-25vmax;b
 /* ===== v5.20 terracotta home fixes ===== */
 :root[data-theme="terra"] .d-couple{--dg1:#ef8a5e;--dg2:#c4512f}
 :root[data-theme="terra"] .d-child{--dg1:#f2a65a;--dg2:#9c4a6a;color:#fff}:root[data-theme="terra"] .d-child small{color:rgba(255,255,255,.88)}:root[data-theme="terra"] .d-child .arr{color:#fff}
-:root[data-theme="terra"] .d-work{--dg1:#4a6fb0;--dg2:#1f3a68}
+:root[data-theme="terra"] .d-work{--dg1:#4a6fb0;--dg2:#1f3a68}:root[data-theme="terra"] .d-friends{--dg1:#4f9a72;--dg2:#24543f}
 :root[data-theme="terra"] .foot{background:rgba(255,250,246,.82);color:#2b3858;border-radius:14px;padding:10px 14px;backdrop-filter:blur(6px)}
 .lang2{display:none!important}
 /* ===== v5.21 Terracotta dark: navy dominant, terracotta accents ===== */
@@ -530,7 +530,7 @@ body::after{width:65vmax;height:65vmax;bottom:-25vmax;inset-inline-end:-25vmax;b
 :root[data-theme="tdark"] .cta{background:linear-gradient(135deg,#1f3a68 0%,#2d4c84 40%,#a8553f 80%,#d9643f 100%);color:#fff}
 :root[data-theme="tdark"] .d-couple{--dg1:#2d4c84;--dg2:#152a52}
 :root[data-theme="tdark"] .d-child{--dg1:#c4512f;--dg2:#5a2a4a;color:#fff}:root[data-theme="tdark"] .d-child small{color:rgba(255,255,255,.88)}:root[data-theme="tdark"] .d-child .arr{color:#fff}
-:root[data-theme="tdark"] .d-work{--dg1:#3d5f9c;--dg2:#c4512f}
+:root[data-theme="tdark"] .d-work{--dg1:#3d5f9c;--dg2:#c4512f}:root[data-theme="tdark"] .d-friends{--dg1:#2f7d5a;--dg2:#1f4d3a}
 :root[data-theme="tdark"] .foot{background:rgba(22,36,66,.8);color:#d6dcea;border-radius:14px;padding:10px 14px;backdrop-filter:blur(6px)}
 :root[data-theme="tdark"] .avbox{background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.9) 0%,var(--ts) 75%)!important}
 :root[data-theme="tdark"] .cbub{background:rgba(22,36,66,.92)}
@@ -566,6 +566,7 @@ body::after{width:65vmax;height:65vmax;bottom:-25vmax;inset-inline-end:-25vmax;b
 <script src="content16.js?v=524"></script>
 <script src="gender.js?v=528"></script>
 <script src="kids.js?v=529"></script>
+<script src="content17.js?v=531"></script>
 <script src="install.js?v=525"></script>
 <script>
 /* ================= STRINGS ================= */
@@ -586,6 +587,7 @@ var U5 = {
   your_code:L('شفرتك','Votre code'),
   door_couple:L('مع شريكي','Avec mon conjoint'), door_couple_s:L('الحوار، الفلوس، خدمة الدار، الخلافات','Dialogue, argent, maison, désaccords'),
   door_child:L('مع صغيري','Avec mon enfant'), door_child_s:L('الصباح، الشاشة، النوم، القراية','Matin, écrans, coucher, devoirs'),
+  door_friends:L('الأصحاب والقرايب','Amis & entourage'), door_friends_s:L('السلف، الجيران، القروبات، الأعراس','Prêt d’argent, voisins, groupes WhatsApp, mariages'),
   door_work:L('في الخدمة','Au travail'), door_work_s:L('مع اللي نقودهم، ومع المسؤول متاعي','Avec mon équipe et mon responsable'),
   add_person:L('زيد شخص','Ajouter une personne'), add_first:L('زيد أول شخص','Ajouter une première personne'),
   empty_t:L('ما زلت ما زدت حتى حد','Personne pour l’instant'), empty_d:L('زيد الشخص، وفي دقيقتين تاخذ الدليل متاعو.','Ajoutez la personne, son guide arrive en deux minutes.'),
@@ -846,7 +848,7 @@ function scrHome(){
    '<div class="q-title">'+u('ex_t')+' <span class="live">●</span></div><div class="exrow" id="exrow">'+cards+cards+'</div>'+
    (me?'<button class="btn block gold redo-home" data-act="startme">↻ '+u('redo')+'</button>':'')+
    '<div class="q-title">'+u('with_who')+'</div>'+
-   door('couple',['spouse'],'💞')+door('child',['child'],'🧸')+door('work',['team','boss'],'🧭')+
+   door('couple',['spouse'],'💞')+door('child',['child'],'🧸')+door('work',['team','boss'],'🧭')+door('friends',['friend'],'🤝')+
    '<button class="lhome" data-act="learn"><span class="emo">📒</span><span class="tx"><b>'+lu('title')+'</b><small>'+lu('sub')+'</small><span class="lbar"><i style="width:'+Math.round(learnCount()/LEARN.length*100)+'%"></i></span></span><span class="arr">'+svg('arr','flipx')+'</span></button>'+'<p class="foot">'+u('disclaimer')+'</p></div>';
 }
 function scrDoor(c){
@@ -859,7 +861,7 @@ function scrDoor(c){
 }
 function scrAdd(c){
   var rel=c.rel, link=REL5[rel].link;
-  return '<div class="stack fade-up"><div class="field"><label for="pname">'+u('name_q')+'</label><input id="pname" maxlength="30" placeholder="'+esc(t(REL5[rel].name))+'" value="'+esc(c.n||'')+'"></div>'+
+  return '<div class="stack fade-up"><div class="field"><label for="pname">'+u('name_q')+'</label><input id="pname" maxlength="30" placeholder="'+esc(t(REL5[rel].pn||REL5[rel].name))+'" value="'+esc(c.n||'')+'"></div>'+
    '<h3 style="margin-top:6px">'+genQ(rel)+'</h3>'+genSeg('addg',c.g,rel)+(rel==='child'?'<h3 style="margin-top:6px">'+t(GEN_L.age_q)+'</h3>'+ageSeg('addage',c.age):'')+'<h3 style="margin-top:6px">'+u('how_q')+'</h3>'+
    '<button class="tile" data-act="m_obs"><span class="em">👀</span><span><b>'+u('m_obs')+'</b><small>'+u('m_obs_s')+'</small></span></button>'+
    (link?'<button class="tile" data-act="m_link"><span class="em">🔗</span><span><b>'+u('m_link')+'</b><small>'+u('m_link_s')+'</small></span></button>':'')+
@@ -898,7 +900,7 @@ var EXL={};
 function exList(rel){ if(EXL[rel]) return EXL[rel]; var seen={}, out=[];
   SCEN_TN.filter(function(x){ return x.rel===rel; }).concat(scen5old(rel)).forEach(function(x){ var k=x.t.fr; if(!seen[k]){ seen[k]=1; out.push(x); } });
   return (EXL[rel]=out); }
-REL5.friend={door:null, icon:'🤝', name:L('صاحبي','Mon ami'), who:L('صاحبك','votre ami'), link:true};
+REL5.friend={door:'friends', icon:'🤝', name:L('الأصحاب والقرايب','Amis & entourage'), pn:L('صاحبي','Mon ami'), who:L('صاحبك','votre ami'), link:true};
 var EX_PICK=null;
 function exHome(){ if(EX_PICK) return EX_PICK; var all=[];
   ['spouse','child','team','boss','friend'].forEach(function(rel){ exList(rel).forEach(function(x,i){ all.push([rel,i]); }); });
@@ -913,7 +915,7 @@ function scrEx(c){ var x=exList(c.rel)[c.i]; if(!x) return scrHome();
    '<div class="q-title">'+u('ex_which')+'</div>'+who+mini4('exk',k)+
    '<div class="card t-'+k+'">'+secH('🎯',u('ex_with').replace('%s',tn(k)))+'<p class="do">'+esc(t(x[k][0]))+'</p>'+sayBox(x[k][1])+whyBox(x,k)+insistBox(c.rel,k,(ps.filter(function(q){ return q.t===k; })[0]||{}).mp||(ps.length?{}:undefined),x)+'</div>'+
    '<div class="card">'+secH('⛔',u('g_avoid'))+'<p>'+esc(t(x.no))+'</p></div>'+
-   (ps.length||c.rel==='friend'?'':'<div class="note">'+u('ex_cta')+'</div><button class="btn block gold" data-act="add" data-v="'+c.rel+'">＋ '+u('add_first')+'</button>')+'</div>'; }
+   (ps.length?'':'<div class="note">'+u('ex_cta')+'</div><button class="btn block gold" data-act="add" data-v="'+c.rel+'">＋ '+u('add_first')+'</button>')+'</div>'; }
 function bonifBtn(p){ if(!window.BONIF||!BONIF[p.rel]) return ''; return '<button class="btn block gold bonif-btn" data-act="bonif" data-v="'+p.id+'">'+esc(t(BONIF_LBL[p.rel]).replace('%n',p.n))+'</button>'; }
 function bonifSheet(id,tab){ var p=personById(id); if(!p) return ''; var me=S.me&&S.me.t, prob=tab===1&&window.PROB;
   var tips=prob?PROB[p.rel][p.t]:BONIF[p.rel][p.t], slots=prob?PROB_SLOT:BONIF_SLOT, icons=prob?PROB_ICON:BONIF_ICON;
@@ -1096,7 +1098,7 @@ function personaSheet(k,i){ var x=PERSO[k][i];
 
 /* ================= ACTIONS ================= */
 function openWorkRel(){ return S.people.some(function(p){return p.rel==='boss'}) && !S.people.some(function(p){return p.rel==='team'}) ? 'boss' : 'team'; }
-function newPerson(rel){ var n=(document.getElementById('pname').value||'').trim()||t(REL5[rel].name), o={id:rid(), n:n, rel:rel, t:null, mp:{}}; var g=cur().g; if(g==='m'||g==='f') o.g=g; if(rel==='child'&&cur().age) o.age=cur().age; return o; }
+function newPerson(rel){ var n=(document.getElementById('pname').value||'').trim()||t(REL5[rel].pn||REL5[rel].name), o={id:rid(), n:n, rel:rel, t:null, mp:{}}; var g=cur().g; if(g==='m'||g==='f') o.g=g; if(rel==='child'&&cur().age) o.age=cur().age; return o; }
 function inviteText(p){ var from=store.get('myname','')||u('person'); var link=baseUrl()+'#i='+p.id+'.'+p.rel+'.'+encodeURIComponent(from);
   return u('inv_msg').replace('%f',from).replace('%l',link); }
 function processCode(raw){ var parts=String(raw).split('.'), r=decCode(parts[0]), pid=parts[1];
@@ -1139,7 +1141,7 @@ document.addEventListener('click',function(e){
     case 'startwork': startQuiz('work',{}); return;
     case 'startme': startQuiz('me',{next:c.s==='guide'?{s:'guide',id:c.id}:null}); return;
     case 'revealgo': { var nx=c.next; if(nx){ S.stack.pop(); S.stack.push(nx); S.dir='fwd'; render(); window.scrollTo(0,0); } else home(); return; }
-    case 'door': go('door',{rel:v==='couple'?'spouse':v==='child'?'child':openWorkRel()}); return;
+    case 'door': go('door',{rel:v==='couple'?'spouse':v==='child'?'child':v==='friends'?'friend':openWorkRel()}); return;
     case 'workrel': c.rel=v; break;
     case 'add': go('add',{rel:v}); return;
     case 'addage': { var pn2=document.getElementById('pname'); if(pn2) c.n=pn2.value; c.age=v; fb('sel'); render(); return; }
