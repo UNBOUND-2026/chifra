@@ -185,6 +185,12 @@ var U = {
  wa_msg:['Bonjour ! Je veux débloquer Code Humain (%p). Mon profil au test : %x. Comment je paie ?','Hello! I want to unlock Human Code (%p). My test profile: %x. How do I pay?'],
  have:['J’ai déjà mon code → ouvrir l’app','I already have my code → open the app'],
  close:['Fermer','Close'],
+ card_h:['Tu es à l’étranger ? Paie par carte','Abroad? Pay by card'],
+ card_p:['Visa, Mastercard, Apple Pay, Google Pay. Ton code s’affiche tout de suite après le paiement.','Visa, Mastercard, Apple Pay, Google Pay. Your code shows right after payment.'],
+ card_go:['💳 Payer %p par carte','💳 Pay %p by card'], card_wait:['Ouverture du paiement…','Opening checkout…'],
+ card_err:['Paiement par carte indisponible pour le moment. Passe par WhatsApp.','Card payment is unavailable right now. Please use WhatsApp.'],
+ tn_h:['En Tunisie : D17 ou virement','In Tunisia: D17 or bank transfer'],
+ legal:['Conditions · Confidentialité · Remboursement','Terms · Privacy · Refunds'],
  foot:['Code Humain · un test indicatif, pas un diagnostic.','Human Code · an indicative test, not a diagnosis.']
 };
 var COL0={D:['Rouge','Red'],I:['Jaune','Yellow'],S:['Vert','Green'],C:['Bleu','Blue']};
@@ -226,7 +232,7 @@ function scrIntro(){
    '<div class="quad">'+['D','I','S','C'].map(function(k,i){ return '<div class="q t-'+k+'">'+av(k,i%2?'f':'m')+'<b style="color:var(--t)">'+L(COLOR[k])+'</b></div>'; }).join('')+'</div>'+
    '<div class="chips"><span class="chip">⏱ '+u('c2')+'</span><span class="chip">✍️ '+u('c1')+'</span><span class="chip">🎁 '+u('c3')+'</span></div></div>'+
    '<div class="card"><h3 class="center">'+u('who')+'</h3><div class="two"><button class="btn hot pulse" data-act="start" data-g="m">'+u('man')+'</button><button class="btn hot pulse" data-act="start" data-g="f">'+u('woman')+'</button></div><p class="muted small center">'+u('hint')+'</p></div>'+
-   '<p class="foot">'+u('foot')+'</p>'; }
+   '<p class="foot">'+u('foot')+'<br><a href="../infos/'+(S.lang==='en'?'?l=en':'')+'">'+u('legal')+'</a></p>'; }
 
 function scrQ(){
   var i=S.ans.length, q=D.q[i], o=shuffled(i);
@@ -268,18 +274,23 @@ function scrResult(){
      '<div class="price"><b>'+price()+'</b><span style="opacity:.85">'+u('once')+'</span></div>'+
      '<button class="btn hot pulse" data-act="pay">🔓 '+u('go')+'</button></div>';
   h+='<div class="two"><button class="btn ghost" data-act="share">'+u('share')+'</button><button class="btn ghost" data-act="redo">'+u('redo')+'</button></div>';
-  h+='<p class="foot">'+u('foot')+'</p>';
+  h+='<p class="foot">'+u('foot')+'<br><a href="../infos/'+(S.lang==='en'?'?l=en':'')+'">'+u('legal')+'</a></p>';
   return h; }
 
 function sheetPay(){
   var r=score(), x=full(r.top);
   var wa='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(u('wa_msg').replace('%p',price()).replace('%x',x));
   return '<div class="veil" data-act="close"><div class="sheet" data-stop="1"><div class="grab"></div><h2>'+u('p_h')+'</h2>'+
+   (S.cardOn?'<div class="step"><span class="no">💳</span><div><b>'+u('card_h')+'</b><p class="muted small" style="margin-top:4px">'+u('card_p')+'</p><button class="btn hot" style="margin-top:8px" data-act="card">'+cardGo()+'</button></div></div><p class="small" style="font-weight:700;margin:6px 0 2px">'+u('tn_h')+'</p>':'')+
    '<div class="step"><span class="no">1</span><div><b>'+u('p1')+'</b><a class="btn wa" style="margin-top:8px" target="_blank" rel="noopener" href="'+wa+'">💬 '+u('wa')+'</a></div></div>'+
    '<div class="step"><span class="no">2</span><div><b>'+u('p2').replace('%p',price())+'</b></div></div>'+
    '<div class="step"><span class="no">3</span><div><b>'+u('p3')+'</b><p class="muted small" style="margin-top:4px">'+u('p3b')+'</p><p class="small" style="margin-top:6px;font-weight:600">'+u('keep')+'</p><a class="btn hot" style="margin-top:8px" href="'+CFG.app+'#install">'+u('inst')+'</a><a class="btn ghost" style="margin-top:8px" href="'+CFG.app+'">'+u('have')+'</a></div></div>'+
    '<button class="btn ghost" data-act="close">'+u('close')+'</button></div></div>'; }
 
+/* card payment (Dodo Payments) shows only when the server has it switched on; S.card = price label, e.g. '$12.99' */
+S.card=''; S.cardOn=false;
+function cardGo(){ return u('card_go').replace('%p',S.card).replace(/  +/g,' '); }
+try{ fetch('../api/checkout',{method:'POST',headers:{'content-type':'text/plain'},body:'{"op":"cfg"}'}).then(function(r){ return r.json(); }).then(function(j){ if(j.ok){ S.cardOn=true; S.card=j.price||''; if(S.sheet) render(); } }).catch(function(){}); }catch(e){}
 function toast(t){ var d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.appendChild(d); setTimeout(function(){ d.remove(); },1600); }
 function vib(){ try{ navigator.vibrate&&navigator.vibrate(12); }catch(e){} }
 
@@ -305,6 +316,10 @@ document.addEventListener('click',function(e){
   else if(act==='qback'){ S.ans.pop(); go('q'); }
   else if(act==='redo'){ S.ans=[]; ls('ans',[]); S.order=null; go('intro'); }
   else if(act==='pay'){ S.sheet=true; render(); }
+  else if(act==='card'){ b.disabled=true; b.textContent=u('card_wait');
+    fetch('../api/checkout',{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({lang:S.lang})}).then(function(r){ return r.json(); })
+     .then(function(j){ if(j.ok&&j.url) location.href=j.url; else throw 0; })
+     .catch(function(){ b.disabled=false; b.textContent=cardGo(); toast(u('card_err')); }); }
   else if(act==='close'){ S.sheet=false; render(); }
   else if(act==='copy'){ var v=b.dataset.v; try{ navigator.clipboard.writeText(v); }catch(err){} b.textContent=u('copied'); }
   else if(act==='share'){ var r=score(); var msg=u('share_msg').replace('%x',full(r.top)).replace('%l',link());

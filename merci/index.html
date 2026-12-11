@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e8794f">
+<meta name="robots" content="noindex">
+<title>Code Humain · Merci</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="../poppins.css">
+<style>
+:root{--ink:#1b2a4a;--soft:#5b6582;--paper:rgba(255,250,246,.96);--navy:#1f3a68;--terra:#d9643f;--shadow:0 1px 2px rgba(31,58,104,.08),0 12px 30px rgba(31,58,104,.14)}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Poppins","Segoe UI",sans-serif;font-size:15.5px;line-height:1.6;color:var(--ink);min-height:100vh;background:linear-gradient(160deg,#f3a07c 0%,#f6d9c8 45%,#9fb2d6 100%)}
+main{max-width:520px;margin:0 auto;padding:28px 16px 60px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--paper);border-radius:22px;box-shadow:var(--shadow);padding:22px 20px}
+h1{font-size:24px;line-height:1.3;margin:0 0 6px}p{margin:0 0 8px}.muted{color:var(--soft)}.small{font-size:13.5px}
+.code{font-size:30px;font-weight:700;letter-spacing:3px;text-align:center;background:#fff;border:2px dashed var(--terra);border-radius:16px;padding:14px 8px;margin:14px 0 10px;user-select:all}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-weight:600;border:0;border-radius:14px;padding:13px 16px;margin-top:10px;cursor:pointer}
+.hot{background:linear-gradient(135deg,var(--terra),#f08a5d);color:#fff}.ghost{background:#fff;color:var(--navy)}.wa{background:#25D366;color:#fff}
+.spin{width:38px;height:38px;border-radius:50%;border:4px solid #f0d2c2;border-top-color:var(--terra);animation:r 1s linear infinite;margin:14px auto}
+@keyframes r{to{transform:rotate(360deg)}}
+ol{padding-left:20px;margin:8px 0}li{margin:4px 0}
+.foot{text-align:center;font-size:12.5px;color:var(--soft)}.foot a{color:inherit}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+/* Thank-you page after a card payment (Dodo Payments). Dodo sends the buyer here with ?o=<order token>.
+   It asks /api/order until the payment is confirmed, then shows the personal code and keeps it on this phone. */
+var q=new URLSearchParams(location.search), O=(q.get('o')||'').replace(/[^a-z0-9]/g,''), EN=(q.get('l')||(navigator.language||'').slice(0,2))==='en', WA='21651828270';
+var T={
+ wait_h:['Paiement en cours de confirmation…','Confirming your payment…'],
+ wait_p:['Ça prend en général quelques secondes. Ne fermez pas cette page.','This usually takes a few seconds. Please keep this page open.'],
+ ok_h:['Merci ! Voici votre code personnel','Thank you! Here is your personal code'],
+ ok_p:['Gardez-le précieusement : il s’active sur un seul téléphone (le premier qui l’utilise).','Keep it safe: it activates on one phone only (the first one that uses it).'],
+ copy:['Copier le code','Copy the code'], copied:['Copié ✓','Copied ✓'],
+ open:['Ouvrir l’app et activer','Open the app and activate'],
+ inst:['📲 Installer l’app sur ce téléphone','📲 Install the app on this phone'],
+ how:['Ensuite :','Next:'],
+ s1:['Ouvrez l’app sur le téléphone où vous voulez l’utiliser.','Open the app on the phone you want to use it on.'],
+ s2:['Collez le code et touchez « Activer » (internet nécessaire une seule fois).','Paste the code and tap “Activate” (internet needed only once).'],
+ s3:['Un reçu de paiement vous a aussi été envoyé par e-mail par Dodo Payments.','A payment receipt was also emailed to you by Dodo Payments.'],
+ slow_h:['La confirmation prend plus de temps que prévu','Confirmation is taking longer than expected'],
+ slow_p:['Si vous avez été débité, votre code est bien réservé. Gardez cette page ouverte, ou écrivez-nous sur WhatsApp avec votre reçu Dodo : on vous l’envoie tout de suite.','If you were charged, your code is reserved. Keep this page open, or message us on WhatsApp with your Dodo receipt and we’ll send it right away.'],
+ fail_h:['Le paiement n’a pas abouti','The payment did not go through'],
+ fail_p:['Aucun montant n’a été prélevé. Vous pouvez réessayer depuis le test, ou nous écrire sur WhatsApp.','You were not charged. You can try again from the test, or message us on WhatsApp.'],
+ retry:['Retour au test','Back to the test'],
+ bad_h:['Lien incomplet','Incomplete link'],
+ bad_p:['Ce lien ne contient pas de commande. Si vous avez payé, écrivez-nous sur WhatsApp avec votre reçu Dodo.','This link has no order in it. If you paid, message us on WhatsApp with your Dodo receipt.'],
+ wa:['💬 Nous écrire sur WhatsApp','💬 Message us on WhatsApp'],
+ wa_msg:['Bonjour, j’ai payé Code Humain par carte mais je n’ai pas reçu mon code. Commande : ','Hello, I paid for Human Code by card but did not get my code. Order: '],
+ legal:['Conditions · Confidentialité · Remboursement','Terms · Privacy · Refunds']
+};
+function t(k){ return T[k][EN?1:0]; }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function wa(){ return '<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(t('wa_msg')+(O||'-'))+'">'+t('wa')+'</a>'; }
+function foot(){ return '<p class="foot"><a href="../infos/'+(EN?'?l=en':'')+'">'+t('legal')+'</a></p>'; }
+function show(h){ document.getElementById('app').innerHTML='<div class="card">'+h+'</div>'+foot(); }
+function key(){ return 'ch_buy_'+O; }
+function done(code){ try{ localStorage.setItem(key(),code); localStorage.setItem('ch_buy_last',code); }catch(e){}
+  show('<h1>'+t('ok_h')+'</h1><p class="muted">'+t('ok_p')+'</p><div class="code" id="code">'+esc(code)+'</div>'+
+   '<button class="btn ghost" id="cp">'+t('copy')+'</button><a class="btn hot" href="../#lic='+encodeURIComponent(code)+'">'+t('open')+'</a>'+
+   '<a class="btn ghost" href="../#install">'+t('inst')+'</a>'+
+   '<p style="margin-top:16px"><b>'+t('how')+'</b></p><ol class="small"><li>'+t('s1')+'</li><li>'+t('s2')+'</li></ol><p class="small muted">'+t('s3')+'</p>');
+  document.getElementById('cp').onclick=function(){ var b=this; try{ navigator.clipboard.writeText(code).then(function(){ b.textContent=t('copied'); }); }catch(e){} }; }
+var n=0;
+function ask(){ n++;
+  fetch('../api/order',{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({o:O}),cache:'no-store'})
+   .then(function(r){ return r.json(); }).then(function(j){
+     if(j.ok&&j.code) return done(j.code);
+     if(j.why==='failed') return show('<h1>'+t('fail_h')+'</h1><p class="muted">'+t('fail_p')+'</p><a class="btn hot" href="../test/">'+t('retry')+'</a>'+wa());
+     if(j.why==='unknown') return show('<h1>'+t('bad_h')+'</h1><p class="muted">'+t('bad_p')+'</p>'+wa());
+     next(); })
+   .catch(next); }
+function next(){ if(n>90) return; if(n===12) show('<h1>'+t('slow_h')+'</h1><div class="spin"></div><p class="muted">'+t('slow_p')+'</p>'+wa()); setTimeout(ask, n<12?2500:8000); }
+document.documentElement.lang=EN?'en':'fr';
+var kept=null; try{ kept=O&&localStorage.getItem(key()); }catch(e){}
+if(kept) done(kept);
+else if(!O) show('<h1>'+t('bad_h')+'</h1><p class="muted">'+t('bad_p')+'</p>'+wa());
+else { show('<h1>'+t('wait_h')+'</h1><div class="spin"></div><p class="muted">'+t('wait_p')+'</p>'); ask(); }
+</script>
+</body>
+</html>
