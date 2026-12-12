@@ -635,7 +635,9 @@ var U5 = {
   deleted:L('تمسح.','Effacé.'), disclaimer:L('أداة تواصل، مبنية على DISC والميتا-برامج في الـPNL. موش تشخيص نفسي. الهدف نفهمو الناس، موش نحكمو فيهم.','Outil de communication inspiré du DISC et des méta-programmes PNL. Pas un diagnostic. Le but : comprendre, pas juger.'),
   pending_obs:L('ولا جاوب إنت','ou répondez vous-même'), person:L('شخص','Personne'), you:L('إنت','Vous'), him:L('هو','Lui')
 };
-var ACCESS = ['32621250'];
+var ACCESS = ['32621250'];   /* CHIFRA-26: v5.33 accepted only on a device that already unlocked with it (store 'lic'==='CHIFRA26'), refused on new devices */
+var MASTER_SALT='chifra-master-2026|', MASTER=['70a11eb53f6e5f4b5a538fb066167a7b183d38b7213e29d7622fd60bdd23f440'];   /* v5.33: Racem's private master code, SHA-256 (not brute-forceable like FNV). Never publish the code. */
+function masterOk(cv, cb){ try{ crypto.subtle.digest('SHA-256', new TextEncoder().encode(MASTER_SALT+cv)).then(function(b){ cb(MASTER.indexOf(Array.prototype.map.call(new Uint8Array(b),function(x){ return (x+256).toString(16).slice(1); }).join(''))>=0); },function(){ cb(false); }); }catch(e){ cb(false); } }
 /* v5.24: one code per buyer, CH-XXXX-YYY. YYY = check of XXXX (client-side speed bump, like ACCESS).
    Codes are made with Racem's private generator. To block a leaked code, add its XXXX to REVOKED and republish. */
 var LIC_SALT='chifra-lic-2026|', LIC_AB='23456789ABCDEFGHJKMNPQRSTUVWXYZ', REVOKED=[];
@@ -967,7 +969,7 @@ function scrMore(){
    row('📲',u('set_install'),u('set_install_s'),'','install')+
    '</div><div class="card" style="gap:0">'+
    (S.confirmDel?'<div class="mrow"><span class="em">🗑️</span><span class="tx"><b>'+u('del_sure')+'</b></span><button class="btn sm" style="background:var(--d)" data-act="delyes">'+u('set_del')+'</button><button class="btn sm ghost" data-act="delno">'+u('back')+'</button></div>':row('🗑️',u('set_del'),u('set_del_s'),'','delask'))+
-   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.30 · 2026-12-10</span></p></div>';
+   row('🔒',u('set_lock'),'','','lock')+'</div><p class="foot">'+u('disclaimer')+'<br><span style="font-family:Poppins,sans-serif">v5.33 · 2026-12-12</span></p></div>';
 }
 /* invitee */
 function scrInv(){ var I=S.inv, f=esc(I.from||u('person'));
@@ -1120,7 +1122,8 @@ document.addEventListener('click',function(e){
     case 'unlock': { var cv=(document.getElementById('gcode').value||'').toUpperCase().replace(/[\s\-_]/g,'');
       var okIn=function(){ S.unlocked=true; S.licErr=null; store.set('unlocked',true); store.set('lic',cv); try{ localStorage.setItem('sn3_unlocked','true'); }catch(x){} fb('ok');
         if(S.pendingCode){ var pc=S.pendingCode; S.pendingCode=null; render(); processCode(pc); return; } render(); };
-      if(ACCESS.indexOf(fnv(cv))>=0){ okIn(); return; }
+      if(ACCESS.indexOf(fnv(cv))>=0){ if(store.get('lic','')===cv){ okIn(); return; } document.getElementById('gerr').innerHTML=licErrHtml('blocked'); if(navigator.vibrate&&S.haptic) try{navigator.vibrate([30,40,30])}catch(x){} return; }
+      if(/^RB[2-9A-HJ-NP-Z]{10}$/.test(cv)){ masterOk(cv,function(ok){ if(ok) okIn(); else document.getElementById('gerr').textContent=u('gate_err'); }); return; }
       if(licOk(cv)){ if(b.disabled) return; var bl=b.textContent; b.disabled=true; b.textContent=u('lic_wait'); document.getElementById('gerr').textContent='';
         licAsk(cv,function(r){ b.disabled=false; b.textContent=bl;
           if(r==='ok'){ store.set('lic_ok',1); store.set('lic_chk',Date.now()); okIn(); }

@@ -300,7 +300,7 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--paper
 <script>
 /* ================= CONFIG ================= */
 /* Access codes: FNV-1a hash of the code in capitals, without spaces or dashes. Current code: CHIFRA-26 */
-var ACCESS = ['32621250'];
+var ACCESS = [];   /* v5.33: CHIFRA-26 removed */
 
 /* ================= UI STRINGS ================= */
 var U = {
@@ -1078,7 +1078,7 @@ document.addEventListener('click',function(e){
   switch(act){
     case 'lang': S.lang=v; store.set('lang',v); break;
     case 'unlock': { var c=(document.getElementById('gcode').value||'').toUpperCase().replace(/[\s\-_]/g,'');
-      if(ACCESS.indexOf(fnv(c))>=0){ S.unlocked=true; store.set('unlocked',true); } else { document.getElementById('gerr').textContent=u('gate_err'); return; } break; }
+      if(/^true$/.test(localStorage.getItem('sn5_unlocked')||'')){ S.unlocked=true; store.set('unlocked',true); }   /* v5.33: no code here any more; open if the main app is unlocked */ else { document.getElementById('gerr').textContent=u('gate_err'); return; } break; }
     case 'lock': S.unlocked=false; store.set('unlocked',false); S.view=null; break;
     case 'tab': S.tab=v; S.view=null; S.scenOpen=null; S.member=null; S.histOpen=null; toTop(); break;
     case 'home': S.tab='home'; S.view=null; S.histOpen=null; S.confirmDel=false; toTop(); break;
