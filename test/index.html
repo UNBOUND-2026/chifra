@@ -144,6 +144,10 @@ var U = {
  brand:['Code Humain','Human Code'],
  kick:['Test gratuit','Free test'],
  h1:['Quel est ton code ?','What’s your code?'],
+ hook:['Découvre ton code en 2 minutes','Find your code in 2 minutes'],
+ hook2:['12 questions rapides · 100 % gratuit · résultat tout de suite','12 quick questions · 100% free · instant result'],
+ go1:['Commencer le test →','Start the test →'],
+ gq:['Dernière question : pour ton avatar, tu es…','Last question: for your avatar, you are…'],
  sub:['Pourquoi ton patron ne te comprend pas ? Pourquoi ton conjoint réagit « bizarrement » ? Tout commence par ton profil.','Why doesn’t your boss get you? Why does your partner react “strangely”? It all starts with your profile.'],
  c1:['12 questions','12 questions'], c2:['2 minutes','2 minutes'], c3:['100 % gratuit','100% free'],
  who:['Pour ton avatar, tu es :','For your avatar, you are:'],
@@ -226,13 +230,18 @@ function shuffled(i){ /* stable order per question, so going back shows the same
   return S.order[i]; }
 
 function scrIntro(){
-  return '<div class="card hero"><div style="display:grid;place-items:center">'+logo(54)+'</div>'+
-   '<p class="muted small" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-top:8px">'+u('kick')+'</p>'+
-   '<h1>'+u('h1')+'</h1><p class="muted">'+u('sub')+'</p>'+
-   '<div class="quad">'+['D','I','S','C'].map(function(k,i){ return '<div class="q t-'+k+'">'+av(k,i%2?'f':'m')+'<b style="color:var(--t)">'+L(COLOR[k])+'</b></div>'; }).join('')+'</div>'+
-   '<div class="chips"><span class="chip">⏱ '+u('c2')+'</span><span class="chip">✍️ '+u('c1')+'</span><span class="chip">🎁 '+u('c3')+'</span></div></div>'+
-   '<div class="card"><h3 class="center">'+u('who')+'</h3><div class="two"><button class="btn hot pulse" data-act="start" data-g="m">'+u('man')+'</button><button class="btn hot pulse" data-act="start" data-g="f">'+u('woman')+'</button></div><p class="muted small center">'+u('hint')+'</p></div>'+
+  return '<div class="card hero"><div style="display:grid;place-items:center">'+logo(48)+'</div>'+
+   '<h1 style="font-size:30px;margin-top:10px">'+u('hook')+'</h1>'+
+   '<p class="muted" style="margin:8px 0 14px">'+u('hook2')+'</p>'+
+   '<button class="btn hot pulse" style="font-size:19px;padding:18px" data-act="start">'+u('go1')+'</button>'+
+   '<div class="quad" style="margin-top:16px">'+['D','I','S','C'].map(function(k,i){ return '<div class="q t-'+k+'">'+av(k,i%2?'f':'m')+'<b style="color:var(--t)">'+L(COLOR[k])+'</b></div>'; }).join('')+'</div>'+
+   '<p class="muted small" style="margin-top:12px">'+u('sub')+'</p></div>'+
    '<p class="foot">'+u('foot')+'<br><a href="../infos/'+(S.lang==='en'?'?l=en':'')+'">'+u('legal')+'</a></p>'; }
+
+function scrG(){
+  return '<div class="card"><div class="small muted" style="font-weight:600">'+u('qn').replace('%n',D.q.length).replace('%t',D.q.length)+'</div><div class="bar"><i style="width:100%"></i></div>'+
+   '<div class="qtext">'+u('gq')+'</div></div>'+
+   '<button class="opt" data-act="gpick" data-g="m">'+u('man')+'</button><button class="opt" data-act="gpick" data-g="f">'+u('woman')+'</button>'; }
 
 function scrQ(){
   var i=S.ans.length, q=D.q[i], o=shuffled(i);
@@ -302,10 +311,11 @@ function render(){
   document.getElementById('brand').innerHTML=logo(26)+'<span>'+u('brand')+'</span>';
   document.querySelectorAll('.lang button').forEach(function(b){ b.classList.toggle('on',b.dataset.lang===S.lang); });
   var a=document.getElementById('app');
-  var h = S.scr==='intro'?scrIntro(): S.scr==='q'?scrQ(): S.scr==='anal'?scrAnal(): scrResult();
+  var h = S.scr==='intro'?scrIntro(): S.scr==='q'?scrQ(): S.scr==='g'?scrG(): S.scr==='anal'?scrAnal(): scrResult();
   a.innerHTML='<main>'+h+'</main>'+(S.sheet?sheetPay():'');
   if(S.scr==='result') setTimeout(function(){ document.querySelectorAll('.pct i').forEach(function(i){ i.style.width=i.dataset.w+'%'; }); },120);
 }
+function finish(){ go('anal'); setTimeout(function(){ go('result'); },1800); }
 function go(scr){ S.scr=scr; render(); window.scrollTo(0,0); }
 
 document.addEventListener('click',function(e){
@@ -314,9 +324,10 @@ document.addEventListener('click',function(e){
   var b=e.target.closest('[data-act]'); if(!b) return;
   if(b.dataset.act==='close' && e.target.closest('[data-stop]') && !e.target.closest('button')) return;
   var act=b.dataset.act;
-  if(act==='start'){ ev('start'); S.g=b.dataset.g; ls('g',S.g); S.ans=[]; S.order=null; vib(); go('q'); }
+  if(act==='start'){ ev('start'); S.ans=[]; S.order=null; vib(); go('q'); }
   else if(act==='ans'){ b.classList.add('on'); vib(); S.ans.push(b.dataset.k); setTimeout(function(){
-      if(S.ans.length>=D.q.length){ ev('done'); ls('ans',S.ans); ls('ansq',D.q.map(function(q){ return q.q[0]; })); go('anal'); setTimeout(function(){ go('result'); },1800); } else go('q'); },180); }
+      if(S.ans.length>=D.q.length){ ev('done'); ls('ans',S.ans); ls('ansq',D.q.map(function(q){ return q.q[0]; })); if(ls('g')) finish(); else go('g'); } else go('q'); },180); }
+  else if(act==='gpick'){ b.classList.add('on'); vib(); S.g=b.dataset.g; ls('g',S.g); setTimeout(finish,180); }
   else if(act==='qback'){ S.ans.pop(); go('q'); }
   else if(act==='redo'){ S.ans=[]; ls('ans',[]); S.order=null; go('intro'); }
   else if(act==='pay'){ ev('pay'); S.sheet=true; render(); }
