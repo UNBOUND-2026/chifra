@@ -303,7 +303,7 @@ try{ fetch('../api/checkout',{method:'POST',headers:{'content-type':'text/plain'
 /* funnel counter: one hit per event per visit, sent to /api/ev (no personal data) */
 var EV_SRC=(function(){ try{ var q=location.search; if(/fbclid=|utm_source=(fb|facebook|ig|instagram|meta)/i.test(q)) sessionStorage.setItem('ch_src','ads'); return sessionStorage.getItem('ch_src')||'direct'; }catch(e){ return 'direct'; } })();
 /* Meta pixel (ads retargeting). Empty id = off. Events: PageView, TestDone (custom), InitiateCheckout (unlock/card), Contact (WhatsApp) */
-var PIXEL='1816688752845353';
+var PIXEL='1748839233630610';
 if(PIXEL){ !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init',PIXEL); }
 var PXMAP={view:['track','PageView'],done:['trackCustom','TestDone'],pay:['track','InitiateCheckout'],card:['track','InitiateCheckout',{content_name:'card'}],wa:['track','Contact']};
 function px(e){ try{ var m=PXMAP[e]; if(PIXEL&&m&&window.fbq) fbq(m[0],m[1],m[2]||{}); }catch(err){} }
