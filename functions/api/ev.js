@@ -15,3 +15,10 @@ export async function onRequestPost({ request, env, waitUntil }) {
   await env.LIC.put(key, String(n), { metadata: { n } });
   return J({ ok: true });
 }
+/* GET /api/ev : totals only (no personal data exists), so the team can read the funnel without the admin key */
+export async function onRequestGet({ env }) {
+  if (!env.LIC) return J({ ok: false }, 503);
+  const out = {}; let cursor;
+  do { const l = await env.LIC.list({ prefix: 'ev:', cursor }); for (const k of l.keys) out[k.name.slice(3)] = (k.metadata && k.metadata.n) || 0; cursor = l.list_complete ? null : l.cursor; } while (cursor);
+  return J({ ok: true, stats: out });
+}
