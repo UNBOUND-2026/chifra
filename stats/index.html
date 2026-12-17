@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Code Humain · Statistiques du test</title>
+<style>
+:root{--bg:#f7f2ea;--ink:#1d2340;--mu:#6b6f85;--or:#e0703f;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:720px;margin:0 auto;padding:18px 14px 40px}h1{font-size:22px;margin:4px 0 2px}.mu{color:var(--mu);font-size:14px}
+.card{background:var(--card);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 2px 10px #0000000d}
+input,button,select{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid #ddd}button{background:var(--or);color:#fff;border:0;font-weight:700}
+.f{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fun .r{display:grid;grid-template-columns:150px 1fr 56px 56px;gap:8px;align-items:center;margin:7px 0;font-size:14px}
+.bar{height:14px;background:#eee;border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f08a5d,#d9643f)}
+.r b{text-align:right}.r small{color:var(--mu);text-align:right}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 4px;border-bottom:1px solid #eee;text-align:right}th:first-child,td:first-child{text-align:left}
+</style></head><body><main>
+<h1>Statistiques du test gratuit</h1><p class="mu">Combien de personnes passent chaque étape de codehumain.pages.dev/test. Une personne compte une seule fois par étape et par visite.</p>
+<div class="card" id="login"><p>Clé admin (la même que pour /admin/) :</p><div class="f"><input id="k" type="password" placeholder="Clé"><button id="go">Voir</button></div><p id="err" class="mu"></p></div>
+<div id="app" hidden>
+ <div class="card f"><label>Période <select id="per"><option value="1">Aujourd'hui</option><option value="7" selected>7 derniers jours</option><option value="30">30 jours</option><option value="9999">Tout</option></select></label>
+ <label>Source <select id="src"><option value="all">Toutes</option><option value="ads">Pub Facebook / Insta</option><option value="direct">Autres (bio, partage…)</option></select></label><button id="re">↻</button></div>
+ <div class="card fun" id="fun"></div>
+ <div class="card"><b>Par jour</b><div style="overflow:auto"><table id="tab"></table></div></div>
+</div>
+<script>
+var STEPS=[['view','Ont ouvert la page'],['start','Ont commencé le test'],['done','Ont fini les 12 questions'],['pay','Ont cliqué « Débloquer »'],['wa','Ont cliqué WhatsApp'],['card','Ont cliqué « Payer par carte »'],['inst','Ont cliqué « Installer l\u2019app »'],['share','Ont partagé le test']];
+var K=localStorage.getItem('ch_admin')||'', DATA={};
+function $(i){return document.getElementById(i)}
+function load(){ fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key:K,op:'stats'})}).then(function(r){return r.json()}).then(function(j){
+  if(!j.ok){ $('err').textContent=j.why==='key'?'Clé incorrecte.':'Indisponible.'; $('login').hidden=false; $('app').hidden=true; return; }
+  localStorage.setItem('ch_admin',K); $('login').hidden=true; $('app').hidden=false; DATA=j.stats; draw(); }).catch(function(){ $('err').textContent='Erreur réseau.'; }); }
+function draw(){
+  var per=+$('per').value, src=$('src').value, today=new Date(Date.now()+3600e3).toISOString().slice(0,10);
+  var from=new Date(Date.parse(today)-(per-1)*864e5).toISOString().slice(0,10), tot={}, days={};
+  Object.keys(DATA).forEach(function(k){ var p=k.split(':'), d=p[0], s=p[1], e=p[2]; if(d<from) return; if(src!=='all'&&s!==src) return;
+    tot[e]=(tot[e]||0)+DATA[k]; days[d]=days[d]||{}; days[d][e]=(days[d][e]||0)+DATA[k]; });
+  var top=tot.view||0;
+  $('fun').innerHTML=STEPS.map(function(s,i){ var n=tot[s[0]]||0, w=top?Math.round(n*100/top):0, prev=i?(tot[STEPS[i-1][0]]||0):0;
+    return '<div class="r"><span>'+s[1]+'</span><span class="bar"><i style="width:'+w+'%"></i></span><b>'+n+'</b><small>'+w+'%</small></div>'; }).join('')+'<p class="mu" style="margin:8px 0 0">% = part des visiteurs qui ont ouvert la page.</p>';
+  $('tab').innerHTML='<tr><th>Jour</th>'+STEPS.map(function(s){return '<th>'+s[0]+'</th>'}).join('')+'</tr>'+Object.keys(days).sort().reverse().map(function(d){ return '<tr><td>'+d+'</td>'+STEPS.map(function(s){return '<td>'+(days[d][s[0]]||0)+'</td>'}).join('')+'</tr>'; }).join('');
+}
+$('go').onclick=function(){ K=$('k').value.trim(); load(); }; $('re').onclick=load; $('per').onchange=draw; $('src').onchange=draw;
+if(K) load();
+</script></main></body></html>
